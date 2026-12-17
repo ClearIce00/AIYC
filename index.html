@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="AI云充 · GPT 订阅充值站（学习演示项目，支付与验证码均为本地模拟）" />
+    <meta name="theme-color" content="#5847e8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>AI云充｜商品中心</title>
+    <script>
+      try {
+        var t = localStorage.getItem('ai-theme');
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

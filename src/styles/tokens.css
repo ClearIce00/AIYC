@@ -1,0 +1,76 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+
+  --ink: #101b38;
+  --ink-2: #27334b;
+  --muted: #66738c;
+  --indigo: #5847e8;
+  --indigo-2: #7c3aed;
+  --primary-gradient: linear-gradient(90deg, #4f46e5 0%, #6d4aff 55%, #7c3aed 100%);
+  --primary-gradient-soft: linear-gradient(135deg, #f1efff 0%, #e8e4ff 100%);
+
+  --line: #e1e8f5;
+  --line-soft: #e9e9ef;
+  --page: #f7f9ff;
+  --page-top: linear-gradient(180deg, #f2f6fe 0px, #f7f9ff 520px);
+  --card: #ffffff;
+  --card-2: #fbfcff;
+
+  --purple-soft: #f0efff;
+  --purple-text: #6851e6;
+  --teal-soft: #e6f6f1;
+  --teal-text: #25825b;
+  --amber-soft: #fff3e6;
+  --amber-text: #c2670f;
+  --blue-soft: #eaf4ff;
+  --blue-text: #2463c6;
+  --rose-soft: #ffeef1;
+  --danger: #d63e59;
+  --success: #1f9d6b;
+
+  --radius-card: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 5px 18px rgba(37, 30, 82, 0.035);
+  --shadow-float: 0 12px 32px rgba(37, 30, 82, 0.14);
+  --shadow-soft: 0 2px 10px rgba(37, 30, 82, 0.05);
+
+  --max: 1344px;
+  --header-h: 84px;
+  --mask: rgba(16, 23, 34, 0.55);
+}
+
+html[data-theme='dark'] {
+  --ink: #edf2fb;
+  --ink-2: #dbe4f5;
+  --muted: #aab8ce;
+  --indigo: #b7aaff;
+  --indigo-2: #c4b5fd;
+  --primary-gradient: linear-gradient(90deg, #5b54e8 0%, #7357f0 55%, #8b5cf6 100%);
+  --primary-gradient-soft: linear-gradient(135deg, #262547 0%, #2d2b58 100%);
+
+  --line: #344055;
+  --line-soft: #344158;
+  --page: #101722;
+  --page-top: linear-gradient(180deg, #152033 0px, #101722 520px);
+  --card: #1a2535;
+  --card-2: #1f2c40;
+
+  --purple-soft: #2c2a52;
+  --purple-text: #c9beff;
+  --teal-soft: #16352f;
+  --teal-text: #7ee0b8;
+  --amber-soft: #3a2d1c;
+  --amber-text: #f4b567;
+  --blue-soft: #1b2f4a;
+  --blue-text: #8fc0ff;
+  --rose-soft: #3a2430;
+  --danger: #ff8798;
+  --success: #4fd39c;
+
+  --shadow-card: none;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.25);
+
+  --mask: rgba(4, 8, 16, 0.68);
+}
