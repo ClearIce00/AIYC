@@ -8,6 +8,7 @@ import {
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiyunchong-upgrade-'));
 process.env.DB_FILE = path.join(tmpDir, 'db.json');
+process.env.APP_MODE = 'demo';
 const store = await import('../server/store.mjs');
 
 afterAll(() => {
@@ -37,10 +38,10 @@ describe('deriveUpgradeProfile', () => {
 });
 
 describe('quoteUpgrade', () => {
-  it('rejects an unrecognizable session with 422', () => {
+  it('rejects an unrecognizable session with 422', async () => {
     let error: any;
     try {
-      store.quoteUpgrade(null, { productId: 18, session: 'not-a-session' });
+      await store.quoteUpgrade(null, { productId: 18, session: 'not-a-session' });
     } catch (err) {
       error = err;
     }
@@ -48,19 +49,19 @@ describe('quoteUpgrade', () => {
     expect(String(error?.message)).toContain('Session 无法识别');
   });
 
-  it('rejects products that are not upgrade products', () => {
+  it('rejects products that are not upgrade products', async () => {
     let error: any;
     try {
-      store.quoteUpgrade(null, { productId: 1, session: 'demo-session:buyer@example.com' });
+      await store.quoteUpgrade(null, { productId: 1, session: 'demo-session:buyer@example.com' });
     } catch (err) {
       error = err;
     }
     expect(error?.status).toBe(404);
   });
 
-  it('returns a same-region upgrade option from product 18', () => {
+  it('returns a same-region upgrade option from product 18', async () => {
     const session = JSON.stringify({ user: { email: 'buyer@example.com' } });
-    const quote = store.quoteUpgrade(null, { productId: 18, session });
+    const quote = await store.quoteUpgrade(null, { productId: 18, session });
 
     expect(quote.account).toBe('bu***@example.com');
     expect(quote.currentPlan).toContain('Plus');
@@ -74,7 +75,7 @@ describe('quoteUpgrade', () => {
     expect(quote.region).toBe('菲律宾');
     expect(quote.options[0].skuId).toBe(181);
 
-    const again = store.quoteUpgrade(null, { productId: 18, session: 'demo-session:BUYER@example.com' });
+    const again = await store.quoteUpgrade(null, { productId: 18, session: 'demo-session:BUYER@example.com' });
     expect(again.region).toBe(quote.region);
     expect(again.remainingDays).toBe(quote.remainingDays);
     expect(again.options[0].skuId).toBe(quote.options[0].skuId);

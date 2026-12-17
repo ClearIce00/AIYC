@@ -34,7 +34,7 @@ export function normalizeQuantity(quantity, product) {
   return Math.min(limit, Math.max(1, q));
 }
 
-function normalizeEmail(email) {
+export function normalizeEmail(email) {
   return typeof email === 'string' ? email.trim().toLowerCase() : '';
 }
 
@@ -54,22 +54,30 @@ export function maskEmail(email) {
 }
 
 /**
- * 从粘贴的 Session 文本中解析充值账号邮箱（演示模式）。
- * 支持：Session JSON（user.email / email 字段）、demo-session:邮箱、以及任意包含邮箱的文本。
+ * 从粘贴的 Session 文本中解析充值账号邮箱。
+ * 演示模式（allowDemo）支持：Session JSON、demo-session:邮箱、以及任意包含邮箱的文本。
+ * 真实模式（allowDemo=false）只接受完整 Session JSON，requireToken 时还要求包含 accessToken/sessionToken。
  */
-export function parseSessionAccount(sessionText) {
+export function parseSessionAccount(sessionText, { allowDemo = true, requireToken = false } = {}) {
   if (typeof sessionText !== 'string') return null;
   const text = sessionText.trim();
   if (!text) return null;
-  const demo = /^demo-session\s*:\s*([^\s@]+@[^\s@]+\.[^\s@]+)$/i.exec(text);
-  if (demo) return demo[1].toLowerCase();
+  if (allowDemo) {
+    const demo = /^demo-session\s*:\s*([^\s@]+@[^\s@]+\.[^\s@]+)$/i.exec(text);
+    if (demo) return demo[1].toLowerCase();
+  }
   try {
     const obj = JSON.parse(text);
     const email = obj?.user?.email || obj?.email || obj?.account?.email;
-    if (isValidEmail(email)) return normalizeEmail(email);
+    if (isValidEmail(email)) {
+      if (!requireToken) return normalizeEmail(email);
+      const token = obj?.accessToken || obj?.access_token || obj?.sessionToken || obj?.user?.accessToken;
+      return typeof token === 'string' && token.trim() ? normalizeEmail(email) : null;
+    }
   } catch {
-    /* 不是 JSON，继续尝试文本中提取邮箱 */
+    /* 不是 JSON，仅演示模式继续尝试文本中提取邮箱 */
   }
+  if (!allowDemo) return null;
   const found = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
   return found ? found[0].toLowerCase() : null;
 }

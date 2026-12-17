@@ -9,6 +9,7 @@ import {
 } from '@/api/http';
 import type {
   AdminLoginResult,
+  AdminOrder,
   AdminOrdersResponse,
   AdminOverview,
   AdminPlan,
@@ -20,17 +21,21 @@ import type {
   ProductIcon,
   RefundViewStatus,
 } from '@/api/types';
+import { useAppStore } from '@/stores/app';
 import AppIcon from '@/components/AppIcon.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
 import BrandLogo from '@/components/BrandLogo.vue';
 import ProductIconView from '@/components/ProductIcon.vue';
 import {
+  copyText,
   fmtDateTime,
   fmtMoney,
   fmtPrice,
   ORDER_STATUS_META,
   PAYMENT_LABEL,
 } from '@/utils/format';
+
+const app = useAppStore();
 
 /* ------------------------------- 登录态 ------------------------------- */
 
@@ -292,7 +297,7 @@ async function submitReview() {
   try {
     if (reviewMode.value === 'approve') {
       await apiAdmin(`/api/admin/orders/${o.id}/refund/approve`, { method: 'POST' });
-      notify(`已通过退款审核，退款 ${fmtMoney(refundAmountOf(o))}（模拟原路退回）`);
+      notify(app.isDemo ? `已通过退款审核，退款 ${fmtMoney(refundAmountOf(o))}（模拟原路退回）` : `已通过退款审核，退款 ${fmtMoney(refundAmountOf(o))} 已原路退回`);
     } else {
       await apiAdmin(`/api/admin/orders/${o.id}/refund/reject`, {
         method: 'POST',
@@ -391,6 +396,66 @@ const expandedOrders = ref<Record<string, boolean>>({});
 
 function toggleOrder(id: string) {
   expandedOrders.value[id] = !expandedOrders.value[id];
+}
+
+/* ------------------------------- 充值处理 ------------------------------- */
+
+const sessionOpen = ref(false);
+const sessionBusyId = ref<string | null>(null);
+const sessionInfo = ref<{ orderNo: string; session: string } | null>(null);
+
+async function viewSession(o: AdminOrder) {
+  if (sessionBusyId.value) return;
+  sessionBusyId.value = o.id;
+  try {
+    const res = await apiAdmin<{ session: string }>(`/api/admin/orders/${o.id}/session`);
+    sessionInfo.value = { orderNo: o.orderNo, session: res.session };
+    sessionOpen.value = true;
+  } catch (err) {
+    if (!handleAuthError(err)) notify(errorMessage(err, 'Session 读取失败，请稍后重试'), 'error');
+  } finally {
+    sessionBusyId.value = null;
+  }
+}
+
+async function copySession() {
+  if (!sessionInfo.value) return;
+  const ok = await copyText(sessionInfo.value.session);
+  notify(ok ? 'Session 已复制' : '复制失败，请手动选择复制', ok ? 'success' : 'error');
+}
+
+const deliverOpen = ref(false);
+const deliverOrder = ref<AdminOrder | null>(null);
+const deliverNote = ref('');
+const deliverError = ref('');
+const deliverSubmitting = ref(false);
+
+function openDeliver(o: AdminOrder) {
+  deliverOrder.value = o;
+  deliverNote.value = '';
+  deliverError.value = '';
+  deliverSubmitting.value = false;
+  deliverOpen.value = true;
+}
+
+async function submitDeliver() {
+  const o = deliverOrder.value;
+  if (!o || deliverSubmitting.value) return;
+  deliverSubmitting.value = true;
+  deliverError.value = '';
+  try {
+    await apiAdmin(`/api/admin/orders/${o.id}/deliver`, {
+      method: 'POST',
+      body: { note: deliverNote.value.trim() },
+    });
+    deliverOpen.value = false;
+    notify('订单已标记为充值完成，用户端将同步更新');
+    await Promise.all([loadOrders(), refreshOverview()]);
+  } catch (err) {
+    if (!handleAuthError(err)) deliverError.value = errorMessage(err, '操作失败，请稍后重试');
+  } finally {
+    deliverSubmitting.value = false;
+  }
 }
 
 function statusCount(key: string): number {
@@ -798,7 +863,7 @@ onMounted(bootstrap);
           {{ loggingIn ? '登录中…' : '登录管理后台' }}
         </button>
       </form>
-      <div class="login-hint">
+      <div v-if="app.isDemo" class="login-hint">
         <AppIcon name="info" :size="15" />
         <p>
           演示环境默认管理员账号为 <strong>root</strong>，初始密码为 <strong>root123456</strong>（可通过服务端环境变量
@@ -1108,6 +1173,26 @@ onMounted(bootstrap);
                 <div v-if="o.invoiceServiceFee != null"><span>开票服务费</span><strong>{{ fmtMoney(o.invoiceServiceFee) }}（8%，已支付{{ o.invoiceAmount != null ? `，发票金额 ${fmtMoney(o.invoiceAmount)}` : '' }}）</strong></div>
                 <div><span>交付备注</span><strong>{{ o.deliveryNote || '—' }}</strong></div>
               </div>
+              <div v-if="o.hasSession || o.status === 'delivering'" class="ao-fulfill">
+                <button
+                  v-if="o.hasSession"
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  :disabled="sessionBusyId === o.id"
+                  @click="viewSession(o)"
+                >
+                  <AppIcon name="copy" :size="14" /> {{ sessionBusyId === o.id ? '读取中…' : '查看 Session' }}
+                </button>
+                <button
+                  v-if="o.status === 'delivering'"
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  @click="openDeliver(o)"
+                >
+                  <AppIcon name="check" :size="14" /> 完成充值
+                </button>
+                <span v-if="o.status === 'delivering'" class="ao-fulfill-tip">请先使用用户提交的 Session 完成充值，再点击“完成充值”通知用户。</span>
+              </div>
               <div class="ao-timeline">
                 <h4>订单进度</h4>
                 <ol>
@@ -1128,7 +1213,7 @@ onMounted(bootstrap);
         <div class="panel-head">
           <div>
             <h2>退款审核</h2>
-            <p>用户提交退款申请后订单进入“退款审核中”，由管理员在此审核：通过后按剩余天数折算金额模拟原路退回；驳回后订单恢复为已完成（权益卡与分享同步恢复）。仅支持订阅掉线退款，权益卡订单沿用“未使用才可退”规则。</p>
+            <p>用户提交退款申请后订单进入“退款审核中”，由管理员在此审核：通过后按剩余天数折算金额{{ app.isDemo ? '模拟原路退回' : '通过支付渠道原路退回' }}；驳回后订单恢复为已完成（权益卡与分享同步恢复）。仅支持订阅掉线退款，权益卡订单沿用“未使用才可退”规则。</p>
           </div>
         </div>
 
@@ -1559,7 +1644,7 @@ onMounted(bootstrap);
     <BaseDialog
       v-model:open="reviewOpen"
       :title="reviewMode === 'approve' ? '通过退款审核' : '驳回退款申请'"
-      :subtitle="reviewMode === 'approve' ? '通过后将模拟原路退回退款金额，操作不可撤销' : '驳回后订单恢复为已完成状态'"
+      :subtitle="reviewMode === 'approve' ? (app.isDemo ? '通过后将模拟原路退回退款金额，操作不可撤销' : '通过后将调用支付渠道原路退回退款金额，操作不可撤销') : '驳回后订单恢复为已完成状态'"
       :width="520"
       :closable="!reviewBusy"
       :close-on-backdrop="!reviewBusy"
@@ -1591,8 +1676,8 @@ onMounted(bootstrap);
         </label>
         <div v-else class="rf-review-tip">
           <AppIcon name="info" :size="15" />
-          <span v-if="reviewOrder.productKind === 'benefit-card'">通过后权益卡保持作废，好友分享保持取消，退款 {{ fmtMoney(refundAmountOf(reviewOrder)) }} 模拟原路退回。</span>
-          <span v-else>通过后订单将变为“已退款”，按剩余 {{ reviewOrder.refundRemainingDays ?? 0 }} 天折算退款 {{ fmtMoney(refundAmountOf(reviewOrder)) }}（模拟原路退回）。</span>
+          <span v-if="reviewOrder.productKind === 'benefit-card'">通过后权益卡保持作废，好友分享保持取消，退款 {{ fmtMoney(refundAmountOf(reviewOrder)) }} {{ app.isDemo ? '模拟原路退回' : '原路退回' }}。</span>
+          <span v-else>通过后订单将变为“已退款”，按剩余 {{ reviewOrder.refundRemainingDays ?? 0 }} 天折算退款 {{ fmtMoney(refundAmountOf(reviewOrder)) }}（{{ app.isDemo ? '模拟原路退回' : '原路退回' }}）。</span>
         </div>
         <p v-if="reviewError" class="field-error" role="alert">{{ reviewError }}</p>
       </div>
@@ -1603,6 +1688,72 @@ onMounted(bootstrap);
         </button>
         <button v-else type="button" class="btn btn-danger" :disabled="reviewBusy" @click="submitReview">
           {{ reviewBusy ? '处理中…' : '确认驳回' }}
+        </button>
+      </template>
+    </BaseDialog>
+
+    <!-- 查看 Session 弹窗 -->
+    <BaseDialog
+      v-model:open="sessionOpen"
+      title="用户提交的 Session"
+      :subtitle="sessionInfo ? `订单号 ${sessionInfo.orderNo} · 仅用于本次充值，请勿外传` : ''"
+      :width="620"
+    >
+      <div v-if="sessionInfo" class="ao-session">
+        <textarea class="textarea ao-session-text" rows="8" readonly spellcheck="false" :value="sessionInfo.session" />
+        <p class="ao-session-tip">
+          <AppIcon name="shield" :size="14" />
+          <span>Session 为敏感登录凭据，仅用于为对应用户完成本次充值。完成充值后请在订单中点击“完成充值”。</span>
+        </p>
+      </div>
+      <template #footer>
+        <button type="button" class="btn btn-secondary" @click="sessionOpen = false">关闭</button>
+        <button type="button" class="btn btn-primary" @click="copySession">
+          <AppIcon name="copy" :size="14" /> 复制 Session
+        </button>
+      </template>
+    </BaseDialog>
+
+    <!-- 完成充值弹窗 -->
+    <BaseDialog
+      v-model:open="deliverOpen"
+      title="完成充值"
+      subtitle="确认已使用用户 Session 完成充值后，将订单标记为已完成并通知用户"
+      :width="520"
+      :closable="!deliverSubmitting"
+      :close-on-backdrop="!deliverSubmitting"
+    >
+      <div v-if="deliverOrder" class="rf-review">
+        <div class="rf-review-brief">
+          <div class="rr-main">
+            <strong>{{ deliverOrder.productTitle }}</strong>
+            <span>{{ deliverOrder.email }} · 订单号 {{ deliverOrder.orderNo }}</span>
+          </div>
+          <span class="tag tag--blue">{{ deliverOrder.skuName }} × {{ deliverOrder.quantity }}</span>
+        </div>
+        <div class="rf-review-grid">
+          <div><span>充值账号</span><strong>{{ deliverOrder.account || '—' }}</strong></div>
+          <div><span>实付金额</span><strong>{{ fmtMoney(deliverOrder.total) }}</strong></div>
+          <div><span>兑换方式</span><strong>{{ deliverOrder.redeemMode === 'later' ? '稍后兑换' : '立即兑换' }}</strong></div>
+          <div><span>是否已提交 Session</span><strong>{{ deliverOrder.hasSession ? '已提交' : '未提交' }}</strong></div>
+        </div>
+        <label class="a-field rr-reason">
+          <span>交付备注（选填，将展示给用户）</span>
+          <textarea
+            v-model="deliverNote"
+            class="textarea"
+            rows="2"
+            maxlength="200"
+            placeholder="如：已开通 Plus 1 个月，到期时间 2027-01-17"
+            :disabled="deliverSubmitting"
+          />
+        </label>
+        <p v-if="deliverError" class="field-error" role="alert">{{ deliverError }}</p>
+      </div>
+      <template #footer>
+        <button type="button" class="btn btn-ghost" :disabled="deliverSubmitting" @click="deliverOpen = false">取消</button>
+        <button type="button" class="btn btn-primary" :disabled="deliverSubmitting" @click="submitDeliver">
+          {{ deliverSubmitting ? '提交中…' : '确认完成充值' }}
         </button>
       </template>
     </BaseDialog>
@@ -2347,6 +2498,49 @@ onMounted(bootstrap);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
+
+.ao-fulfill {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-2);
+}
+
+.ao-fulfill-tip {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ao-session {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ao-session-text {
+  min-height: 150px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  word-break: break-all;
+}
+
+.ao-session-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ao-session-tip :deep(svg) { flex: none; margin-top: 2px; color: var(--indigo); }
 
 .ao-timeline h4 {
   margin-bottom: 6px;

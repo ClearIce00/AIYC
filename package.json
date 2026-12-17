@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "AI云充 · GPT 订阅充值站（学习演示项目，支付与验证码均为本地模拟）",
+  "description": "AI云充 · GPT 订阅充值站（支持真实支付/邮件/发货与演示模式切换）",
   "scripts": {
     "dev": "concurrently -k -n server,web -c magenta,cyan \"node server/index.mjs\" \"vite\"",
     "dev:web": "vite",
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "express": "^4.21.2",
+    "nodemailer": "^7.0.13",
     "pinia": "^2.3.1",
     "qrcode": "^1.5.4",
     "vue": "^3.5.13",

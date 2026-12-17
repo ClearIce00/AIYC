@@ -1,3 +1,5 @@
+export type PayMethod = 'alipay' | 'wechat';
+
 export interface SiteConfig {
   brand: string;
   tagline: string;
@@ -10,6 +12,14 @@ export interface SiteConfig {
   payExpireMinutes: number;
   deliverDelayMs: number;
   refundDelayMs: number;
+  mode?: 'real' | 'demo';
+  demo?: boolean;
+  payMethods?: PayMethod[];
+  footerNote?: string;
+  supportQq?: string;
+  supportQrUrl?: string;
+  supportEmail?: string;
+  tutorialVideoUrl?: string;
 }
 
 export interface Sku {
@@ -212,8 +222,10 @@ export interface Order {
   invoiceAmount?: number;
   invoiceServiceFee?: number;
   invoiceFeePaidAt?: number;
+  invoicePayment?: PaymentInfo | null;
   pendingExpiresIn?: number;
   payment?: PaymentInfo;
+  hasSession?: boolean;
 }
 
 export interface SendCodeResult {
@@ -221,8 +233,13 @@ export interface SendCodeResult {
   email: string;
   cooldown: number;
   expiresIn: number;
-  devCode: string;
-  demo: boolean;
+  devCode?: string;
+  demo?: boolean;
+}
+
+export interface InvoiceResult {
+  order: Order;
+  payment?: PaymentInfo | null;
 }
 
 export interface SliderChallenge {

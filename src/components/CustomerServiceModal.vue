@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useAppStore } from '@/stores/app';
 import { useUiStore } from '@/stores/ui';
 import { copyText } from '@/utils/format';
 import AppIcon from './AppIcon.vue';
 import BaseDialog from './BaseDialog.vue';
 
 const ui = useUiStore();
+const app = useAppStore();
 
 const DEMO_QQ = '800-123-456';
 
@@ -14,23 +16,38 @@ const open = computed({
   set: (value: boolean) => { ui.csOpen = value; },
 });
 
-const notices = [
+const supportQq = computed(() => (app.isDemo ? DEMO_QQ : (app.site?.supportQq || '')));
+const supportQrUrl = computed(() => (app.isDemo ? '' : (app.site?.supportQrUrl || '')));
+const supportEmail = computed(() => (app.isDemo ? '' : (app.site?.supportEmail || '')));
+const hasSupport = computed(() => !!(supportQq.value || supportQrUrl.value || supportEmail.value));
+
+const notices = computed(() => [
   '下单前请确认邮箱可正常接收通知，并核对所选规格与价格明细。',
   '整个充值流程只需要 Session，客服不会向你索要账号密码或邮箱验证码。',
-  '支付成功后系统自动充值，通常 1–2 分钟完成；超时未支付订单会自动取消并退回优惠。',
+  app.isDemo
+    ? '支付成功后系统自动充值，通常 1–2 分钟完成；超时未支付订单会自动取消并退回优惠。'
+    : '支付成功后请留意订单进度，充值完成后订单状态会更新为“已完成”；超时未支付订单会自动取消并退回优惠。',
   '充值完成后 30 天内享质保，掉订阅可凭订单号申请售后或退款。',
-];
+]);
 
 async function copyQq() {
-  const ok = await copyText(DEMO_QQ);
-  ui.toast(ok ? `客服 QQ 已复制：${DEMO_QQ}（演示）` : `客服 QQ：${DEMO_QQ}（演示）`, ok ? 'success' : 'info');
+  if (!supportQq.value) return;
+  const ok = await copyText(supportQq.value);
+  const text = `客服 QQ：${supportQq.value}`;
+  ui.toast(ok ? `客服 QQ 已复制：${supportQq.value}` : text, ok ? 'success' : 'info');
+}
+
+async function copyEmail() {
+  if (!supportEmail.value) return;
+  const ok = await copyText(supportEmail.value);
+  ui.toast(ok ? `客服邮箱已复制：${supportEmail.value}` : `客服邮箱：${supportEmail.value}`, ok ? 'success' : 'info');
 }
 </script>
 
 <template>
-  <BaseDialog v-model:open="open" title="专属客服" subtitle="购买须知与联系方式（演示占位）" :width="540">
+  <BaseDialog v-model:open="open" title="专属客服" :subtitle="app.isDemo ? '购买须知与联系方式（演示占位）' : '购买须知与联系方式'" :width="540">
     <div class="cs-grid">
-      <div class="cs-qr" role="img" aria-label="客服二维码占位">
+      <div v-if="app.isDemo" class="cs-qr" role="img" aria-label="客服二维码占位">
         <div class="qr-box">
           <span class="qr-corner qr-corner--tl" />
           <span class="qr-corner qr-corner--tr" />
@@ -39,6 +56,20 @@ async function copyQq() {
         </div>
         <strong>扫码添加专属客服</strong>
         <span>演示站点未接入真实客服二维码</span>
+      </div>
+      <div v-else-if="supportQrUrl" class="cs-qr">
+        <img class="cs-qr-img" :src="supportQrUrl" alt="客服二维码">
+        <strong>扫码添加专属客服</strong>
+        <span>添加时请备注订单号</span>
+      </div>
+      <div v-else class="cs-qr cs-qr--info">
+        <div class="qr-box">
+          <AppIcon name="headset" :size="40" />
+        </div>
+        <strong>联系专属客服</strong>
+        <span v-if="supportQq">客服 QQ：{{ supportQq }}</span>
+        <span v-if="supportEmail">客服邮箱：{{ supportEmail }}</span>
+        <span v-if="!hasSupport">请通过订单页面或站内公告中的方式联系客服</span>
       </div>
 
       <div class="cs-notice">
@@ -51,9 +82,13 @@ async function copyQq() {
 
     <template #footer>
       <button type="button" class="btn btn-secondary" @click="ui.csOpen = false">关闭</button>
-      <button type="button" class="btn btn-primary" @click="copyQq">
+      <button v-if="supportQq" type="button" class="btn btn-primary" @click="copyQq">
         <AppIcon name="copy" :size="16" />
-        复制客服 QQ（演示）
+        {{ app.isDemo ? '复制客服 QQ（演示）' : '复制客服 QQ' }}
+      </button>
+      <button v-if="!app.isDemo && supportEmail" type="button" class="btn btn-primary" @click="copyEmail">
+        <AppIcon name="copy" :size="16" />
+        复制客服邮箱
       </button>
     </template>
   </BaseDialog>
@@ -77,6 +112,16 @@ async function copyQq() {
   border-radius: 14px;
   background: var(--card-2);
   text-align: center;
+  word-break: break-all;
+}
+
+.cs-qr-img {
+  width: 124px;
+  height: 124px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #fff;
 }
 
 .qr-box {
@@ -93,6 +138,8 @@ async function copyQq() {
     var(--card);
   color: var(--indigo);
 }
+
+.cs-qr--info .qr-box { background: var(--purple-soft); }
 
 .qr-corner {
   position: absolute;
@@ -142,9 +189,10 @@ async function copyQq() {
 
 @media (max-width: 560px) {
   .cs-grid { grid-template-columns: 1fr; }
-  .cs-qr { flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px; }
+  .cs-qr { flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px; flex-wrap: wrap; }
   .cs-qr :deep(strong),
   .cs-qr :deep(span) { display: block; }
   .cs-qr .qr-box { flex: none; width: 76px; height: 76px; margin-bottom: 0; }
+  .cs-qr-img { width: 76px; height: 76px; margin-bottom: 0; flex: none; }
 }
 </style>

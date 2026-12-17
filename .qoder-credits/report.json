@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3.2,
-  "generatedAt": "2026-12-17T14:29:20.069Z",
+  "generatedAt": "2026-12-17T15:06:27.445Z",
   "source": "desktop-rich",
   "usageSource": "transcript-ratio",
   "availability": {
@@ -31,19 +31,19 @@
     "model": "dfmodel",
     "modelSource": "runtime-config",
     "cwd": "C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba",
-    "turns": 52,
-    "roundTrips": 1052,
-    "compactions": 18,
+    "turns": 62,
+    "roundTrips": 1260,
+    "compactions": 22,
     "startedAt": "2026-12-17T08:54:33.643Z",
-    "endedAt": "2026-12-17T14:29:19.220Z"
+    "endedAt": "2026-12-17T15:06:26.609Z"
   },
   "context": {
     "contextWindow": 200000,
     "contextWindowSource": "fallback",
     "systemPromptTokens": 19484,
-    "netContextTokens": 86874,
-    "peakContextTokens": 86874,
-    "peakContextRatio": 0.43437,
+    "netContextTokens": 112063,
+    "peakContextTokens": 112063,
+    "peakContextRatio": 0.560315,
     "peakSessionTokens": 167869,
     "peakSessionRatio": 0.839345,
     "peakSessionNotable": true,
@@ -54,50 +54,50 @@
     },
     "userContextLimit": 200000,
     "userContextLimitSource": "default",
-    "peakUserRatio": 0.43437,
+    "peakUserRatio": 0.560315,
     "peakUserAdvice": {
       "level": "mid",
       "tone": "info",
       "text": "已过盈亏线（39%）但还没进性价比区间，压缩有净收益但不大；不急着压"
     },
-    "currentContextTokens": 86874,
-    "netUserRatio": 0.43437,
+    "currentContextTokens": 112063,
+    "netUserRatio": 0.560315,
     "netUserAdvice": {
       "level": "mid",
       "tone": "info",
       "text": "已过盈亏线（39%）但还没进性价比区间，压缩有净收益但不大；不急着压"
     },
-    "netWindowRatio": 0.43437,
-    "observedAutoCompactions": 18,
+    "netWindowRatio": 0.560315,
+    "observedAutoCompactions": 22,
     "observedAutoTriggerTokens": 168889,
     "autoTriggerRatio": 0.844445,
     "thresholdNotEnforced": false
   },
   "totals": {
-    "billedInputTokens": 109961337,
-    "netContextTokens": 86874,
-    "peakContextTokens": 86874,
-    "amplification": 1265.76,
-    "attributedTokens": 109961337,
+    "billedInputTokens": 131644441,
+    "netContextTokens": 112063,
+    "peakContextTokens": 112063,
+    "amplification": 1174.74,
+    "attributedTokens": 131644441,
     "coverage": 1,
-    "credits": 320.412,
-    "originalCredits": 320.412,
+    "credits": 373.546,
+    "originalCredits": 373.546,
     "outputTokens": 0,
     "cachedTokens": 0,
     "cachedTrips": 0,
     "cachedShare": 0,
-    "toolCalls": 1523,
-    "fileReads": 920
+    "toolCalls": 1897,
+    "fileReads": 1181
   },
   "creditsCoverage": {
-    "trips": 1052,
-    "roundTrips": 1052,
-    "tokens": 109961337,
+    "trips": 1260,
+    "roundTrips": 1260,
+    "tokens": 131644441,
     "tokenShare": 1,
     "full": true
   },
   "compactionCost": {
-    "count": 18,
+    "count": 22,
     "items": [
       {
         "index": 1,
@@ -350,22 +350,78 @@
         "proxy": null,
         "effectiveInputTokens": 168191,
         "effectiveOutputTokens": 10299
+      },
+      {
+        "index": 19,
+        "at": "2026-12-17T14:44:02.730Z",
+        "trigger": "auto",
+        "preTokens": 167302,
+        "postTokens": 5001,
+        "messagesSummarized": 309,
+        "nextRequestIndex": 1095,
+        "nextInputTokens": 43832,
+        "savedTokens": 123470,
+        "proxy": null,
+        "effectiveInputTokens": 167302,
+        "effectiveOutputTokens": 5001
+      },
+      {
+        "index": 20,
+        "at": "2026-12-17T14:49:50.390Z",
+        "trigger": "auto",
+        "preTokens": 184293,
+        "postTokens": 25815,
+        "messagesSummarized": 119,
+        "nextRequestIndex": 1114,
+        "nextInputTokens": 66054,
+        "savedTokens": 118239,
+        "proxy": null,
+        "effectiveInputTokens": 184293,
+        "effectiveOutputTokens": 25815
+      },
+      {
+        "index": 21,
+        "at": "2026-12-17T14:53:22.042Z",
+        "trigger": "auto",
+        "preTokens": 170097,
+        "postTokens": 8903,
+        "messagesSummarized": 232,
+        "nextRequestIndex": 1152,
+        "nextInputTokens": 51305,
+        "savedTokens": 118792,
+        "proxy": null,
+        "effectiveInputTokens": 170097,
+        "effectiveOutputTokens": 8903
+      },
+      {
+        "index": 22,
+        "at": "2026-12-17T14:57:44.989Z",
+        "trigger": "auto",
+        "preTokens": 167788,
+        "postTokens": 7433,
+        "messagesSummarized": 239,
+        "nextRequestIndex": 1202,
+        "nextInputTokens": 44506,
+        "savedTokens": 123282,
+        "proxy": null,
+        "effectiveInputTokens": 167788,
+        "effectiveOutputTokens": 7433
       }
     ],
     "totals": {
-      "preTokens": 3055668,
-      "postTokens": 201614,
-      "savedTokens": 2163939,
+      "preTokens": 3745148,
+      "postTokens": 248766,
+      "savedTokens": 2647722,
       "measured": 0
     }
   },
   "proxy": {
     "matched": 0,
-    "requests": 1052,
+    "requests": 1260,
     "breakdown": {
       "proxy": 0,
       "transcriptTokens": 0,
-      "transcriptRatio": 1052
+      "transcriptRatio": 1260
     },
     "logPath": "C:\\Users\\XuX\\.qoder-credits-proxy\\usage.jsonl",
     "logExists": false,
@@ -382,111 +438,129 @@
     {
       "key": "tool_result",
       "label": "工具返回",
-      "tokens": 27529230,
-      "share": 0.2503537191732576
+      "tokens": 33579918,
+      "share": 0.2550804112844751
     },
     {
       "key": "system",
       "label": "系统提示词",
-      "tokens": 20497168,
-      "share": 0.1864034083179618
+      "tokens": 24549840,
+      "share": 0.18648596031487574
     },
     {
       "key": "compact_summary",
       "label": "压缩摘要",
-      "tokens": 9120170,
-      "share": 0.08293979211921065
+      "tokens": 11166156,
+      "share": 0.08482056728525506
     },
     {
       "key": "assistant_thinking",
       "label": "模型思考",
-      "tokens": 9857023,
-      "share": 0.08964080561020472
+      "tokens": 10968269,
+      "share": 0.08331737237492393
     },
     {
       "key": "assistant_tool_use",
       "label": "工具调用",
-      "tokens": 10760365,
-      "share": 0.09785589460350672
+      "tokens": 13199132,
+      "share": 0.10026350004206329
     },
     {
       "key": "assistant_text",
       "label": "模型回复",
-      "tokens": 351038,
-      "share": 0.0031923796554307504
+      "tokens": 408131,
+      "share": 0.0031002549301961824
     },
     {
       "key": "user_input",
       "label": "用户输入",
-      "tokens": 6115587,
-      "share": 0.05561579028630547
+      "tokens": 7187314,
+      "share": 0.0545964093883162
     },
     {
       "key": "attachment",
       "label": "附件/技能",
-      "tokens": 25730756,
-      "share": 0.23399821023412237
+      "tokens": 30585680,
+      "share": 0.23233552437989544
     }
   ],
   "byCategoryDetail": [
     {
       "key": "tool_result",
       "label": "工具返回",
-      "tokens": 27529230,
-      "share": 0.2503537191732576,
+      "tokens": 33579918,
+      "share": 0.2550804112844751,
       "children": [
         {
           "tool": "Bash",
           "label": "（无路径）",
           "kind": "shell",
-          "tokens": 9567643,
-          "share": 0.08700915350577614,
-          "catShare": 0.34754488087137764,
-          "trips": 16590
-        },
-        {
-          "tool": "Read",
-          "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
-          "kind": "read",
-          "tokens": 1858563,
-          "share": 0.01690197230851021,
-          "catShare": 0.06751236755869076,
-          "trips": 846
-        },
-        {
-          "tool": "Read",
-          "label": "src/views/ProductView.vue",
-          "kind": "read",
-          "tokens": 1476241,
-          "share": 0.013425090710487139,
-          "catShare": 0.05362449079974038,
-          "trips": 696
+          "tokens": 10692366,
+          "share": 0.0812215566023787,
+          "catShare": 0.31841549961983323,
+          "trips": 19399
         },
         {
           "tool": "Read",
           "label": "server/store.mjs",
           "kind": "read",
-          "tokens": 1097950,
-          "share": 0.009984875314088357,
-          "catShare": 0.03988307162786071,
-          "trips": 383
+          "tokens": 1970472,
+          "share": 0.014968135340093312,
+          "catShare": 0.058680065884793846,
+          "trips": 938
+        },
+        {
+          "tool": "Read",
+          "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
+          "kind": "read",
+          "tokens": 1909419,
+          "share": 0.014504366516446736,
+          "catShare": 0.056861937941094697,
+          "trips": 866
+        },
+        {
+          "tool": "Read",
+          "label": "src/views/ProductView.vue",
+          "kind": "read",
+          "tokens": 1669547,
+          "share": 0.012682241106718723,
+          "catShare": 0.04971860066735982,
+          "trips": 951
         },
         {
           "tool": "Read",
           "label": "docs/01-需求分析与设计文档.md",
           "kind": "read",
-          "tokens": 971156,
-          "share": 0.008831793501026593,
-          "catShare": 0.035277261029681525,
-          "trips": 443
+          "tokens": 1553072,
+          "share": 0.011797473840296767,
+          "catShare": 0.0462500188896896,
+          "trips": 695
+        },
+        {
+          "tool": "Read",
+          "label": "README.md",
+          "kind": "read",
+          "tokens": 1058487,
+          "share": 0.00804049632753543,
+          "catShare": 0.031521418234536136,
+          "trips": 249
+        },
+        {
+          "tool": "Read",
+          "label": "src/views/AdminView.vue",
+          "kind": "read",
+          "tokens": 742489,
+          "share": 0.00564010964507226,
+          "catShare": 0.022111104559817418,
+          "trips": 709
         },
         {
           "tool": "Read",
           "label": "src/components/CouponWallet.vue",
           "kind": "read",
           "tokens": 689336,
-          "share": 0.006268896934073203,
-          "catShare": 0.02504015899893544,
+          "share": 0.005236349390445512,
+          "catShare": 0.020528230153297584,
           "trips": 170
         },
         {
@@ -494,26 +568,17 @@
           "label": "server/store.mjs",
           "kind": "read",
           "tokens": 686636,
-          "share": 0.0062443394263839115,
-          "catShare": 0.02494206775519284,
+          "share": 0.00521583674017035,
+          "catShare": 0.020447813745891507,
           "trips": 416
-        },
-        {
-          "tool": "Read",
-          "label": "README.md",
-          "kind": "read",
-          "tokens": 623253,
-          "share": 0.005667924036822986,
-          "catShare": 0.022639663814622592,
-          "trips": 188
         },
         {
           "tool": "Read",
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-share-captcha.mjs",
           "kind": "read",
           "tokens": 598260,
-          "share": 0.00544063891221627,
-          "catShare": 0.021731807820482466,
+          "share": 0.00454451342097709,
+          "catShare": 0.017816003189319307,
           "trips": 230
         },
         {
@@ -521,8 +586,8 @@
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-mobile.mjs",
           "kind": "read",
           "tokens": 574305,
-          "share": 0.005222791012129392,
-          "catShare": 0.020861647389847453,
+          "share": 0.004362547162666224,
+          "catShare": 0.017102634971844034,
           "trips": 302
         },
         {
@@ -530,145 +595,145 @@
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
           "kind": "read",
           "tokens": 466388,
-          "share": 0.0042413850740000755,
-          "catShare": 0.016941570063374295,
+          "share": 0.00354278820986366,
+          "catShare": 0.013888907392079635,
           "trips": 306
+        },
+        {
+          "tool": "Read",
+          "label": "src/views/OrdersView.vue",
+          "kind": "read",
+          "tokens": 435590,
+          "share": 0.003308833866578506,
+          "catShare": 0.012971728600862148,
+          "trips": 241
+        },
+        {
+          "tool": "Read",
+          "label": "src/data/productDetails.ts",
+          "kind": "read",
+          "tokens": 428065,
+          "share": 0.0032516728120911913,
+          "catShare": 0.012747638267153354,
+          "trips": 171
         },
         {
           "tool": "Read",
           "label": "src/views/AdminView.vue",
           "kind": "read",
           "tokens": 382348,
-          "share": 0.00347711603663911,
-          "catShare": 0.013888813188482205,
+          "share": 0.002904401624471006,
+          "catShare": 0.01138621978005167,
           "trips": 199
         },
         {
-          "tool": "Read",
-          "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/smoke-new.mjs",
-          "kind": "read",
-          "tokens": 379774,
-          "share": 0.003453705871712664,
-          "catShare": 0.013795304831571218,
-          "trips": 190
-        },
-        {
-          "tool": "Read",
-          "label": "src/components/OrderConfirmDialog.vue",
-          "kind": "read",
-          "tokens": 353375,
-          "share": 0.0032136260286350087,
-          "catShare": 0.012836342273034158,
-          "trips": 184
-        },
-        {
-          "tool": "Read",
-          "label": "src/data/productDetails.ts",
-          "kind": "read",
-          "tokens": 308261,
-          "share": 0.002803359898375272,
-          "catShare": 0.011197596375371613,
-          "trips": 81
-        },
-        {
           "tool": null,
-          "label": "其他 298 项",
+          "label": "其他 344 项",
           "kind": null,
-          "tokens": 7495740,
-          "share": 0.06816705060238246,
-          "catShare": 0.27228295560173954,
-          "trips": 22293
+          "tokens": 9723138,
+          "share": 0.07385908867866972,
+          "catShare": 0.2895521781023762,
+          "trips": 28445
         }
       ]
     },
     {
       "key": "system",
       "label": "系统提示词",
-      "tokens": 20497168,
-      "share": 0.1864034083179618,
+      "tokens": 24549840,
+      "share": 0.18648596031487574,
       "children": []
     },
     {
       "key": "compact_summary",
       "label": "压缩摘要",
-      "tokens": 9120170,
-      "share": 0.08293979211921065,
+      "tokens": 11166156,
+      "share": 0.08482056728525506,
       "children": []
     },
     {
       "key": "assistant_thinking",
       "label": "模型思考",
-      "tokens": 9857023,
-      "share": 0.08964080561020472,
+      "tokens": 10968269,
+      "share": 0.08331737237492393,
       "children": []
     },
     {
       "key": "assistant_tool_use",
       "label": "工具调用",
-      "tokens": 10760365,
-      "share": 0.09785589460350672,
+      "tokens": 13199132,
+      "share": 0.10026350004206329,
       "children": [
         {
           "tool": "Bash",
           "label": "（无路径）",
           "kind": "shell",
-          "tokens": 1938337,
-          "share": 0.017627437228145675,
-          "catShare": 0.1801366928335658,
-          "trips": 16590
+          "tokens": 2273251,
+          "share": 0.01726811405631156,
+          "catShare": 0.17222732149852255,
+          "trips": 19399
         },
         {
           "tool": "Write",
           "label": "src/views/AdminView.vue",
           "kind": "write",
           "tokens": 832436,
-          "share": 0.007570259389073923,
-          "catShare": 0.07736130173605954,
+          "share": 0.006323364948310819,
+          "catShare": 0.06306746668187321,
           "trips": 48
+        },
+        {
+          "tool": "Edit",
+          "label": "docs/01-需求分析与设计文档.md",
+          "kind": "write",
+          "tokens": 820976,
+          "share": 0.006236317073074949,
+          "catShare": 0.06219927561334526,
+          "trips": 2114
         },
         {
           "tool": "Write",
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-share-captcha.mjs",
           "kind": "write",
           "tokens": 750071,
-          "share": 0.006821222806488003,
-          "catShare": 0.06970681566119535,
+          "share": 0.005697701886069865,
+          "catShare": 0.056827278956744214,
           "trips": 54
-        },
-        {
-          "tool": "Edit",
-          "label": "docs/01-需求分析与设计文档.md",
-          "kind": "write",
-          "tokens": 439505,
-          "share": 0.003996905824527905,
-          "catShare": 0.04084481410877291,
-          "trips": 1274
-        },
-        {
-          "tool": "Edit",
-          "label": "src/views/ProductView.vue",
-          "kind": "write",
-          "tokens": 403106,
-          "share": 0.0036658903040185323,
-          "catShare": 0.0374621306041094,
-          "trips": 1142
         },
         {
           "tool": "Edit",
           "label": "README.md",
           "kind": "write",
-          "tokens": 358979,
-          "share": 0.0032645918682931395,
-          "catShare": 0.033361218366258244,
-          "trips": 975
+          "tokens": 653430,
+          "share": 0.004963594738197216,
+          "catShare": 0.049505500367679686,
+          "trips": 1726
+        },
+        {
+          "tool": "Edit",
+          "label": "server/store.mjs",
+          "kind": "write",
+          "tokens": 465875,
+          "share": 0.0035388859260603494,
+          "catShare": 0.03529585466870486,
+          "trips": 1040
+        },
+        {
+          "tool": "Edit",
+          "label": "src/views/ProductView.vue",
+          "kind": "write",
+          "tokens": 409186,
+          "share": 0.0031082651204754905,
+          "catShare": 0.031000963652490568,
+          "trips": 1192
         },
         {
           "tool": "Write",
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-mobile.mjs",
           "kind": "write",
           "tokens": 343489,
-          "share": 0.003123723448431532,
-          "catShare": 0.031921668705684615,
+          "share": 0.002609216190205721,
+          "catShare": 0.026023589732166574,
           "trips": 53
         },
         {
@@ -676,8 +741,8 @@
           "label": "src/data/productDetails.ts",
           "kind": "write",
           "tokens": 323699,
-          "share": 0.0029437565387990194,
-          "catShare": 0.030082567337681144,
+          "share": 0.00245889155933924,
+          "catShare": 0.02452429406820695,
           "trips": 75
         },
         {
@@ -685,8 +750,8 @@
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-admin.mjs",
           "kind": "write",
           "tokens": 308393,
-          "share": 0.0028045618999151295,
-          "catShare": 0.028660122226450185,
+          "share": 0.0023426236145734996,
+          "catShare": 0.02336467022985139,
           "trips": 33
         },
         {
@@ -694,17 +759,26 @@
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
           "kind": "write",
           "tokens": 277476,
-          "share": 0.002523398392447766,
-          "catShare": 0.025786881849806716,
+          "share": 0.002107770437623014,
+          "catShare": 0.02102231057901177,
           "trips": 618
+        },
+        {
+          "tool": "Edit",
+          "label": "src/views/AdminView.vue",
+          "kind": "write",
+          "tokens": 271584,
+          "share": 0.0020630105482098357,
+          "catShare": 0.020575888008540957,
+          "trips": 891
         },
         {
           "tool": "Write",
           "label": "src/views/OrdersView.vue",
           "kind": "write",
           "tokens": 231819,
-          "share": 0.002108186165886819,
-          "catShare": 0.02154378307437467,
+          "share": 0.0017609476532762858,
+          "catShare": 0.017563197499962796,
           "trips": 30
         },
         {
@@ -712,181 +786,139 @@
           "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/smoke-new.mjs",
           "kind": "write",
           "tokens": 165751,
-          "share": 0.0015073593014007425,
-          "catShare": 0.015403868182987574,
+          "share": 0.0012590827448719357,
+          "catShare": 0.012557737804322771,
           "trips": 85
         },
         {
-          "tool": "Edit",
-          "label": "src/views/AdminView.vue",
+          "tool": "Write",
+          "label": "server/payments.mjs",
           "kind": "write",
-          "tokens": 158797,
-          "share": 0.0014441160622273208,
-          "catShare": 0.014757578662773475,
-          "trips": 545
-        },
-        {
-          "tool": "Edit",
-          "label": "server/store.mjs",
-          "kind": "write",
-          "tokens": 153341,
-          "share": 0.0013944992892461429,
-          "catShare": 0.014250539478448244,
-          "trips": 426
-        },
-        {
-          "tool": "Edit",
-          "label": "src/views/AdminView.vue",
-          "kind": "write",
-          "tokens": 147908,
-          "share": 0.0013450896394236068,
-          "catShare": 0.013745616908144898,
-          "trips": 416
+          "tokens": 163521,
+          "share": 0.001242139148623508,
+          "catShare": 0.012388747132330276,
+          "trips": 33
         },
         {
           "tool": null,
-          "label": "其他 298 项",
+          "label": "其他 344 项",
           "kind": null,
-          "tokens": 3927258,
-          "share": 0.035714896445179736,
-          "catShare": 0.36497440026366973,
-          "trips": 21153
+          "tokens": 4908175,
+          "share": 0.03728357439683888,
+          "catShare": 0.3718559035062351,
+          "trips": 26896
         }
       ]
     },
     {
       "key": "assistant_text",
       "label": "模型回复",
-      "tokens": 351038,
-      "share": 0.0031923796554307504,
+      "tokens": 408131,
+      "share": 0.0031002549301961824,
       "children": []
     },
     {
       "key": "user_input",
       "label": "用户输入",
-      "tokens": 6115587,
-      "share": 0.05561579028630547,
+      "tokens": 7187314,
+      "share": 0.0545964093883162,
       "children": []
     },
     {
       "key": "attachment",
       "label": "附件/技能",
-      "tokens": 25730756,
-      "share": 0.23399821023412237,
+      "tokens": 30585680,
+      "share": 0.23233552437989544,
       "children": []
     }
   ],
   "byTool": [
     {
       "tool": "Read",
-      "tokens": 16337786,
-      "calls": 394,
-      "perCall": 41466,
-      "share": 0.1485775477467588
+      "tokens": 20726330,
+      "calls": 495,
+      "perCall": 41871,
+      "share": 0.15744173860198718
     },
     {
       "tool": "Bash",
-      "tokens": 11505979,
-      "calls": 540,
-      "perCall": 21307,
-      "share": 0.10463659073392188
+      "tokens": 12965618,
+      "calls": 649,
+      "perCall": 19978,
+      "share": 0.09848967065869015
     },
     {
       "tool": "Write",
-      "tokens": 5437309,
-      "calls": 94,
-      "perCall": 57844,
-      "share": 0.04944746310575703
+      "tokens": 6001335,
+      "calls": 109,
+      "perCall": 55058,
+      "share": 0.045587452140890536
     },
     {
       "tool": "Edit",
-      "tokens": 3241020,
-      "calls": 363,
-      "perCall": 8928,
-      "share": 0.029474173689049504
+      "tokens": 4822344,
+      "calls": 486,
+      "perCall": 9923,
+      "share": 0.036631580793581635
     },
     {
       "tool": "Grep",
-      "tokens": 1281284,
-      "calls": 69,
-      "perCall": 18569,
-      "share": 0.011652134905922316
+      "tokens": 1767952,
+      "calls": 91,
+      "perCall": 19428,
+      "share": 0.01342974931732039
     },
     {
       "tool": "mcp_call",
       "tokens": 203615,
       "calls": 5,
       "perCall": 40723,
-      "share": 0.0018516952102869265
+      "share": 0.0015467032218978894
     },
     {
       "tool": "TaskStop",
-      "tokens": 137989,
-      "calls": 46,
-      "perCall": 3000,
-      "share": 0.001254888993983805
+      "tokens": 147246,
+      "calls": 50,
+      "perCall": 2945,
+      "share": 0.0011185099977428705
     },
     {
       "tool": "Monitor",
       "tokens": 52887,
       "calls": 6,
       "perCall": 8814,
-      "share": 0.0004809597355237008
+      "share": 0.0004017410470173407
     },
     {
       "tool": "WebFetch",
       "tokens": 47593,
       "calls": 2,
       "perCall": 23796,
-      "share": 0.0004328119367135042
+      "share": 0.00036152365317557395
     },
     {
       "tool": "mcp_get",
       "tokens": 35268,
       "calls": 1,
       "perCall": 35268,
-      "share": 0.00032072852301814723
+      "share": 0.00026790145438128105
     },
     {
       "tool": "mcp_list",
       "tokens": 7475,
       "calls": 2,
       "perCall": 3738,
-      "share": 0.00006798045755626716
+      "share": 0.00005678342318122563
     },
     {
       "tool": "Skill",
       "tokens": 1390,
       "calls": 1,
       "perCall": 1390,
-      "share": 0.00001263873827237081
+      "share": 0.000010557016672074778
     }
   ],
   "byFile": [
-    {
-      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\flow-desktop.mjs",
-      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 69045,
-      "reads": 50,
-      "trips": 3120,
-      "billed": 2259320,
-      "perRead": 45186,
-      "share": 0.020546491932470656
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\ProductView.vue",
-      "label": "src/views/ProductView.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 81367,
-      "reads": 62,
-      "trips": 3822,
-      "billed": 1946705,
-      "perRead": 31398,
-      "share": 0.017703537891141142
-    },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\docs\\01-需求分析与设计文档.md",
       "label": "docs/01-需求分析与设计文档.md",
@@ -894,46 +926,70 @@
       "tool": "Write",
       "selfTokens": 96391,
       "reads": 97,
-      "trips": 3788,
-      "billed": 1753457,
-      "perRead": 18077,
-      "share": 0.015946126281473544
+      "trips": 6308,
+      "billed": 2906082,
+      "perRead": 29960,
+      "share": 0.022075237224916125
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\store.mjs",
       "label": "server/store.mjs",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 64581,
-      "reads": 42,
-      "trips": 2044,
-      "billed": 1432067,
-      "perRead": 34097,
-      "share": 0.01302336410737486
+      "selfTokens": 119571,
+      "reads": 80,
+      "trips": 4584,
+      "billed": 2675222,
+      "perRead": 33440,
+      "share": 0.02032156919518643
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\flow-desktop.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 71732,
+      "reads": 51,
+      "trips": 3160,
+      "billed": 2310672,
+      "perRead": 45307,
+      "share": 0.017552373306485586
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\ProductView.vue",
+      "label": "src/views/ProductView.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 95710,
+      "reads": 84,
+      "trips": 4568,
+      "billed": 2176992,
+      "perRead": 25917,
+      "share": 0.016536909527206767
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\AdminView.vue",
       "label": "src/views/AdminView.vue",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 28715,
-      "reads": 22,
-      "trips": 2298,
-      "billed": 1341106,
-      "perRead": 60959,
-      "share": 0.0121961613588797
+      "selfTokens": 46995,
+      "reads": 39,
+      "trips": 3516,
+      "billed": 1925117,
+      "perRead": 49362,
+      "share": 0.01462360691710316
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\README.md",
       "label": "README.md",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 47432,
-      "reads": 47,
-      "trips": 2348,
-      "billed": 1048231,
-      "perRead": 22303,
-      "share": 0.009532721660368535
+      "selfTokens": 73356,
+      "reads": 67,
+      "trips": 3972,
+      "billed": 1808518,
+      "perRead": 26993,
+      "share": 0.013737895046680292
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\flow-mobile.mjs",
@@ -945,7 +1001,7 @@
       "trips": 1040,
       "billed": 980270,
       "perRead": 70019,
-      "share": 0.008914683240022729
+      "share": 0.007446349276566803
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/server/store.mjs",
@@ -957,19 +1013,43 @@
       "trips": 2170,
       "billed": 913316,
       "perRead": 30444,
-      "share": 0.00830579135746504
+      "share": 0.006937747736039236
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\CouponWallet.vue",
       "label": "src/components/CouponWallet.vue",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 29741,
-      "reads": 16,
-      "trips": 720,
-      "billed": 875894,
-      "perRead": 54743,
-      "share": 0.007965476328921707
+      "selfTokens": 30288,
+      "reads": 17,
+      "trips": 750,
+      "billed": 883762,
+      "perRead": 51986,
+      "share": 0.006713251142402739
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\data\\productDetails.ts",
+      "label": "src/data/productDetails.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 23357,
+      "reads": 10,
+      "trips": 832,
+      "billed": 804035,
+      "perRead": 80404,
+      "share": 0.0061076261846006695
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\OrdersView.vue",
+      "label": "src/views/OrdersView.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 30549,
+      "reads": 26,
+      "trips": 1526,
+      "billed": 803172,
+      "perRead": 30891,
+      "share": 0.006101069272025013
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\flow-share-captcha.mjs",
@@ -981,19 +1061,7 @@
       "trips": 276,
       "billed": 779548,
       "perRead": 259849,
-      "share": 0.007089291946815173
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\data\\productDetails.ts",
-      "label": "src/data/productDetails.ts",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 18838,
-      "reads": 4,
-      "trips": 312,
-      "billed": 636696,
-      "perRead": 159174,
-      "share": 0.00579017940423662
+      "share": 0.0059216174639317234
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/smoke-new.mjs",
@@ -1005,7 +1073,7 @@
       "trips": 776,
       "billed": 611559,
       "perRead": 55596,
-      "share": 0.005561577539669523
+      "share": 0.004645532294760789
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/flow-share-captcha.mjs",
@@ -1017,7 +1085,7 @@
       "trips": 460,
       "billed": 603393,
       "perRead": 100565,
-      "share": 0.0054873177447834565
+      "share": 0.004583503801426857
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/views/AdminView.vue",
@@ -1029,7 +1097,7 @@
       "trips": 1384,
       "billed": 568621,
       "perRead": 14964,
-      "share": 0.005171097468436187
+      "share": 0.0043193680421838585
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/flow-desktop.mjs",
@@ -1041,19 +1109,7 @@
       "trips": 1140,
       "billed": 566002,
       "perRead": 43539,
-      "share": 0.005147277616565766
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\OrdersView.vue",
-      "label": "src/views/OrdersView.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 22078,
-      "reads": 14,
-      "trips": 600,
-      "billed": 523411,
-      "perRead": 37387,
-      "share": 0.00475995929968247
+      "share": 0.0042994715487283276
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\OrderConfirmDialog.vue",
@@ -1065,7 +1121,7 @@
       "trips": 444,
       "billed": 497238,
       "perRead": 99448,
-      "share": 0.004521933008811536
+      "share": 0.003777127204887819
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/flow-admin.mjs",
@@ -1077,7 +1133,31 @@
       "trips": 430,
       "billed": 408222,
       "perRead": 45358,
-      "share": 0.0037124159258755595
+      "share": 0.003100945361675921
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\index.mjs",
+      "label": "server/index.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 21614,
+      "reads": 26,
+      "trips": 1204,
+      "billed": 400425,
+      "perRead": 15401,
+      "share": 0.0030417154124140118
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\data\\faq.ts",
+      "label": "src/data/faq.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 14020,
+      "reads": 11,
+      "trips": 626,
+      "billed": 330993,
+      "perRead": 30090,
+      "share": 0.0025142951703934773
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/views/OrdersView.vue",
@@ -1089,7 +1169,55 @@
       "trips": 890,
       "billed": 315008,
       "perRead": 21001,
-      "share": 0.002864717619035786
+      "share": 0.0023928711089033503
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\api\\types.ts",
+      "label": "src/api/types.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 15036,
+      "reads": 18,
+      "trips": 778,
+      "billed": 313276,
+      "perRead": 17404,
+      "share": 0.0023797100563289564
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\payments.mjs",
+      "label": "server/payments.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 11903,
+      "reads": 3,
+      "trips": 150,
+      "billed": 295552,
+      "perRead": 98517,
+      "share": 0.002245075350928016
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\LoginView.vue",
+      "label": "src/views/LoginView.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 21604,
+      "reads": 14,
+      "trips": 458,
+      "billed": 293729,
+      "perRead": 20981,
+      "share": 0.0022312275772426553
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\EmailVerifyDialog.vue",
+      "label": "src/components/EmailVerifyDialog.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 18048,
+      "reads": 17,
+      "trips": 662,
+      "billed": 292519,
+      "perRead": 17207,
+      "share": 0.0022220359576818906
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/components/RefundDialog.vue",
@@ -1101,7 +1229,7 @@
       "trips": 248,
       "billed": 292427,
       "perRead": 73107,
-      "share": 0.002659358659832101
+      "share": 0.0022213367429443224
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\BaseDialog.vue",
@@ -1113,7 +1241,7 @@
       "trips": 788,
       "billed": 273793,
       "perRead": 24890,
-      "share": 0.002489904557314882
+      "share": 0.0020797933588759558
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page",
@@ -1125,31 +1253,19 @@
       "trips": 280,
       "billed": 268853,
       "perRead": 89618,
-      "share": 0.0024449800995619154
+      "share": 0.002042268390856104
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\EmailVerifyDialog.vue",
-      "label": "src/components/EmailVerifyDialog.vue",
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\PaymentDialog.vue",
+      "label": "src/components/PaymentDialog.vue",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 14681,
-      "reads": 15,
-      "trips": 582,
-      "billed": 260491,
-      "perRead": 17366,
-      "share": 0.002368935064168603
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\api\\types.ts",
-      "label": "src/api/types.ts",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 9762,
-      "reads": 14,
-      "trips": 684,
-      "billed": 257578,
-      "perRead": 18398,
-      "share": 0.002342441389709238
+      "selfTokens": 26384,
+      "reads": 20,
+      "trips": 468,
+      "billed": 262246,
+      "perRead": 13112,
+      "share": 0.001992081078844064
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/flow-mobile.mjs",
@@ -1161,7 +1277,7 @@
       "trips": 268,
       "billed": 257307,
       "perRead": 51461,
-      "share": 0.0023399729877276046
+      "share": 0.0019545569590318818
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\flow-admin.mjs",
@@ -1173,7 +1289,7 @@
       "trips": 684,
       "billed": 252329,
       "perRead": 22939,
-      "share": 0.0022947052360043733
+      "share": 0.0019167452408563263
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\SliderCaptcha.vue",
@@ -1185,31 +1301,31 @@
       "trips": 234,
       "billed": 250717,
       "perRead": 62679,
-      "share": 0.002280042581991812
+      "share": 0.0019044976668080634
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\index.mjs",
-      "label": "server/index.mjs",
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\pricing.mjs",
+      "label": "server/pricing.mjs",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 11483,
-      "reads": 14,
-      "trips": 634,
-      "billed": 245725,
-      "perRead": 17552,
-      "share": 0.0022346528802999624
+      "selfTokens": 13454,
+      "reads": 11,
+      "trips": 524,
+      "billed": 245288,
+      "perRead": 22299,
+      "share": 0.0018632597918044318
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\LoginView.vue",
-      "label": "src/views/LoginView.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 15413,
-      "reads": 9,
-      "trips": 380,
-      "billed": 244110,
-      "perRead": 27123,
-      "share": 0.002219964395310241
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src",
+      "label": "src",
+      "kind": "search",
+      "tool": "Grep",
+      "selfTokens": 11486,
+      "reads": 8,
+      "trips": 542,
+      "billed": 230461,
+      "perRead": 28808,
+      "share": 0.001750629806041949
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\ProductNoticeDialog.vue",
@@ -1221,7 +1337,7 @@
       "trips": 612,
       "billed": 220155,
       "perRead": 36692,
-      "share": 0.002002108600444475
+      "share": 0.0016723420818359756
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/flow-round2.mjs",
@@ -1233,7 +1349,19 @@
       "trips": 350,
       "billed": 206582,
       "perRead": 41316,
-      "share": 0.0018786812333956556
+      "share": 0.0015692443877747585
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\seed.mjs",
+      "label": "server/seed.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 13544,
+      "reads": 7,
+      "trips": 234,
+      "billed": 202806,
+      "perRead": 28972,
+      "share": 0.0015405622403047061
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/views/ProductView.vue",
@@ -1245,43 +1373,67 @@
       "trips": 260,
       "billed": 193247,
       "perRead": 12883,
-      "share": 0.0017574063477737915
+      "share": 0.0014679446407728915
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\seed.mjs",
-      "label": "server/seed.mjs",
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\HomeView.vue",
+      "label": "src/views/HomeView.vue",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 10480,
-      "reads": 6,
-      "trips": 212,
-      "billed": 172495,
-      "perRead": 28749,
-      "share": 0.001568687043842108
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\pricing.mjs",
-      "label": "server/pricing.mjs",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 8967,
+      "selfTokens": 10770,
       "reads": 7,
-      "trips": 296,
-      "billed": 160056,
-      "perRead": 22865,
-      "share": 0.001455563666635961
+      "trips": 294,
+      "billed": 192213,
+      "perRead": 27459,
+      "share": 0.0014600900711738683
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\FaqView.vue",
+      "label": "src/views/FaqView.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 7289,
+      "reads": 6,
+      "trips": 478,
+      "billed": 182611,
+      "perRead": 30435,
+      "share": 0.0013871514264440746
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba",
+      "label": "C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba",
+      "kind": "search",
+      "tool": "Grep",
+      "selfTokens": 20750,
+      "reads": 6,
+      "trips": 270,
+      "billed": 181294,
+      "perRead": 30216,
+      "share": 0.001377145525679177
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\AppHeader.vue",
       "label": "src/components/AppHeader.vue",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 6418,
-      "reads": 5,
-      "trips": 324,
-      "billed": 148128,
-      "perRead": 29626,
-      "share": 0.0013470902015012857
+      "selfTokens": 8043,
+      "reads": 8,
+      "trips": 378,
+      "billed": 161600,
+      "perRead": 20200,
+      "share": 0.001227548148697463
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\CouponClaimDialog.vue",
+      "label": "src/components/CouponClaimDialog.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 6507,
+      "reads": 3,
+      "trips": 136,
+      "billed": 141876,
+      "perRead": 47292,
+      "share": 0.001077721234166299
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/server/index.mjs",
@@ -1293,7 +1445,7 @@
       "trips": 616,
       "billed": 137331,
       "perRead": 13733,
-      "share": 0.001248906162648587
+      "share": 0.0010431993207550487
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/docs/01-需求分析与设计文档.md",
@@ -1305,7 +1457,31 @@
       "trips": 200,
       "billed": 134167,
       "perRead": 22361,
-      "share": 0.0012201329181724795
+      "share": 0.0010191653060379316
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\user.ts",
+      "label": "src/stores/user.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 7069,
+      "reads": 13,
+      "trips": 514,
+      "billed": 130490,
+      "perRead": 10038,
+      "share": 0.0009912301853374362
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\RefundDialog.vue",
+      "label": "src/components/RefundDialog.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 8491,
+      "reads": 9,
+      "trips": 230,
+      "billed": 129174,
+      "perRead": 14353,
+      "share": 0.0009812339720148516
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/README.md",
@@ -1317,31 +1493,19 @@
       "trips": 40,
       "billed": 129131,
       "perRead": 64565,
-      "share": 0.0011743307924726215
+      "share": 0.0009809072304128588
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\HomeView.vue",
-      "label": "src/views/HomeView.vue",
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\smoke-new.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/smoke-new.mjs",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 7888,
-      "reads": 3,
-      "trips": 130,
-      "billed": 124572,
-      "perRead": 41524,
-      "share": 0.0011328700705603603
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\RefundDialog.vue",
-      "label": "src/components/RefundDialog.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 5185,
-      "reads": 5,
-      "trips": 220,
-      "billed": 123857,
-      "perRead": 24771,
-      "share": 0.0011263690135949822
+      "selfTokens": 19360,
+      "reads": 10,
+      "trips": 132,
+      "billed": 123026,
+      "perRead": 12303,
+      "share": 0.0009345355948717341
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/flow-refunds-admin.mjs",
@@ -1353,19 +1517,7 @@
       "trips": 24,
       "billed": 118226,
       "perRead": 118226,
-      "share": 0.001075157093364118
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\PaymentDialog.vue",
-      "label": "src/components/PaymentDialog.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 13007,
-      "reads": 9,
-      "trips": 220,
-      "billed": 114363,
-      "perRead": 12707,
-      "share": 0.001040024813147217
+      "share": 0.0008980683922031487
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/step3.new.txt",
@@ -1377,31 +1529,7 @@
       "trips": 76,
       "billed": 112100,
       "perRead": 112100,
-      "share": 0.0010194517174485383
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\smoke-new.mjs",
-      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/smoke-new.mjs",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 14554,
-      "reads": 4,
-      "trips": 80,
-      "billed": 110127,
-      "perRead": 27532,
-      "share": 0.001001506857839523
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba",
-      "label": "C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba",
-      "kind": "search",
-      "tool": "Grep",
-      "selfTokens": 19220,
-      "reads": 3,
-      "trips": 48,
-      "billed": 109473,
-      "perRead": 36491,
-      "share": 0.0009955618257126496
+      "share": 0.0008515382268028127
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/server/pricing.mjs",
@@ -1413,7 +1541,7 @@
       "trips": 192,
       "billed": 109045,
       "perRead": 54523,
-      "share": 0.0009916686113537248
+      "share": 0.0008283312651643905
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\cdp-shot.mjs",
@@ -1425,7 +1553,7 @@
       "trips": 412,
       "billed": 108922,
       "perRead": 21784,
-      "share": 0.0009905506116220783
+      "share": 0.0008273974107279733
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/round2.steps.txt",
@@ -1437,7 +1565,19 @@
       "trips": 38,
       "billed": 104219,
       "perRead": 104219,
-      "share": 0.0009477767575994405
+      "share": 0.0007916688213455166
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\AppFooter.vue",
+      "label": "src/components/AppFooter.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 7672,
+      "reads": 9,
+      "trips": 270,
+      "billed": 98176,
+      "perRead": 10908,
+      "share": 0.0007457701084888409
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\utils\\format.ts",
@@ -1449,31 +1589,19 @@
       "trips": 254,
       "billed": 97682,
       "perRead": 24421,
-      "share": 0.0008883329600800289
+      "share": 0.0007420159882905165
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\data\\faq.ts",
-      "label": "src/data/faq.ts",
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\InvoiceDialog.vue",
+      "label": "src/components/InvoiceDialog.vue",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 5714,
+      "selfTokens": 9189,
       "reads": 5,
-      "trips": 148,
-      "billed": 95117,
-      "perRead": 19023,
-      "share": 0.0008650036353555466
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\user.ts",
-      "label": "src/stores/user.ts",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 5447,
-      "reads": 11,
-      "trips": 420,
-      "billed": 95072,
-      "perRead": 8643,
-      "share": 0.0008645991244928473
+      "trips": 130,
+      "billed": 95646,
+      "perRead": 19129,
+      "share": 0.0007265469075515862
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\api\\http.ts",
@@ -1485,7 +1613,31 @@
       "trips": 240,
       "billed": 95015,
       "perRead": 13574,
-      "share": 0.0008640792135400371
+      "share": 0.0007217570667854557
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\db.mjs",
+      "label": "server/db.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 5105,
+      "reads": 8,
+      "trips": 298,
+      "billed": 93967,
+      "perRead": 11746,
+      "share": 0.0007137961077875208
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\CustomerServiceModal.vue",
+      "label": "src/components/CustomerServiceModal.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 6944,
+      "reads": 5,
+      "trips": 146,
+      "billed": 89684,
+      "perRead": 17937,
+      "share": 0.0006812573056100906
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\styles\\base.css",
@@ -1497,7 +1649,43 @@
       "trips": 212,
       "billed": 89453,
       "perRead": 17891,
-      "share": 0.000813492149466268
+      "share": 0.0006795021781004385
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\RedeemDialog.vue",
+      "label": "src/components/RedeemDialog.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 7287,
+      "reads": 6,
+      "trips": 92,
+      "billed": 87664,
+      "perRead": 14611,
+      "share": 0.0006659171318613128
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\orders.ts",
+      "label": "src/stores/orders.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 4420,
+      "reads": 9,
+      "trips": 472,
+      "billed": 86894,
+      "perRead": 9655,
+      "share": 0.0006600670537016504
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\chatgpt.mjs",
+      "label": "server/chatgpt.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 3366,
+      "reads": 2,
+      "trips": 118,
+      "billed": 86520,
+      "perRead": 43260,
+      "share": 0.0006572242303939959
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\QuickRail.vue",
@@ -1509,19 +1697,7 @@
       "trips": 124,
       "billed": 83856,
       "perRead": 41928,
-      "share": 0.0007625954503497754
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\InvoiceDialog.vue",
-      "label": "src/components/InvoiceDialog.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 3218,
-      "reads": 2,
-      "trips": 114,
-      "billed": 83498,
-      "perRead": 41749,
-      "share": 0.0007593395717335016
+      "share": 0.000636988654238567
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\tests\\pricing.test.ts",
@@ -1533,7 +1709,7 @@
       "trips": 186,
       "billed": 80629,
       "perRead": 13438,
-      "share": 0.0007332467432047314
+      "share": 0.0006124739610819413
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/server/seed.mjs",
@@ -1545,7 +1721,7 @@
       "trips": 54,
       "billed": 79074,
       "perRead": 39537,
-      "share": 0.0007191058922758505
+      "share": 0.0006006622441370729
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/patch-docs-topoffers.cjs",
@@ -1557,7 +1733,7 @@
       "trips": 28,
       "billed": 75599,
       "perRead": 75599,
-      "share": 0.0006875047223779148
+      "share": 0.0005742660904799568
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/deskstep.new.txt",
@@ -1569,7 +1745,7 @@
       "trips": 64,
       "billed": 73866,
       "perRead": 73866,
-      "share": 0.0006717448465854754
+      "share": 0.0005611020176187977
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/data/productDetails.ts",
@@ -1581,7 +1757,19 @@
       "trips": 34,
       "billed": 68684,
       "perRead": 68684,
-      "share": 0.000624621173014195
+      "share": 0.000521740065751422
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\real-e2e.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/real-e2e.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 9616,
+      "reads": 2,
+      "trips": 22,
+      "billed": 68426,
+      "perRead": 34213,
+      "share": 0.0005197762180727908
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shot-product.mjs",
@@ -1593,7 +1781,7 @@
       "trips": 108,
       "billed": 67275,
       "perRead": 67275,
-      "share": 0.000611804315610961
+      "share": 0.0005110342678803371
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\probe-overflow.mjs",
@@ -1605,19 +1793,7 @@
       "trips": 242,
       "billed": 65700,
       "perRead": 21900,
-      "share": 0.0005974834187305478
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\RedeemDialog.vue",
-      "label": "src/components/RedeemDialog.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 2238,
-      "reads": 1,
-      "trips": 66,
-      "billed": 64334,
-      "perRead": 64334,
-      "share": 0.0005850601435795629
+      "share": 0.0004990721602816627
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/step6.new.txt",
@@ -1629,19 +1805,7 @@
       "trips": 76,
       "billed": 64226,
       "perRead": 64226,
-      "share": 0.0005840768486434482
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\AppFooter.vue",
-      "label": "src/components/AppFooter.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 3557,
-      "reads": 5,
-      "trips": 198,
-      "billed": 64058,
-      "perRead": 12812,
-      "share": 0.0005825530287586902
+      "share": 0.0004878737810704836
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/check-submitbar.mjs",
@@ -1653,7 +1817,19 @@
       "trips": 208,
       "billed": 63875,
       "perRead": 31937,
-      "share": 0.0005808859511049663
+      "share": 0.00048520845500812844
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\dom-words.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/dom-words.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 2643,
+      "reads": 5,
+      "trips": 224,
+      "billed": 63312,
+      "perRead": 12662,
+      "share": 0.00048092942365922804
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/components/CouponWallet.vue",
@@ -1665,7 +1841,19 @@
       "trips": 98,
       "billed": 60333,
       "perRead": 60333,
-      "share": 0.0005486735011708992
+      "share": 0.0004583017050087451
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\tests\\mode.test.ts",
+      "label": "tests/mode.test.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 3056,
+      "reads": 2,
+      "trips": 72,
+      "billed": 58631,
+      "perRead": 29315,
+      "share": 0.00044537034864455864
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\patch-confirm-e2e.cjs",
@@ -1677,7 +1865,7 @@
       "trips": 60,
       "billed": 57071,
       "perRead": 57071,
-      "share": 0.0005190120534879757
+      "share": 0.00043352578268499254
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/api/types.ts",
@@ -1689,19 +1877,7 @@
       "trips": 304,
       "billed": 56371,
       "perRead": 11274,
-      "share": 0.0005126429777356713
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\CouponClaimDialog.vue",
-      "label": "src/components/CouponClaimDialog.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 4154,
-      "reads": 2,
-      "trips": 58,
-      "billed": 56328,
-      "perRead": 28164,
-      "share": 0.0005122526596346425
+      "share": 0.00042820575488998925
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src",
@@ -1713,7 +1889,19 @@
       "trips": 150,
       "billed": 52670,
       "perRead": 26335,
-      "share": 0.0004789866182158633
+      "share": 0.00040009292108373105
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\TutorialDialog.vue",
+      "label": "src/components/TutorialDialog.vue",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 5056,
+      "reads": 5,
+      "trips": 110,
+      "billed": 52655,
+      "perRead": 10531,
+      "share": 0.00039997963489308804
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba",
@@ -1725,7 +1913,19 @@
       "trips": 100,
       "billed": 50967,
       "perRead": 25484,
-      "share": 0.00046350213646715325
+      "share": 0.000387158882221883
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\config.mjs",
+      "label": "server/config.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 1992,
+      "reads": 2,
+      "trips": 114,
+      "billed": 49546,
+      "perRead": 24773,
+      "share": 0.000376363162367027
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\styles\\tokens.css",
@@ -1737,31 +1937,7 @@
       "trips": 168,
       "billed": 46244,
       "perRead": 15415,
-      "share": 0.00042054791116255243
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\db.mjs",
-      "label": "server/db.mjs",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 2783,
-      "reads": 5,
-      "trips": 158,
-      "billed": 44842,
-      "perRead": 8968,
-      "share": 0.0004077965912662146
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\orders.ts",
-      "label": "src/stores/orders.ts",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 2160,
-      "reads": 5,
-      "trips": 336,
-      "billed": 43312,
-      "perRead": 8662,
-      "share": 0.00039388010822787094
+      "share": 0.0003512796304402363
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\ProductCard.vue",
@@ -1773,19 +1949,19 @@
       "trips": 102,
       "billed": 42937,
       "perRead": 10734,
-      "share": 0.0003904706942238513
+      "share": 0.0003261564200509831
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src",
-      "label": "src",
-      "kind": "search",
-      "tool": "Grep",
-      "selfTokens": 2486,
-      "reads": 3,
-      "trips": 240,
-      "billed": 40680,
-      "perRead": 13560,
-      "share": 0.00036995150650389957
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\check-recoupon.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/check-recoupon.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 2310,
+      "reads": 1,
+      "trips": 38,
+      "billed": 41972,
+      "perRead": 41972,
+      "share": 0.0003188268859979136
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/stores/orders.ts",
@@ -1797,7 +1973,7 @@
       "trips": 150,
       "billed": 39385,
       "perRead": 19692,
-      "share": 0.00035817110675980283
+      "share": 0.0002991768849098433
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\BrandLogo.vue",
@@ -1809,7 +1985,7 @@
       "trips": 150,
       "billed": 37509,
       "perRead": 18755,
-      "share": 0.000341114910064998
+      "share": 0.00028493000765130626
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\router\\index.ts",
@@ -1821,7 +1997,7 @@
       "trips": 124,
       "billed": 35704,
       "perRead": 11901,
-      "share": 0.0003246924347901451
+      "share": 0.0002712124718073714
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\patch-channels-e2e.cjs",
@@ -1833,7 +2009,7 @@
       "trips": 24,
       "billed": 35487,
       "perRead": 35487,
-      "share": 0.0003227199282144206
+      "share": 0.00026956485601242904
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\admin.part.txt",
@@ -1845,7 +2021,7 @@
       "trips": 16,
       "billed": 34689,
       "perRead": 34689,
-      "share": 0.00031546720807925185
+      "share": 0.00026350672855264534
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/views/HomeView.vue",
@@ -1857,7 +2033,19 @@
       "trips": 128,
       "billed": 34430,
       "perRead": 5738,
-      "share": 0.00031310964315430136
+      "share": 0.0002615374772174381
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\check-submitbar.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/check-submitbar.mjs",
+      "kind": "read",
+      "tool": "Read",
+      "selfTokens": 1296,
+      "reads": 1,
+      "trips": 52,
+      "billed": 32013,
+      "perRead": 32013,
+      "share": 0.00024317771956598947
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\flow-desktop.log",
@@ -1869,7 +2057,7 @@
       "trips": 312,
       "billed": 31318,
       "perRead": 10439,
-      "share": 0.0002848086945830445
+      "share": 0.00023789796673280136
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\composables\\useCountdown.ts",
@@ -1881,7 +2069,31 @@
       "trips": 190,
       "billed": 30390,
       "perRead": 15195,
-      "share": 0.0002763705797900555
+      "share": 0.0002308496905021586
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\captcha.mjs",
+      "label": "server/captcha.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 2090,
+      "reads": 3,
+      "trips": 94,
+      "billed": 30020,
+      "perRead": 10007,
+      "share": 0.00022803767356418888
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\app.ts",
+      "label": "src/stores/app.ts",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 2662,
+      "reads": 6,
+      "trips": 132,
+      "billed": 28237,
+      "perRead": 4706,
+      "share": 0.00021449194525511559
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\outline.mjs",
@@ -1893,7 +2105,7 @@
       "trips": 64,
       "billed": 28089,
       "perRead": 28089,
-      "share": 0.0002554428450081349
+      "share": 0.0002133689546691781
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shot-test.mjs",
@@ -1905,7 +2117,19 @@
       "trips": 52,
       "billed": 24971,
       "perRead": 24971,
-      "share": 0.0002270862333812876
+      "share": 0.00018968294936890206
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\mailer.mjs",
+      "label": "server/mailer.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 793,
+      "reads": 1,
+      "trips": 72,
+      "billed": 24665,
+      "perRead": 24665,
+      "share": 0.00018736431352752407
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\tests\\upgrade.test.ts",
@@ -1917,7 +2141,7 @@
       "trips": 60,
       "billed": 24057,
       "perRead": 24057,
-      "share": 0.00021877961531941098
+      "share": 0.0001827445110946091
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\AppIcon.vue",
@@ -1929,19 +2153,7 @@
       "trips": 32,
       "billed": 22107,
       "perRead": 7369,
-      "share": 0.00020104036163207478
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\FaqView.vue",
-      "label": "src/views/FaqView.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 3189,
-      "reads": 1,
-      "trips": 14,
-      "billed": 21203,
-      "perRead": 21203,
-      "share": 0.0001928248598044815
+      "share": 0.00016792708289160835
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\patch-topoffers-e2e.cjs",
@@ -1953,7 +2165,7 @@
       "trips": 10,
       "billed": 21004,
       "perRead": 21004,
-      "share": 0.0001910108237294931
+      "share": 0.00015954950622462202
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/components/ProductNoticeDialog.vue",
@@ -1965,19 +2177,7 @@
       "trips": 40,
       "billed": 20965,
       "perRead": 20965,
-      "share": 0.00019065990311037715
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\CustomerServiceModal.vue",
-      "label": "src/components/CustomerServiceModal.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 1227,
-      "reads": 1,
-      "trips": 36,
-      "billed": 20421,
-      "perRead": 20421,
-      "share": 0.00018571236512558888
+      "share": 0.00015925638560239342
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/server/db.mjs",
@@ -1989,7 +2189,7 @@
       "trips": 114,
       "billed": 19828,
       "perRead": 9914,
-      "share": 0.00018031636767912722
+      "share": 0.00015061652981594883
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/components/InvoiceDialog.vue",
@@ -2001,19 +2201,7 @@
       "trips": 88,
       "billed": 19494,
       "perRead": 19494,
-      "share": 0.00017728073616233778
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\TutorialDialog.vue",
-      "label": "src/components/TutorialDialog.vue",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 1154,
-      "reads": 1,
-      "trips": 36,
-      "billed": 19206,
-      "perRead": 19206,
-      "share": 0.0001746634632069515
+      "share": 0.0001480808959700388
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shot-product.mjs",
@@ -2025,7 +2213,19 @@
       "trips": 28,
       "billed": 18911,
       "perRead": 18911,
-      "share": 0.00017197479573780505
+      "share": 0.0001436488949019195
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\check-reuse-ui.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/check-reuse-ui.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 1852,
+      "reads": 1,
+      "trips": 20,
+      "billed": 17820,
+      "perRead": 17820,
+      "share": 0.0001353653796247803
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/src/utils/format.ts",
@@ -2037,7 +2237,43 @@
       "trips": 50,
       "billed": 17808,
       "perRead": 17808,
-      "share": 0.00016194939594442687
+      "share": 0.0001352747747578005
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\secret.mjs",
+      "label": "server/secret.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 673,
+      "reads": 2,
+      "trips": 120,
+      "billed": 17758,
+      "perRead": 8879,
+      "share": 0.00013489353243219555
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\package.json",
+      "label": "package.json",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 804,
+      "reads": 3,
+      "trips": 142,
+      "billed": 16288,
+      "perRead": 5429,
+      "share": 0.00012372788516726207
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\check-realcopy.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/check-realcopy.mjs",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 1409,
+      "reads": 1,
+      "trips": 24,
+      "billed": 16248,
+      "perRead": 16248,
+      "share": 0.0001234264436388905
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\04-product-notice.png",
@@ -2049,7 +2285,7 @@
       "trips": 274,
       "billed": 16228,
       "perRead": 5409,
-      "share": 0.00014757570779123556
+      "share": 0.00012326857111608365
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\faq-test.mjs",
@@ -2061,19 +2297,19 @@
       "trips": 34,
       "billed": 16104,
       "perRead": 16104,
-      "share": 0.00014644696705539616
+      "share": 0.0001223257448220416
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server\\captcha.mjs",
-      "label": "server/captcha.mjs",
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\.env.example",
+      "label": ".env.example",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 706,
+      "selfTokens": 1098,
       "reads": 1,
-      "trips": 48,
-      "billed": 15622,
-      "perRead": 15622,
-      "share": 0.00014206716244534378
+      "trips": 32,
+      "billed": 15820,
+      "perRead": 15820,
+      "share": 0.00012017524968444229
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/round2.seed.txt",
@@ -2085,19 +2321,7 @@
       "trips": 38,
       "billed": 15529,
       "perRead": 15529,
-      "share": 0.00014121826667721119
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\package.json",
-      "label": "package.json",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 666,
-      "reads": 2,
-      "trips": 86,
-      "billed": 12904,
-      "perRead": 6452,
-      "share": 0.00011735459580455175
+      "share": 0.00011795826162267414
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\tests\\captcha.test.ts",
@@ -2109,7 +2333,7 @@
       "trips": 28,
       "billed": 12741,
       "perRead": 12741,
-      "share": 0.0001158655519458905
+      "share": 0.00009678138254400784
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\ToastHost.vue",
@@ -2121,19 +2345,7 @@
       "trips": 44,
       "billed": 11762,
       "perRead": 11762,
-      "share": 0.00010696183137819871
-    },
-    {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\app.ts",
-      "label": "src/stores/app.ts",
-      "kind": "write",
-      "tool": "Write",
-      "selfTokens": 1053,
-      "reads": 2,
-      "trips": 38,
-      "billed": 11028,
-      "perRead": 5514,
-      "share": 0.00010029376623079363
+      "share": 0.00008934419028233242
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/DS-FAIL-unused-card-refund-voids-card-and-shares.png",
@@ -2145,7 +2357,7 @@
       "trips": 174,
       "billed": 10864,
       "perRead": 10864,
-      "share": 0.00009879929452869864
+      "share": 0.00008252610166070353
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\App.vue",
@@ -2157,7 +2369,7 @@
       "trips": 56,
       "billed": 10559,
       "perRead": 5279,
-      "share": 0.00009602233946371346
+      "share": 0.00008020653777015768
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\ShareManualDialog.vue",
@@ -2169,7 +2381,7 @@
       "trips": 36,
       "billed": 9237,
       "perRead": 9237,
-      "share": 0.00008400192554580423
+      "share": 0.00007016600149178413
     },
     {
       "attr": "file:C:/Users/XuX/Documents/Qoder/2026-12-17/8d7390ba/tests/pricing.test.ts",
@@ -2181,7 +2393,7 @@
       "trips": 32,
       "billed": 8842,
       "perRead": 2947,
-      "share": 0.00008041354933823207
+      "share": 0.00006716866531529017
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\MS-08-friend-product.png",
@@ -2193,7 +2405,7 @@
       "trips": 144,
       "billed": 8785,
       "perRead": 4393,
-      "share": 0.00007989316083770756
+      "share": 0.00006673398979961762
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\SliderCaptchaDialog.vue",
@@ -2205,7 +2417,19 @@
       "trips": 38,
       "billed": 8670,
       "perRead": 8670,
-      "share": 0.00007884390212176609
+      "share": 0.0000658575540732976
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\index.html",
+      "label": "index.html",
+      "kind": "write",
+      "tool": "Write",
+      "selfTokens": 511,
+      "reads": 3,
+      "trips": 164,
+      "billed": 8492,
+      "perRead": 2831,
+      "share": 0.00006450625072487228
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\06-verify-dialog.png",
@@ -2217,7 +2441,7 @@
       "trips": 148,
       "billed": 8180,
       "perRead": 8180,
-      "share": 0.00007438547431384264
+      "share": 0.00006213347215268508
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\desktop.png",
@@ -2229,7 +2453,7 @@
       "trips": 122,
       "billed": 8122,
       "perRead": 8122,
-      "share": 0.00007386524099054048
+      "share": 0.00006169892625505575
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\05-product-desktop.png",
@@ -2241,7 +2465,7 @@
       "trips": 146,
       "billed": 8028,
       "perRead": 8028,
-      "share": 0.00007300553781413239
+      "share": 0.00006098082445005069
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/DS-r2-05-benefit-refund-blocked.png",
@@ -2253,7 +2477,7 @@
       "trips": 126,
       "billed": 7935,
       "perRead": 7935,
-      "share": 0.00007215839631906723
+      "share": 0.000060273215296804755
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/DS-r2-08-Y-after-refund.png",
@@ -2265,7 +2489,7 @@
       "trips": 128,
       "billed": 7856,
       "perRead": 7856,
-      "share": 0.00007144514502079467
+      "share": 0.000059677443338799806
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/DS-r2-02-new-friend-wallet.png",
@@ -2277,7 +2501,7 @@
       "trips": 124,
       "billed": 7693,
       "perRead": 7693,
-      "share": 0.00006996174761499238
+      "share": 0.00005843837573514497
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\07b-product-coupons-claimed.png",
@@ -2289,7 +2513,7 @@
       "trips": 132,
       "billed": 7558,
       "perRead": 7558,
-      "share": 0.00006873047851586396
+      "share": 0.00005740990848412791
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\03b-home-search.png",
@@ -2301,7 +2525,7 @@
       "trips": 134,
       "billed": 7474,
       "perRead": 7474,
-      "share": 0.00006796600148012186
+      "share": 0.00005677134815968551
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\mobile-home.png",
@@ -2313,7 +2537,7 @@
       "trips": 110,
       "billed": 7408,
       "perRead": 7408,
-      "share": 0.00006736690535839342
+      "share": 0.000056270928924081226
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\product-p1.png",
@@ -2325,7 +2549,19 @@
       "trips": 110,
       "billed": 7408,
       "perRead": 7408,
-      "share": 0.00006736690535839342
+      "share": 0.000056270928924081226
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\server",
+      "label": "server",
+      "kind": "search",
+      "tool": "Grep",
+      "selfTokens": 622,
+      "reads": 1,
+      "trips": 26,
+      "billed": 7092,
+      "perRead": 7092,
+      "share": 0.000053868662232715036
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\M-FAIL-mobile-product-notice-and-layout.png",
@@ -2337,7 +2573,7 @@
       "trips": 100,
       "billed": 6741,
       "perRead": 6741,
-      "share": 0.00006130511195334901
+      "share": 0.00005120757112201144
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\M-FAIL-mobile-orders-pending-and-pay.png",
@@ -2349,7 +2585,7 @@
       "trips": 100,
       "billed": 6689,
       "perRead": 6689,
-      "share": 0.00006082616576621347
+      "share": 0.00005080751197262073
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\M-FAIL-mobile-home.png",
@@ -2361,7 +2597,7 @@
       "trips": 100,
       "billed": 6425,
       "perRead": 6425,
-      "share": 0.00005843143483053575
+      "share": 0.000048807216225667134
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\vite.config.ts",
@@ -2373,7 +2609,7 @@
       "trips": 68,
       "billed": 6275,
       "perRead": 3138,
-      "share": 0.00005706712831885214
+      "share": 0.000047667624101890816
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\tsconfig.json",
@@ -2385,7 +2621,7 @@
       "trips": 72,
       "billed": 6249,
       "perRead": 3125,
-      "share": 0.00005683330400008847
+      "share": 0.00004747231289452759
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\27b-faq-open.png",
@@ -2397,7 +2633,7 @@
       "trips": 92,
       "billed": 5996,
       "perRead": 2998,
-      "share": 0.00005452703309042438
+      "share": 0.000045545906957562355
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\p1-dismissed.png",
@@ -2409,7 +2645,7 @@
       "trips": 88,
       "billed": 5908,
       "perRead": 5908,
-      "share": 0.00005372549798957009
+      "share": 0.000044876392387308926
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\MS-FAIL-captcha-resend-inline.png",
@@ -2421,7 +2657,7 @@
       "trips": 94,
       "billed": 5752,
       "perRead": 5752,
-      "share": 0.00005230656162818355
+      "share": 0.000043691168474846276
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\page2.html",
@@ -2433,7 +2669,7 @@
       "trips": 152,
       "billed": 4916,
       "perRead": 4916,
-      "share": 0.00004470863798831682
+      "share": 0.00003734469584358908
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\41-mobile-category-drawer.png",
@@ -2445,7 +2681,7 @@
       "trips": 70,
       "billed": 4871,
       "perRead": 4871,
-      "share": 0.000044300706588834724
+      "share": 0.0000370039546641622
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\48-mobile-pay-dialog.png",
@@ -2457,7 +2693,7 @@
       "trips": 70,
       "billed": 4793,
       "perRead": 4793,
-      "share": 0.00004359189528341333
+      "share": 0.00003641189138953558
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\49-mobile-more-menu.png",
@@ -2469,7 +2705,7 @@
       "trips": 70,
       "billed": 4793,
       "perRead": 4793,
-      "share": 0.00004359189528341333
+      "share": 0.00003641189138953558
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\42-mobile-notice.png",
@@ -2481,7 +2717,7 @@
       "trips": 70,
       "billed": 4754,
       "perRead": 4754,
-      "share": 0.000043237489630702654
+      "share": 0.00003611585975222228
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\50b-mobile-faq-open.png",
@@ -2493,7 +2729,7 @@
       "trips": 68,
       "billed": 4672,
       "perRead": 4672,
-      "share": 0.00004248514881638653
+      "share": 0.0000354874366969573
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\44-mobile-login-guard.png",
@@ -2505,7 +2741,7 @@
       "trips": 68,
       "billed": 4672,
       "perRead": 4672,
-      "share": 0.00004248514881638653
+      "share": 0.0000354874366969573
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\46-mobile-orders.png",
@@ -2517,7 +2753,7 @@
       "trips": 68,
       "billed": 4634,
       "perRead": 4634,
-      "share": 0.00004213974110243216
+      "share": 0.00003519892095145358
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\p1-full.png",
@@ -2529,7 +2765,7 @@
       "trips": 70,
       "billed": 4620,
       "perRead": 4620,
-      "share": 0.00004201501297669204
+      "share": 0.000035094736746152516
     },
     {
       "attr": "file:C:\\Users\\XuX\\.qoder-cn\\tmp\\C--Users-XuX-Documents-Qoder-2026-12-17-8d7390ba\\images\\8d7390ba-958d-47a8-bdcb-47bffbe58d75\\95de9713-cb9d-49ee-8fd5-cc6bee2a6575--3b347bc7-69dd-4d46-bc82-87c3d3722d2b.png",
@@ -2541,7 +2777,7 @@
       "trips": 72,
       "billed": 4596,
       "perRead": 4596,
-      "share": 0.00004179788233363385
+      "share": 0.000034913369605747784
     },
     {
       "attr": "file:C:\\Users\\XuX\\.qoder-cn\\tmp\\C--Users-XuX-Documents-Qoder-2026-12-17-8d7390ba\\images\\8d7390ba-958d-47a8-bdcb-47bffbe58d75\\7066a0f2-807d-44b2-b9a5-2c5b7880c476--fd765d0d-e86c-4aaa-818a-f7728ac36d3d.png",
@@ -2553,7 +2789,7 @@
       "trips": 72,
       "billed": 4596,
       "perRead": 4596,
-      "share": 0.00004179788233363385
+      "share": 0.000034913369605747784
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\47-mobile-orders-detail.png",
@@ -2565,7 +2801,7 @@
       "trips": 66,
       "billed": 4584,
       "perRead": 4584,
-      "share": 0.00004168861156256745
+      "share": 0.00003482209678032342
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\43-mobile-product.png",
@@ -2577,7 +2813,7 @@
       "trips": 66,
       "billed": 4510,
       "perRead": 4510,
-      "share": 0.00004101621460188087
+      "share": 0.00003426045005806013
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\03-home-category.png",
@@ -2589,7 +2825,7 @@
       "trips": 76,
       "billed": 4453,
       "perRead": 4453,
-      "share": 0.00004049511872547442
+      "share": 0.0000338251836781084
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\12-pay-delivered.png",
@@ -2601,7 +2837,7 @@
       "trips": 64,
       "billed": 4421,
       "perRead": 4421,
-      "share": 0.00004020791087071066
+      "share": 0.000033585281715922804
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\21-orders-after-redeem.png",
@@ -2613,7 +2849,7 @@
       "trips": 64,
       "billed": 4421,
       "perRead": 4421,
-      "share": 0.00004020791087071064
+      "share": 0.00003358528171592279
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\15-refund-dialog.png",
@@ -2625,7 +2861,7 @@
       "trips": 64,
       "billed": 4385,
       "perRead": 4385,
-      "share": 0.00003988101728639592
+      "share": 0.00003331223064506163
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\order.png",
@@ -2637,7 +2873,7 @@
       "trips": 66,
       "billed": 4303,
       "perRead": 4303,
-      "share": 0.00003913355456834111
+      "share": 0.00003268788221674508
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\faq.png",
@@ -2649,7 +2885,7 @@
       "trips": 66,
       "billed": 4303,
       "perRead": 4303,
-      "share": 0.00003913355456834111
+      "share": 0.00003268788221674508
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\32-product-dark.png",
@@ -2661,7 +2897,7 @@
       "trips": 62,
       "billed": 4254,
       "perRead": 4254,
-      "share": 0.00003869069754917699
+      "share": 0.000032317968002690865
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\28-login-account.png",
@@ -2673,7 +2909,7 @@
       "trips": 62,
       "billed": 4254,
       "perRead": 4254,
-      "share": 0.00003869069754917699
+      "share": 0.000032317968002690865
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\26d-wallet.png",
@@ -2685,7 +2921,7 @@
       "trips": 62,
       "billed": 4185,
       "perRead": 4185,
-      "share": 0.00003805642381886261
+      "share": 0.00003178816524854839
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/26b-invoice-dialog.png",
@@ -2697,7 +2933,7 @@
       "trips": 62,
       "billed": 3901,
       "perRead": 3901,
-      "share": 0.00003547582551586921
+      "share": 0.00002963261627510495
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\DS-01-captcha-dialog.png",
@@ -2709,7 +2945,7 @@
       "trips": 62,
       "billed": 3857,
       "perRead": 3857,
-      "share": 0.000035072796072226245
+      "share": 0.00002929596965230265
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/26c-orders-invoiced-detail.png",
@@ -2721,7 +2957,7 @@
       "trips": 60,
       "billed": 3841,
       "perRead": 3841,
-      "share": 0.00003493092855936479
+      "share": 0.000029177469081578887
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\DS-04-resend-captcha.png",
@@ -2733,7 +2969,7 @@
       "trips": 60,
       "billed": 3708,
       "perRead": 3708,
-      "share": 0.00003371854536711242
+      "share": 0.0000281647770471587
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/AD-FAIL-admin-orders.png",
@@ -2745,7 +2981,7 @@
       "trips": 60,
       "billed": 3701,
       "perRead": 3701,
-      "share": 0.00003366118075725297
+      "share": 0.000028116860939583534
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\views\\NotFoundView.vue",
@@ -2757,7 +2993,7 @@
       "trips": 14,
       "billed": 3690,
       "perRead": 3690,
-      "share": 0.00003355841868657487
+      "share": 0.000028031024769071383
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\DS-06-owner-share-full.png",
@@ -2769,7 +3005,7 @@
       "trips": 58,
       "billed": 3589,
       "perRead": 3589,
-      "share": 0.000032640506535707766
+      "share": 0.000027264301566852062
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\DS-08-friend-product.png",
@@ -2781,7 +3017,7 @@
       "trips": 56,
       "billed": 3470,
       "perRead": 3470,
-      "share": 0.000031555920926343395
+      "share": 0.00002635835762580357
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\MS-04-resend-captcha.png",
@@ -2793,7 +3029,7 @@
       "trips": 52,
       "billed": 3256,
       "perRead": 3256,
-      "share": 0.000029610432114751417
+      "share": 0.000024733309509710354
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\api\\captcha.ts",
@@ -2805,7 +3041,7 @@
       "trips": 42,
       "billed": 3207,
       "perRead": 3207,
-      "share": 0.00002916630739392107
+      "share": 0.00002436233639663179
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\MS-06-owner-share-full.png",
@@ -2817,7 +3053,7 @@
       "trips": 50,
       "billed": 3109,
       "perRead": 3109,
-      "share": 0.000028271819949355355
+      "share": 0.00002361517962656993
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\DS-02-captcha-error.png",
@@ -2829,7 +3065,7 @@
       "trips": 48,
       "billed": 3012,
       "perRead": 3012,
-      "share": 0.000027388634340404036
+      "share": 0.00002287746317123213
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\DS-07-friend-wallet.png",
@@ -2841,7 +3077,7 @@
       "trips": 46,
       "billed": 2865,
       "perRead": 2865,
-      "share": 0.00002605760466670418
+      "share": 0.000021765666870568663
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/AD-02-dashboard.png",
@@ -2853,7 +3089,7 @@
       "trips": 46,
       "billed": 2864,
       "perRead": 2864,
-      "share": 0.000026049788652797725
+      "share": 0.000021759138229232686
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/AD-03-product-dialog.png",
@@ -2865,7 +3101,7 @@
       "trips": 46,
       "billed": 2864,
       "perRead": 2864,
-      "share": 0.000026049788652797718
+      "share": 0.00002175913822923268
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\MS-07-friend-wallet.png",
@@ -2877,7 +3113,19 @@
       "trips": 44,
       "billed": 2765,
       "perRead": 2765,
-      "share": 0.00002514379320387539
+      "share": 0.000021002368933676825
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\qoder-cli-cn\\C--Users-XuX-Documents-Qoder-2026-12-17-8d7390ba\\8d7390ba-958d-47a8-bdcb-47bffbe58d75\\tasks\\bar5p8ikg.output",
+      "label": "C:/Users/XuX/AppData/Local/Temp/qoder-cli-cn/C--Users-XuX-Documents-Qoder-2026-12-17-8d7390ba/8d7390ba-958d-47a8-bdcb-47bffbe58d75/tasks/bar5p8ikg.output",
+      "kind": "read",
+      "tool": "Read",
+      "selfTokens": 75,
+      "reads": 1,
+      "trips": 84,
+      "billed": 2744,
+      "perRead": 2744,
+      "share": 0.00002084302355643698
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/AD-06-order-detail.png",
@@ -2889,7 +3137,7 @@
       "trips": 44,
       "billed": 2720,
       "perRead": 2720,
-      "share": 0.000024735275761431125
+      "share": 0.00002066113823819313
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/AD-07-plan-dialog.png",
@@ -2901,7 +3149,7 @@
       "trips": 44,
       "billed": 2720,
       "perRead": 2720,
-      "share": 0.000024735275761431125
+      "share": 0.00002066113823819313
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/10-product-top-offers-desktop.png",
@@ -2913,7 +3161,7 @@
       "trips": 46,
       "billed": 2375,
       "perRead": 2375,
-      "share": 0.000021594035570795567
+      "share": 0.000018037290481488988
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/11-product-top-offers-mobile.png",
@@ -2925,7 +3173,7 @@
       "trips": 44,
       "billed": 2276,
       "perRead": 2276,
-      "share": 0.000020701565622613085
+      "share": 0.00001729181890677611
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\AD-06b-users.png",
@@ -2937,7 +3185,7 @@
       "trips": 42,
       "billed": 2237,
       "perRead": 2237,
-      "share": 0.000020339750760792892
+      "share": 0.000016989598428265982
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\p1-mobile.png",
@@ -2949,7 +3197,7 @@
       "trips": 34,
       "billed": 2162,
       "perRead": 2162,
-      "share": 0.00001965770140577812
+      "share": 0.000016419889153740578
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/MA-03-product-dialog.png",
@@ -2961,7 +3209,7 @@
       "trips": 34,
       "billed": 2123,
       "perRead": 2123,
-      "share": 0.000019309282155515648
+      "share": 0.000016128857900887305
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/MA-02-dashboard.png",
@@ -2973,7 +3221,19 @@
       "trips": 34,
       "billed": 2106,
       "perRead": 2106,
-      "share": 0.000019149701311255186
+      "share": 0.00001599556155459898
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\admin.ts",
+      "label": "src/stores/admin.ts",
+      "kind": "search",
+      "tool": "Grep",
+      "selfTokens": 58,
+      "reads": 1,
+      "trips": 82,
+      "billed": 2011,
+      "perRead": 2011,
+      "share": 0.00001527408076995008
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\MA-06b-users.png",
@@ -2985,19 +3245,19 @@
       "trips": 34,
       "billed": 1822,
       "perRead": 1822,
-      "share": 0.000016573767017607206
+      "share": 0.000013843908383359622
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\index.html",
-      "label": "index.html",
+      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\.gitignore",
+      "label": ".gitignore",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 281,
-      "reads": 1,
-      "trips": 10,
-      "billed": 1504,
-      "perRead": 1504,
-      "share": 0.000013674684113852457
+      "selfTokens": 154,
+      "reads": 2,
+      "trips": 42,
+      "billed": 1503,
+      "perRead": 752,
+      "share": 0.000011419952595549898
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\refund-test.mjs",
@@ -3009,7 +3269,7 @@
       "trips": 2,
       "billed": 1468,
       "perRead": 1468,
-      "share": 0.000013353923514513557
+      "share": 0.000011154404034817161
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\11-product-top-offers-mobile.png",
@@ -3021,7 +3281,7 @@
       "trips": 24,
       "billed": 1341,
       "perRead": 1341,
-      "share": 0.000012198133074942776
+      "share": 0.000010188983383085874
     },
     {
       "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\shots\\10-product-top-offers-desktop.png",
@@ -3033,7 +3293,7 @@
       "trips": 24,
       "billed": 1331,
       "perRead": 1331,
-      "share": 0.000012101322494982914
+      "share": 0.000010108118435601067
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\main.ts",
@@ -3045,7 +3305,7 @@
       "trips": 18,
       "billed": 1157,
       "perRead": 1157,
-      "share": 0.000010523387136074321
+      "share": 0.0000087900841878415
     },
     {
       "attr": "file:C:/Users/XuX/AppData/Local/Temp/ref_page/shots/RF-FAIL-reject-subscription-refund.png",
@@ -3057,7 +3317,7 @@
       "trips": 18,
       "billed": 1013,
       "perRead": 1013,
-      "share": 0.000009211443695544475
+      "share": 0.00000769423043440392
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\public\\favicon.svg",
@@ -3069,7 +3329,7 @@
       "trips": 8,
       "billed": 927,
       "perRead": 927,
-      "share": 0.000008428771821630692
+      "share": 0.000007040472136415061
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\public\\logo.svg",
@@ -3081,7 +3341,7 @@
       "trips": 8,
       "billed": 923,
       "perRead": 923,
-      "share": 0.000008389749729863884
+      "share": 0.000007007877358005732
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\components\\ProductIcon.vue",
@@ -3093,19 +3353,31 @@
       "trips": 2,
       "billed": 769,
       "perRead": 385,
-      "share": 0.00000699448417124094
+      "share": 0.000005842425439711432
     },
     {
-      "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\.gitignore",
-      "label": ".gitignore",
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page",
+      "kind": "search",
+      "tool": "Grep",
+      "selfTokens": 97,
+      "reads": 1,
+      "trips": 12,
+      "billed": 561,
+      "perRead": 561,
+      "share": 0.000004265008990546724
+    },
+    {
+      "attr": "file:C:\\Users\\XuX\\AppData\\Local\\Temp\\ref_page\\fix-e2e.mjs",
+      "label": "C:/Users/XuX/AppData/Local/Temp/ref_page/fix-e2e.mjs",
       "kind": "write",
       "tool": "Write",
-      "selfTokens": 79,
+      "selfTokens": 251,
       "reads": 1,
-      "trips": 10,
-      "billed": 423,
-      "perRead": 423,
-      "share": 0.0000038444841458873455
+      "trips": 4,
+      "billed": 463,
+      "perRead": 463,
+      "share": 0.000003515348839874392
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\env.d.ts",
@@ -3117,7 +3389,7 @@
       "trips": 6,
       "billed": 407,
       "perRead": 407,
-      "share": 0.00000369903081399764
+      "share": 0.0000030897649063007437
     },
     {
       "attr": "file:C:\\Users\\XuX\\Documents\\Qoder\\2026-12-17\\8d7390ba\\src\\stores\\ui.ts",
@@ -3183,153 +3455,153 @@
   "byAttr": [
     {
       "attr": "attachment",
-      "tokens": 25730756,
-      "share": 0.23399821023412237
+      "tokens": 30585680,
+      "share": 0.23233552437989544
     },
     {
       "attr": "system",
-      "tokens": 20497168,
-      "share": 0.1864034083179618
+      "tokens": 24549840,
+      "share": 0.18648596031487574
     },
     {
       "attr": "tool_result|Read",
-      "tokens": 16046215,
-      "share": 0.14592597494477494
-    },
-    {
-      "attr": "assistant_thinking",
-      "tokens": 9857023,
-      "share": 0.08964080561020472
-    },
-    {
-      "attr": "tool_result|Bash",
-      "tokens": 9567643,
-      "share": 0.08700915350577614
+      "tokens": 20366465,
+      "share": 0.15470812854875907
     },
     {
       "attr": "compact_summary",
-      "tokens": 9120170,
-      "share": 0.08293979211921065
+      "tokens": 11166156,
+      "share": 0.08482056728525506
+    },
+    {
+      "attr": "assistant_thinking",
+      "tokens": 10968269,
+      "share": 0.08331737237492393
+    },
+    {
+      "attr": "tool_result|Bash",
+      "tokens": 10692366,
+      "share": 0.0812215566023787
     },
     {
       "attr": "user_input",
-      "tokens": 6115587,
-      "share": 0.05561579028630547
+      "tokens": 7187314,
+      "share": 0.0545964093883162
     },
     {
       "attr": "tool_use|Write",
-      "tokens": 5371626,
-      "share": 0.048850134300159505
+      "tokens": 5924597,
+      "share": 0.04500453901389288
     },
     {
       "attr": "tool_use|Edit",
-      "tokens": 2964775,
-      "share": 0.026961978562613734
+      "tokens": 4413667,
+      "share": 0.033527182689472974
     },
     {
       "attr": "tool_use|Bash",
-      "tokens": 1938337,
-      "share": 0.017627437228145675
+      "tokens": 2273251,
+      "share": 0.01726811405631156
     },
     {
       "attr": "tool_result|Grep",
-      "tokens": 1189922,
-      "share": 0.01082127763792294
-    },
-    {
-      "attr": "assistant_text",
-      "tokens": 351038,
-      "share": 0.0031923796554307504
-    },
-    {
-      "attr": "tool_use|Read",
-      "tokens": 291570,
-      "share": 0.002651572801983328
+      "tokens": 1643685,
+      "share": 0.012485794836448842
     },
     {
       "attr": "tool_result|Edit",
-      "tokens": 276244,
-      "share": 0.0025121951264357356
+      "tokens": 408677,
+      "share": 0.0031043981041088365
+    },
+    {
+      "attr": "assistant_text",
+      "tokens": 408131,
+      "share": 0.0031002549301961824
+    },
+    {
+      "attr": "tool_use|Read",
+      "tokens": 359865,
+      "share": 0.0027336100532272356
     },
     {
       "attr": "tool_result|mcp_call",
       "tokens": 155140,
-      "share": 0.0014108580536541585
+      "share": 0.001178476179613456
     },
     {
       "attr": "tool_result|TaskStop",
-      "tokens": 131194,
-      "share": 0.0011930934549393348
+      "tokens": 139659,
+      "share": 0.0010608827920862772
     },
     {
       "attr": "tool_use|Grep",
-      "tokens": 91362,
-      "share": 0.0008308572679993819
+      "tokens": 124266,
+      "share": 0.0009439544808715369
     },
     {
       "attr": "tool_result|Write",
-      "tokens": 65683,
-      "share": 0.0005973288055975448
+      "tokens": 76737,
+      "share": 0.0005829131269976723
     },
     {
       "attr": "tool_use|mcp_call",
       "tokens": 48475,
-      "share": 0.000440837156632768
+      "share": 0.00036822704228443333
     },
     {
       "attr": "tool_result|mcp_get",
       "tokens": 34506,
-      "share": 0.00031380134109550904
+      "share": 0.00026211524586332676
     },
     {
       "attr": "tool_result|WebFetch",
       "tokens": 33659,
-      "share": 0.0003061022194509593
+      "share": 0.00025568424351085883
     },
     {
       "attr": "tool_use|Monitor",
       "tokens": 30774,
-      "share": 0.00027986572801301285
+      "share": 0.0002337691542386453
     },
     {
       "attr": "tool_result|Monitor",
       "tokens": 22113,
-      "share": 0.00020109400751068787
+      "share": 0.00016797189277869529
     },
     {
       "attr": "tool_use|WebFetch",
       "tokens": 13933,
-      "share": 0.0001267097172625452
+      "share": 0.00010583940966471535
     },
     {
       "attr": "tool_use|TaskStop",
-      "tokens": 6795,
-      "share": 0.00006179553904446937
+      "tokens": 7586,
+      "share": 0.000057627205656591944
     },
     {
       "attr": "tool_result|mcp_list",
       "tokens": 6138,
-      "share": 0.00005581855483846655
+      "share": 0.00004662470266743433
     },
     {
       "attr": "tool_use|mcp_list",
       "tokens": 1337,
-      "share": 0.000012161902717800641
+      "share": 0.000010158720513791327
     },
     {
       "attr": "tool_result|Skill",
       "tokens": 772,
-      "share": 0.000007021521262428225
+      "share": 0.000005865009262263763
     },
     {
       "attr": "tool_use|mcp_get",
       "tokens": 762,
-      "share": 0.000006927181922638167
+      "share": 0.000005786208517954233
     },
     {
       "attr": "tool_use|Skill",
       "tokens": 618,
-      "share": 0.000005617217009942583
+      "share": 0.000004692007409811013
     }
   ],
   "byRequest": [
@@ -14904,11 +15176,2299 @@
       "credits": 0.155,
       "originalCredits": 0.155,
       "afterCompact": false
+    },
+    {
+      "index": 1053,
+      "time": "22:38",
+      "ratio": 0.440195,
+      "inputTokens": 88039,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.123,
+      "originalCredits": 0.123,
+      "afterCompact": false
+    },
+    {
+      "index": 1054,
+      "time": "22:38",
+      "ratio": 0.445855,
+      "inputTokens": 89171,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.114,
+      "originalCredits": 0.114,
+      "afterCompact": false
+    },
+    {
+      "index": 1055,
+      "time": "22:38",
+      "ratio": 0.458065,
+      "inputTokens": 91613,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.161,
+      "originalCredits": 0.161,
+      "afterCompact": false
+    },
+    {
+      "index": 1056,
+      "time": "22:38",
+      "ratio": 0.476525,
+      "inputTokens": 95305,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.205,
+      "originalCredits": 0.205,
+      "afterCompact": false
+    },
+    {
+      "index": 1057,
+      "time": "22:38",
+      "ratio": 0.485525,
+      "inputTokens": 97105,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.192,
+      "originalCredits": 0.192,
+      "afterCompact": false
+    },
+    {
+      "index": 1058,
+      "time": "22:38",
+      "ratio": 0.494925,
+      "inputTokens": 98985,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.139,
+      "originalCredits": 0.139,
+      "afterCompact": false
+    },
+    {
+      "index": 1059,
+      "time": "22:38",
+      "ratio": 0.501785,
+      "inputTokens": 100357,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.179,
+      "originalCredits": 0.179,
+      "afterCompact": false
+    },
+    {
+      "index": 1060,
+      "time": "22:38",
+      "ratio": 0.515725,
+      "inputTokens": 103145,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.195,
+      "originalCredits": 0.195,
+      "afterCompact": false
+    },
+    {
+      "index": 1061,
+      "time": "22:38",
+      "ratio": 0.52044,
+      "inputTokens": 104088,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.122,
+      "originalCredits": 0.122,
+      "afterCompact": false
+    },
+    {
+      "index": 1062,
+      "time": "22:38",
+      "ratio": 0.53473,
+      "inputTokens": 106946,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.344,
+      "originalCredits": 0.344,
+      "afterCompact": false
+    },
+    {
+      "index": 1063,
+      "time": "22:38",
+      "ratio": 0.54365,
+      "inputTokens": 108730,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.283,
+      "originalCredits": 0.283,
+      "afterCompact": false
+    },
+    {
+      "index": 1064,
+      "time": "22:38",
+      "ratio": 0.55379,
+      "inputTokens": 110758,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.409,
+      "originalCredits": 0.409,
+      "afterCompact": false
+    },
+    {
+      "index": 1065,
+      "time": "22:39",
+      "ratio": 0.574885,
+      "inputTokens": 114977,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.292,
+      "originalCredits": 0.292,
+      "afterCompact": false
+    },
+    {
+      "index": 1066,
+      "time": "22:39",
+      "ratio": 0.586485,
+      "inputTokens": 117297,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.179,
+      "originalCredits": 0.179,
+      "afterCompact": false
+    },
+    {
+      "index": 1067,
+      "time": "22:39",
+      "ratio": 0.596185,
+      "inputTokens": 119237,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.165,
+      "originalCredits": 0.165,
+      "afterCompact": false
+    },
+    {
+      "index": 1068,
+      "time": "22:39",
+      "ratio": 0.6026,
+      "inputTokens": 120520,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.139,
+      "originalCredits": 0.139,
+      "afterCompact": false
+    },
+    {
+      "index": 1069,
+      "time": "22:39",
+      "ratio": 0.61168,
+      "inputTokens": 122336,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.23,
+      "originalCredits": 0.23,
+      "afterCompact": false
+    },
+    {
+      "index": 1070,
+      "time": "22:39",
+      "ratio": 0.620545,
+      "inputTokens": 124109,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.178,
+      "originalCredits": 0.178,
+      "afterCompact": false
+    },
+    {
+      "index": 1071,
+      "time": "22:39",
+      "ratio": 0.63379,
+      "inputTokens": 126758,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.22,
+      "originalCredits": 0.22,
+      "afterCompact": false
+    },
+    {
+      "index": 1072,
+      "time": "22:39",
+      "ratio": 0.641635,
+      "inputTokens": 128327,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.255,
+      "originalCredits": 0.255,
+      "afterCompact": false
+    },
+    {
+      "index": 1073,
+      "time": "22:39",
+      "ratio": 0.64898,
+      "inputTokens": 129796,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.215,
+      "originalCredits": 0.215,
+      "afterCompact": false
+    },
+    {
+      "index": 1074,
+      "time": "22:39",
+      "ratio": 0.65696,
+      "inputTokens": 131392,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.287,
+      "originalCredits": 0.287,
+      "afterCompact": false
+    },
+    {
+      "index": 1075,
+      "time": "22:39",
+      "ratio": 0.67737,
+      "inputTokens": 135474,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.636,
+      "originalCredits": 0.636,
+      "afterCompact": false
+    },
+    {
+      "index": 1076,
+      "time": "22:39",
+      "ratio": 0.695965,
+      "inputTokens": 139193,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.133,
+      "originalCredits": 0.133,
+      "afterCompact": false
+    },
+    {
+      "index": 1077,
+      "time": "22:40",
+      "ratio": 0.701015,
+      "inputTokens": 140203,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.596,
+      "originalCredits": 0.596,
+      "afterCompact": false
+    },
+    {
+      "index": 1078,
+      "time": "22:40",
+      "ratio": 0.726425,
+      "inputTokens": 145285,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.158,
+      "originalCredits": 0.158,
+      "afterCompact": false
+    },
+    {
+      "index": 1079,
+      "time": "22:40",
+      "ratio": 0.728055,
+      "inputTokens": 145611,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.114,
+      "originalCredits": 0.114,
+      "afterCompact": false
+    },
+    {
+      "index": 1080,
+      "time": "22:40",
+      "ratio": 0.731315,
+      "inputTokens": 146263,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.236,
+      "originalCredits": 0.236,
+      "afterCompact": false
+    },
+    {
+      "index": 1081,
+      "time": "22:40",
+      "ratio": 0.74097,
+      "inputTokens": 148194,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.354,
+      "originalCredits": 0.354,
+      "afterCompact": false
+    },
+    {
+      "index": 1082,
+      "time": "22:40",
+      "ratio": 0.751275,
+      "inputTokens": 150255,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.321,
+      "originalCredits": 0.321,
+      "afterCompact": false
+    },
+    {
+      "index": 1083,
+      "time": "22:40",
+      "ratio": 0.759985,
+      "inputTokens": 151997,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.141,
+      "originalCredits": 0.141,
+      "afterCompact": false
+    },
+    {
+      "index": 1084,
+      "time": "22:41",
+      "ratio": 0.763805,
+      "inputTokens": 152761,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.489,
+      "originalCredits": 0.489,
+      "afterCompact": false
+    },
+    {
+      "index": 1085,
+      "time": "22:41",
+      "ratio": 0.77883,
+      "inputTokens": 155766,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.145,
+      "originalCredits": 0.145,
+      "afterCompact": false
+    },
+    {
+      "index": 1086,
+      "time": "22:42",
+      "ratio": 0.78204,
+      "inputTokens": 156408,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.263,
+      "originalCredits": 0.263,
+      "afterCompact": false
+    },
+    {
+      "index": 1087,
+      "time": "22:42",
+      "ratio": 0.78809,
+      "inputTokens": 157618,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.119,
+      "originalCredits": 0.119,
+      "afterCompact": false
+    },
+    {
+      "index": 1088,
+      "time": "22:42",
+      "ratio": 0.788705,
+      "inputTokens": 157741,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.129,
+      "originalCredits": 0.129,
+      "afterCompact": false
+    },
+    {
+      "index": 1089,
+      "time": "22:42",
+      "ratio": 0.7899,
+      "inputTokens": 157980,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.214,
+      "originalCredits": 0.214,
+      "afterCompact": false
+    },
+    {
+      "index": 1090,
+      "time": "22:42",
+      "ratio": 0.79445,
+      "inputTokens": 158890,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.131,
+      "originalCredits": 0.131,
+      "afterCompact": false
+    },
+    {
+      "index": 1091,
+      "time": "22:42",
+      "ratio": 0.796185,
+      "inputTokens": 159237,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.141,
+      "originalCredits": 0.141,
+      "afterCompact": false
+    },
+    {
+      "index": 1092,
+      "time": "22:42",
+      "ratio": 0.816035,
+      "inputTokens": 163207,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.497,
+      "originalCredits": 0.497,
+      "afterCompact": false
+    },
+    {
+      "index": 1093,
+      "time": "22:42",
+      "ratio": 0.827185,
+      "inputTokens": 165437,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.195,
+      "originalCredits": 0.195,
+      "afterCompact": false
+    },
+    {
+      "index": 1094,
+      "time": "22:42",
+      "ratio": 0.832105,
+      "inputTokens": 166421,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.16,
+      "originalCredits": 0.16,
+      "afterCompact": false
+    },
+    {
+      "index": 1095,
+      "time": "22:44",
+      "ratio": 0.21916,
+      "inputTokens": 43832,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.64,
+      "originalCredits": 0.64,
+      "afterCompact": true
+    },
+    {
+      "index": 1096,
+      "time": "22:44",
+      "ratio": 0.223535,
+      "inputTokens": 44707,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.063,
+      "originalCredits": 0.063,
+      "afterCompact": false
+    },
+    {
+      "index": 1097,
+      "time": "22:44",
+      "ratio": 0.225445,
+      "inputTokens": 45089,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.057,
+      "originalCredits": 0.057,
+      "afterCompact": false
+    },
+    {
+      "index": 1098,
+      "time": "22:44",
+      "ratio": 0.226595,
+      "inputTokens": 45319,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.128,
+      "originalCredits": 0.128,
+      "afterCompact": false
+    },
+    {
+      "index": 1099,
+      "time": "22:46",
+      "ratio": 0.232665,
+      "inputTokens": 46533,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.101,
+      "originalCredits": 0.101,
+      "afterCompact": false
+    },
+    {
+      "index": 1100,
+      "time": "22:46",
+      "ratio": 0.23875,
+      "inputTokens": 47750,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.111,
+      "originalCredits": 0.111,
+      "afterCompact": false
+    },
+    {
+      "index": 1101,
+      "time": "22:46",
+      "ratio": 0.26264,
+      "inputTokens": 52528,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.257,
+      "originalCredits": 0.257,
+      "afterCompact": false
+    },
+    {
+      "index": 1102,
+      "time": "22:46",
+      "ratio": 0.364755,
+      "inputTokens": 72951,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.894,
+      "originalCredits": 0.894,
+      "afterCompact": false
+    },
+    {
+      "index": 1103,
+      "time": "22:46",
+      "ratio": 0.40929,
+      "inputTokens": 81858,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.321,
+      "originalCredits": 0.321,
+      "afterCompact": false
+    },
+    {
+      "index": 1104,
+      "time": "22:46",
+      "ratio": 0.458835,
+      "inputTokens": 91767,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.401,
+      "originalCredits": 0.401,
+      "afterCompact": false
+    },
+    {
+      "index": 1105,
+      "time": "22:46",
+      "ratio": 0.50924,
+      "inputTokens": 101848,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.413,
+      "originalCredits": 0.413,
+      "afterCompact": false
+    },
+    {
+      "index": 1106,
+      "time": "22:46",
+      "ratio": 0.535305,
+      "inputTokens": 107061,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.283,
+      "originalCredits": 0.283,
+      "afterCompact": false
+    },
+    {
+      "index": 1107,
+      "time": "22:47",
+      "ratio": 0.56506,
+      "inputTokens": 113012,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.874,
+      "originalCredits": 0.874,
+      "afterCompact": false
+    },
+    {
+      "index": 1108,
+      "time": "22:47",
+      "ratio": 0.618435,
+      "inputTokens": 123687,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.305,
+      "originalCredits": 0.305,
+      "afterCompact": false
+    },
+    {
+      "index": 1109,
+      "time": "22:47",
+      "ratio": 0.652035,
+      "inputTokens": 130407,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.326,
+      "originalCredits": 0.326,
+      "afterCompact": false
+    },
+    {
+      "index": 1110,
+      "time": "22:47",
+      "ratio": 0.68402,
+      "inputTokens": 136804,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.339,
+      "originalCredits": 0.339,
+      "afterCompact": false
+    },
+    {
+      "index": 1111,
+      "time": "22:48",
+      "ratio": 0.734715,
+      "inputTokens": 146943,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 1.619,
+      "originalCredits": 1.619,
+      "afterCompact": false
+    },
+    {
+      "index": 1112,
+      "time": "22:48",
+      "ratio": 0.809435,
+      "inputTokens": 161887,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.309,
+      "originalCredits": 0.309,
+      "afterCompact": false
+    },
+    {
+      "index": 1113,
+      "time": "22:49",
+      "ratio": 0.822945,
+      "inputTokens": 164589,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 2.678,
+      "originalCredits": 2.678,
+      "afterCompact": false
+    },
+    {
+      "index": 1114,
+      "time": "22:49",
+      "ratio": 0.33027,
+      "inputTokens": 66054,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 1.419,
+      "originalCredits": 1.419,
+      "afterCompact": true
+    },
+    {
+      "index": 1115,
+      "time": "22:50",
+      "ratio": 0.335875,
+      "inputTokens": 67175,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.418,
+      "originalCredits": 0.418,
+      "afterCompact": false
+    },
+    {
+      "index": 1116,
+      "time": "22:50",
+      "ratio": 0.351275,
+      "inputTokens": 70255,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.068,
+      "originalCredits": 0.068,
+      "afterCompact": false
+    },
+    {
+      "index": 1117,
+      "time": "22:50",
+      "ratio": 0.358495,
+      "inputTokens": 71699,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.202,
+      "originalCredits": 0.202,
+      "afterCompact": false
+    },
+    {
+      "index": 1118,
+      "time": "22:50",
+      "ratio": 0.36341,
+      "inputTokens": 72682,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.791,
+      "originalCredits": 0.791,
+      "afterCompact": false
+    },
+    {
+      "index": 1119,
+      "time": "22:50",
+      "ratio": 0.392785,
+      "inputTokens": 78557,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.071,
+      "originalCredits": 0.071,
+      "afterCompact": false
+    },
+    {
+      "index": 1120,
+      "time": "22:50",
+      "ratio": 0.40285,
+      "inputTokens": 80570,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.125,
+      "originalCredits": 0.125,
+      "afterCompact": false
+    },
+    {
+      "index": 1121,
+      "time": "22:50",
+      "ratio": 0.432955,
+      "inputTokens": 86591,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.253,
+      "originalCredits": 0.253,
+      "afterCompact": false
+    },
+    {
+      "index": 1122,
+      "time": "22:50",
+      "ratio": 0.46209,
+      "inputTokens": 92418,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.249,
+      "originalCredits": 0.249,
+      "afterCompact": false
+    },
+    {
+      "index": 1123,
+      "time": "22:50",
+      "ratio": 0.47862,
+      "inputTokens": 95724,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.343,
+      "originalCredits": 0.343,
+      "afterCompact": false
+    },
+    {
+      "index": 1124,
+      "time": "22:50",
+      "ratio": 0.48593,
+      "inputTokens": 97186,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.203,
+      "originalCredits": 0.203,
+      "afterCompact": false
+    },
+    {
+      "index": 1125,
+      "time": "22:50",
+      "ratio": 0.491545,
+      "inputTokens": 98309,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.346,
+      "originalCredits": 0.346,
+      "afterCompact": false
+    },
+    {
+      "index": 1126,
+      "time": "22:50",
+      "ratio": 0.5031,
+      "inputTokens": 100620,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.4,
+      "originalCredits": 0.4,
+      "afterCompact": false
+    },
+    {
+      "index": 1127,
+      "time": "22:50",
+      "ratio": 0.51675,
+      "inputTokens": 103350,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.257,
+      "originalCredits": 0.257,
+      "afterCompact": false
+    },
+    {
+      "index": 1128,
+      "time": "22:50",
+      "ratio": 0.524305,
+      "inputTokens": 104861,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.448,
+      "originalCredits": 0.448,
+      "afterCompact": false
+    },
+    {
+      "index": 1129,
+      "time": "22:51",
+      "ratio": 0.539605,
+      "inputTokens": 107921,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.112,
+      "originalCredits": 0.112,
+      "afterCompact": false
+    },
+    {
+      "index": 1130,
+      "time": "22:51",
+      "ratio": 0.54139,
+      "inputTokens": 108278,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.351,
+      "originalCredits": 0.351,
+      "afterCompact": false
+    },
+    {
+      "index": 1131,
+      "time": "22:51",
+      "ratio": 0.55294,
+      "inputTokens": 110588,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.097,
+      "originalCredits": 0.097,
+      "afterCompact": false
+    },
+    {
+      "index": 1132,
+      "time": "22:51",
+      "ratio": 0.567535,
+      "inputTokens": 113507,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.514,
+      "originalCredits": 0.514,
+      "afterCompact": false
+    },
+    {
+      "index": 1133,
+      "time": "22:51",
+      "ratio": 0.583705,
+      "inputTokens": 116741,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.12,
+      "originalCredits": 0.12,
+      "afterCompact": false
+    },
+    {
+      "index": 1134,
+      "time": "22:51",
+      "ratio": 0.588885,
+      "inputTokens": 117777,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.121,
+      "originalCredits": 0.121,
+      "afterCompact": false
+    },
+    {
+      "index": 1135,
+      "time": "22:51",
+      "ratio": 0.592135,
+      "inputTokens": 118427,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.172,
+      "originalCredits": 0.172,
+      "afterCompact": false
+    },
+    {
+      "index": 1136,
+      "time": "22:51",
+      "ratio": 0.59746,
+      "inputTokens": 119492,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.203,
+      "originalCredits": 0.203,
+      "afterCompact": false
+    },
+    {
+      "index": 1137,
+      "time": "22:51",
+      "ratio": 0.60257,
+      "inputTokens": 120514,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.105,
+      "originalCredits": 0.105,
+      "afterCompact": false
+    },
+    {
+      "index": 1138,
+      "time": "22:51",
+      "ratio": 0.603625,
+      "inputTokens": 120725,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.1,
+      "originalCredits": 0.1,
+      "afterCompact": false
+    },
+    {
+      "index": 1139,
+      "time": "22:51",
+      "ratio": 0.619755,
+      "inputTokens": 123951,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.371,
+      "originalCredits": 0.371,
+      "afterCompact": false
+    },
+    {
+      "index": 1140,
+      "time": "22:51",
+      "ratio": 0.62934,
+      "inputTokens": 125868,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.111,
+      "originalCredits": 0.111,
+      "afterCompact": false
+    },
+    {
+      "index": 1141,
+      "time": "22:51",
+      "ratio": 0.64016,
+      "inputTokens": 128032,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.189,
+      "originalCredits": 0.189,
+      "afterCompact": false
+    },
+    {
+      "index": 1142,
+      "time": "22:52",
+      "ratio": 0.670065,
+      "inputTokens": 134013,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.764,
+      "originalCredits": 0.764,
+      "afterCompact": false
+    },
+    {
+      "index": 1143,
+      "time": "22:52",
+      "ratio": 0.691665,
+      "inputTokens": 138333,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.149,
+      "originalCredits": 0.149,
+      "afterCompact": false
+    },
+    {
+      "index": 1144,
+      "time": "22:52",
+      "ratio": 0.728575,
+      "inputTokens": 145715,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.77,
+      "originalCredits": 0.77,
+      "afterCompact": false
+    },
+    {
+      "index": 1145,
+      "time": "22:52",
+      "ratio": 0.748835,
+      "inputTokens": 149767,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.133,
+      "originalCredits": 0.133,
+      "afterCompact": false
+    },
+    {
+      "index": 1146,
+      "time": "22:52",
+      "ratio": 0.751565,
+      "inputTokens": 150313,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.148,
+      "originalCredits": 0.148,
+      "afterCompact": false
+    },
+    {
+      "index": 1147,
+      "time": "22:52",
+      "ratio": 0.7534,
+      "inputTokens": 150680,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.154,
+      "originalCredits": 0.154,
+      "afterCompact": false
+    },
+    {
+      "index": 1148,
+      "time": "22:52",
+      "ratio": 0.783545,
+      "inputTokens": 156709,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.493,
+      "originalCredits": 0.493,
+      "afterCompact": false
+    },
+    {
+      "index": 1149,
+      "time": "22:52",
+      "ratio": 0.79386,
+      "inputTokens": 158772,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.149,
+      "originalCredits": 0.149,
+      "afterCompact": false
+    },
+    {
+      "index": 1150,
+      "time": "22:52",
+      "ratio": 0.8247,
+      "inputTokens": 164940,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.518,
+      "originalCredits": 0.518,
+      "afterCompact": false
+    },
+    {
+      "index": 1151,
+      "time": "22:53",
+      "ratio": 0.834975,
+      "inputTokens": 166995,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.5,
+      "originalCredits": 0.5,
+      "afterCompact": false
+    },
+    {
+      "index": 1152,
+      "time": "22:53",
+      "ratio": 0.256525,
+      "inputTokens": 51305,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.848,
+      "originalCredits": 0.848,
+      "afterCompact": true
+    },
+    {
+      "index": 1153,
+      "time": "22:53",
+      "ratio": 0.268505,
+      "inputTokens": 53701,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.13,
+      "originalCredits": 0.13,
+      "afterCompact": false
+    },
+    {
+      "index": 1154,
+      "time": "22:53",
+      "ratio": 0.32198,
+      "inputTokens": 64396,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.518,
+      "originalCredits": 0.518,
+      "afterCompact": false
+    },
+    {
+      "index": 1155,
+      "time": "22:53",
+      "ratio": 0.3294,
+      "inputTokens": 65880,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.51,
+      "originalCredits": 0.51,
+      "afterCompact": false
+    },
+    {
+      "index": 1156,
+      "time": "22:53",
+      "ratio": 0.350045,
+      "inputTokens": 70009,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.091,
+      "originalCredits": 0.091,
+      "afterCompact": false
+    },
+    {
+      "index": 1157,
+      "time": "22:53",
+      "ratio": 0.363715,
+      "inputTokens": 72743,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.23,
+      "originalCredits": 0.23,
+      "afterCompact": false
+    },
+    {
+      "index": 1158,
+      "time": "22:53",
+      "ratio": 0.368225,
+      "inputTokens": 73645,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.133,
+      "originalCredits": 0.133,
+      "afterCompact": false
+    },
+    {
+      "index": 1159,
+      "time": "22:53",
+      "ratio": 0.37192,
+      "inputTokens": 74384,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.126,
+      "originalCredits": 0.126,
+      "afterCompact": false
+    },
+    {
+      "index": 1160,
+      "time": "22:53",
+      "ratio": 0.37536,
+      "inputTokens": 75072,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.092,
+      "originalCredits": 0.092,
+      "afterCompact": false
+    },
+    {
+      "index": 1161,
+      "time": "22:53",
+      "ratio": 0.377285,
+      "inputTokens": 75457,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.081,
+      "originalCredits": 0.081,
+      "afterCompact": false
+    },
+    {
+      "index": 1162,
+      "time": "22:53",
+      "ratio": 0.386,
+      "inputTokens": 77200,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.122,
+      "originalCredits": 0.122,
+      "afterCompact": false
+    },
+    {
+      "index": 1163,
+      "time": "22:54",
+      "ratio": 0.408225,
+      "inputTokens": 81645,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.206,
+      "originalCredits": 0.206,
+      "afterCompact": false
+    },
+    {
+      "index": 1164,
+      "time": "22:54",
+      "ratio": 0.43702,
+      "inputTokens": 87404,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.261,
+      "originalCredits": 0.261,
+      "afterCompact": false
+    },
+    {
+      "index": 1165,
+      "time": "22:54",
+      "ratio": 0.455165,
+      "inputTokens": 91033,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.3,
+      "originalCredits": 0.3,
+      "afterCompact": false
+    },
+    {
+      "index": 1166,
+      "time": "22:54",
+      "ratio": 0.47002,
+      "inputTokens": 94004,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.463,
+      "originalCredits": 0.463,
+      "afterCompact": false
+    },
+    {
+      "index": 1167,
+      "time": "22:54",
+      "ratio": 0.48549,
+      "inputTokens": 97098,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.225,
+      "originalCredits": 0.225,
+      "afterCompact": false
+    },
+    {
+      "index": 1168,
+      "time": "22:54",
+      "ratio": 0.49211,
+      "inputTokens": 98422,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.083,
+      "originalCredits": 0.083,
+      "afterCompact": false
+    },
+    {
+      "index": 1169,
+      "time": "22:54",
+      "ratio": 0.493845,
+      "inputTokens": 98769,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.144,
+      "originalCredits": 0.144,
+      "afterCompact": false
+    },
+    {
+      "index": 1170,
+      "time": "22:54",
+      "ratio": 0.5003,
+      "inputTokens": 100060,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.133,
+      "originalCredits": 0.133,
+      "afterCompact": false
+    },
+    {
+      "index": 1171,
+      "time": "22:54",
+      "ratio": 0.509145,
+      "inputTokens": 101829,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.144,
+      "originalCredits": 0.144,
+      "afterCompact": false
+    },
+    {
+      "index": 1172,
+      "time": "22:54",
+      "ratio": 0.51302,
+      "inputTokens": 102604,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.121,
+      "originalCredits": 0.121,
+      "afterCompact": false
+    },
+    {
+      "index": 1173,
+      "time": "22:54",
+      "ratio": 0.53269,
+      "inputTokens": 106538,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.243,
+      "originalCredits": 0.243,
+      "afterCompact": false
+    },
+    {
+      "index": 1174,
+      "time": "22:54",
+      "ratio": 0.535525,
+      "inputTokens": 107105,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.138,
+      "originalCredits": 0.138,
+      "afterCompact": false
+    },
+    {
+      "index": 1175,
+      "time": "22:54",
+      "ratio": 0.54952,
+      "inputTokens": 109904,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.176,
+      "originalCredits": 0.176,
+      "afterCompact": false
+    },
+    {
+      "index": 1176,
+      "time": "22:54",
+      "ratio": 0.556225,
+      "inputTokens": 111245,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.124,
+      "originalCredits": 0.124,
+      "afterCompact": false
+    },
+    {
+      "index": 1177,
+      "time": "22:54",
+      "ratio": 0.55909,
+      "inputTokens": 111818,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.107,
+      "originalCredits": 0.107,
+      "afterCompact": false
+    },
+    {
+      "index": 1178,
+      "time": "22:54",
+      "ratio": 0.59372,
+      "inputTokens": 118744,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.342,
+      "originalCredits": 0.342,
+      "afterCompact": false
+    },
+    {
+      "index": 1179,
+      "time": "22:55",
+      "ratio": 0.604625,
+      "inputTokens": 120925,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.665,
+      "originalCredits": 0.665,
+      "afterCompact": false
+    },
+    {
+      "index": 1180,
+      "time": "22:55",
+      "ratio": 0.62581,
+      "inputTokens": 125162,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.102,
+      "originalCredits": 0.102,
+      "afterCompact": false
+    },
+    {
+      "index": 1181,
+      "time": "22:55",
+      "ratio": 0.631205,
+      "inputTokens": 126241,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.145,
+      "originalCredits": 0.145,
+      "afterCompact": false
+    },
+    {
+      "index": 1182,
+      "time": "22:55",
+      "ratio": 0.637755,
+      "inputTokens": 127551,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.19,
+      "originalCredits": 0.19,
+      "afterCompact": false
+    },
+    {
+      "index": 1183,
+      "time": "22:55",
+      "ratio": 0.642655,
+      "inputTokens": 128531,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.181,
+      "originalCredits": 0.181,
+      "afterCompact": false
+    },
+    {
+      "index": 1184,
+      "time": "22:55",
+      "ratio": 0.648885,
+      "inputTokens": 129777,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.126,
+      "originalCredits": 0.126,
+      "afterCompact": false
+    },
+    {
+      "index": 1185,
+      "time": "22:55",
+      "ratio": 0.653925,
+      "inputTokens": 130785,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.249,
+      "originalCredits": 0.249,
+      "afterCompact": false
+    },
+    {
+      "index": 1186,
+      "time": "22:55",
+      "ratio": 0.6599,
+      "inputTokens": 131980,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.105,
+      "originalCredits": 0.105,
+      "afterCompact": false
+    },
+    {
+      "index": 1187,
+      "time": "22:55",
+      "ratio": 0.66096,
+      "inputTokens": 132192,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.133,
+      "originalCredits": 0.133,
+      "afterCompact": false
+    },
+    {
+      "index": 1188,
+      "time": "22:56",
+      "ratio": 0.669675,
+      "inputTokens": 133935,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.152,
+      "originalCredits": 0.152,
+      "afterCompact": false
+    },
+    {
+      "index": 1189,
+      "time": "22:56",
+      "ratio": 0.68404,
+      "inputTokens": 136808,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.342,
+      "originalCredits": 0.342,
+      "afterCompact": false
+    },
+    {
+      "index": 1190,
+      "time": "22:56",
+      "ratio": 0.699665,
+      "inputTokens": 139933,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.175,
+      "originalCredits": 0.175,
+      "afterCompact": false
+    },
+    {
+      "index": 1191,
+      "time": "22:56",
+      "ratio": 0.70635,
+      "inputTokens": 141270,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.52,
+      "originalCredits": 0.52,
+      "afterCompact": false
+    },
+    {
+      "index": 1192,
+      "time": "22:56",
+      "ratio": 0.73944,
+      "inputTokens": 147888,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.239,
+      "originalCredits": 0.239,
+      "afterCompact": false
+    },
+    {
+      "index": 1193,
+      "time": "22:56",
+      "ratio": 0.74496,
+      "inputTokens": 148992,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 1.389,
+      "originalCredits": 1.389,
+      "afterCompact": false
+    },
+    {
+      "index": 1194,
+      "time": "22:56",
+      "ratio": 0.7951,
+      "inputTokens": 159020,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.121,
+      "originalCredits": 0.121,
+      "afterCompact": false
+    },
+    {
+      "index": 1195,
+      "time": "22:56",
+      "ratio": 0.79818,
+      "inputTokens": 159636,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.201,
+      "originalCredits": 0.201,
+      "afterCompact": false
+    },
+    {
+      "index": 1196,
+      "time": "22:57",
+      "ratio": 0.803915,
+      "inputTokens": 160783,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.149,
+      "originalCredits": 0.149,
+      "afterCompact": false
+    },
+    {
+      "index": 1197,
+      "time": "22:57",
+      "ratio": 0.81288,
+      "inputTokens": 162576,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.235,
+      "originalCredits": 0.235,
+      "afterCompact": false
+    },
+    {
+      "index": 1198,
+      "time": "22:57",
+      "ratio": 0.818655,
+      "inputTokens": 163731,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.135,
+      "originalCredits": 0.135,
+      "afterCompact": false
+    },
+    {
+      "index": 1199,
+      "time": "22:57",
+      "ratio": 0.82182,
+      "inputTokens": 164364,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.206,
+      "originalCredits": 0.206,
+      "afterCompact": false
+    },
+    {
+      "index": 1200,
+      "time": "22:57",
+      "ratio": 0.825455,
+      "inputTokens": 165091,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.127,
+      "originalCredits": 0.127,
+      "afterCompact": false
+    },
+    {
+      "index": 1201,
+      "time": "22:57",
+      "ratio": 0.831015,
+      "inputTokens": 166203,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.212,
+      "originalCredits": 0.212,
+      "afterCompact": false
+    },
+    {
+      "index": 1202,
+      "time": "22:57",
+      "ratio": 0.22253,
+      "inputTokens": 44506,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.625,
+      "originalCredits": 0.625,
+      "afterCompact": true
+    },
+    {
+      "index": 1203,
+      "time": "22:57",
+      "ratio": 0.226175,
+      "inputTokens": 45235,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.094,
+      "originalCredits": 0.094,
+      "afterCompact": false
+    },
+    {
+      "index": 1204,
+      "time": "22:57",
+      "ratio": 0.23868,
+      "inputTokens": 47736,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.207,
+      "originalCredits": 0.207,
+      "afterCompact": false
+    },
+    {
+      "index": 1205,
+      "time": "22:57",
+      "ratio": 0.2467,
+      "inputTokens": 49340,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.187,
+      "originalCredits": 0.187,
+      "afterCompact": false
+    },
+    {
+      "index": 1206,
+      "time": "22:58",
+      "ratio": 0.251895,
+      "inputTokens": 50379,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.183,
+      "originalCredits": 0.183,
+      "afterCompact": false
+    },
+    {
+      "index": 1207,
+      "time": "22:58",
+      "ratio": 0.26062,
+      "inputTokens": 52124,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.1,
+      "originalCredits": 0.1,
+      "afterCompact": false
+    },
+    {
+      "index": 1208,
+      "time": "22:58",
+      "ratio": 0.26294,
+      "inputTokens": 52588,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.074,
+      "originalCredits": 0.074,
+      "afterCompact": false
+    },
+    {
+      "index": 1209,
+      "time": "22:58",
+      "ratio": 0.266025,
+      "inputTokens": 53205,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.08,
+      "originalCredits": 0.08,
+      "afterCompact": false
+    },
+    {
+      "index": 1210,
+      "time": "22:58",
+      "ratio": 0.27183,
+      "inputTokens": 54366,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.117,
+      "originalCredits": 0.117,
+      "afterCompact": false
+    },
+    {
+      "index": 1211,
+      "time": "22:58",
+      "ratio": 0.291405,
+      "inputTokens": 58281,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.195,
+      "originalCredits": 0.195,
+      "afterCompact": false
+    },
+    {
+      "index": 1212,
+      "time": "22:58",
+      "ratio": 0.293915,
+      "inputTokens": 58783,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.075,
+      "originalCredits": 0.075,
+      "afterCompact": false
+    },
+    {
+      "index": 1213,
+      "time": "22:58",
+      "ratio": 0.296475,
+      "inputTokens": 59295,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.066,
+      "originalCredits": 0.066,
+      "afterCompact": false
+    },
+    {
+      "index": 1214,
+      "time": "22:58",
+      "ratio": 0.297345,
+      "inputTokens": 59469,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.061,
+      "originalCredits": 0.061,
+      "afterCompact": false
+    },
+    {
+      "index": 1215,
+      "time": "22:58",
+      "ratio": 0.29891,
+      "inputTokens": 59782,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.068,
+      "originalCredits": 0.068,
+      "afterCompact": false
+    },
+    {
+      "index": 1216,
+      "time": "22:58",
+      "ratio": 0.30084,
+      "inputTokens": 60168,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.066,
+      "originalCredits": 0.066,
+      "afterCompact": false
+    },
+    {
+      "index": 1217,
+      "time": "22:58",
+      "ratio": 0.30171,
+      "inputTokens": 60342,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.079,
+      "originalCredits": 0.079,
+      "afterCompact": false
+    },
+    {
+      "index": 1218,
+      "time": "22:58",
+      "ratio": 0.303185,
+      "inputTokens": 60637,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.071,
+      "originalCredits": 0.071,
+      "afterCompact": false
+    },
+    {
+      "index": 1219,
+      "time": "22:58",
+      "ratio": 0.30614,
+      "inputTokens": 61228,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.073,
+      "originalCredits": 0.073,
+      "afterCompact": false
+    },
+    {
+      "index": 1220,
+      "time": "22:59",
+      "ratio": 0.30784,
+      "inputTokens": 61568,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.088,
+      "originalCredits": 0.088,
+      "afterCompact": false
+    },
+    {
+      "index": 1221,
+      "time": "23:00",
+      "ratio": 0.318315,
+      "inputTokens": 63663,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.204,
+      "originalCredits": 0.204,
+      "afterCompact": false
+    },
+    {
+      "index": 1222,
+      "time": "23:00",
+      "ratio": 0.32624,
+      "inputTokens": 65248,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.099,
+      "originalCredits": 0.099,
+      "afterCompact": false
+    },
+    {
+      "index": 1223,
+      "time": "23:00",
+      "ratio": 0.33031,
+      "inputTokens": 66062,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.1,
+      "originalCredits": 0.1,
+      "afterCompact": false
+    },
+    {
+      "index": 1224,
+      "time": "23:00",
+      "ratio": 0.336885,
+      "inputTokens": 67377,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.114,
+      "originalCredits": 0.114,
+      "afterCompact": false
+    },
+    {
+      "index": 1225,
+      "time": "23:00",
+      "ratio": 0.34272,
+      "inputTokens": 68544,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.118,
+      "originalCredits": 0.118,
+      "afterCompact": false
+    },
+    {
+      "index": 1226,
+      "time": "23:00",
+      "ratio": 0.347035,
+      "inputTokens": 69407,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.127,
+      "originalCredits": 0.127,
+      "afterCompact": false
+    },
+    {
+      "index": 1227,
+      "time": "23:00",
+      "ratio": 0.352265,
+      "inputTokens": 70453,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.083,
+      "originalCredits": 0.083,
+      "afterCompact": false
+    },
+    {
+      "index": 1228,
+      "time": "23:00",
+      "ratio": 0.355485,
+      "inputTokens": 71097,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.149,
+      "originalCredits": 0.149,
+      "afterCompact": false
+    },
+    {
+      "index": 1229,
+      "time": "23:00",
+      "ratio": 0.360205,
+      "inputTokens": 72041,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.362,
+      "originalCredits": 0.362,
+      "afterCompact": false
+    },
+    {
+      "index": 1230,
+      "time": "23:00",
+      "ratio": 0.37249,
+      "inputTokens": 74498,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.07,
+      "originalCredits": 0.07,
+      "afterCompact": false
+    },
+    {
+      "index": 1231,
+      "time": "23:00",
+      "ratio": 0.37392,
+      "inputTokens": 74784,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.096,
+      "originalCredits": 0.096,
+      "afterCompact": false
+    },
+    {
+      "index": 1232,
+      "time": "23:00",
+      "ratio": 0.375615,
+      "inputTokens": 75123,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.086,
+      "originalCredits": 0.086,
+      "afterCompact": false
+    },
+    {
+      "index": 1233,
+      "time": "23:00",
+      "ratio": 0.37804,
+      "inputTokens": 75608,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.098,
+      "originalCredits": 0.098,
+      "afterCompact": false
+    },
+    {
+      "index": 1234,
+      "time": "23:00",
+      "ratio": 0.380385,
+      "inputTokens": 76077,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.074,
+      "originalCredits": 0.074,
+      "afterCompact": false
+    },
+    {
+      "index": 1235,
+      "time": "23:00",
+      "ratio": 0.38127,
+      "inputTokens": 76254,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.15,
+      "originalCredits": 0.15,
+      "afterCompact": false
+    },
+    {
+      "index": 1236,
+      "time": "23:00",
+      "ratio": 0.38546,
+      "inputTokens": 77092,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.086,
+      "originalCredits": 0.086,
+      "afterCompact": false
+    },
+    {
+      "index": 1237,
+      "time": "23:01",
+      "ratio": 0.387455,
+      "inputTokens": 77491,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.155,
+      "originalCredits": 0.155,
+      "afterCompact": false
+    },
+    {
+      "index": 1238,
+      "time": "23:01",
+      "ratio": 0.39198,
+      "inputTokens": 78396,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.07,
+      "originalCredits": 0.07,
+      "afterCompact": false
+    },
+    {
+      "index": 1239,
+      "time": "23:01",
+      "ratio": 0.39433,
+      "inputTokens": 78866,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.094,
+      "originalCredits": 0.094,
+      "afterCompact": false
+    },
+    {
+      "index": 1240,
+      "time": "23:01",
+      "ratio": 0.39565,
+      "inputTokens": 79130,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.108,
+      "originalCredits": 0.108,
+      "afterCompact": false
+    },
+    {
+      "index": 1241,
+      "time": "23:01",
+      "ratio": 0.3983,
+      "inputTokens": 79660,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.076,
+      "originalCredits": 0.076,
+      "afterCompact": false
+    },
+    {
+      "index": 1242,
+      "time": "23:01",
+      "ratio": 0.39937,
+      "inputTokens": 79874,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.073,
+      "originalCredits": 0.073,
+      "afterCompact": false
+    },
+    {
+      "index": 1243,
+      "time": "23:04",
+      "ratio": 0.4008,
+      "inputTokens": 80160,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.11,
+      "originalCredits": 0.11,
+      "afterCompact": false
+    },
+    {
+      "index": 1244,
+      "time": "23:04",
+      "ratio": 0.405005,
+      "inputTokens": 81001,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.167,
+      "originalCredits": 0.167,
+      "afterCompact": false
+    },
+    {
+      "index": 1245,
+      "time": "23:04",
+      "ratio": 0.410905,
+      "inputTokens": 82181,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.085,
+      "originalCredits": 0.085,
+      "afterCompact": false
+    },
+    {
+      "index": 1246,
+      "time": "23:04",
+      "ratio": 0.411855,
+      "inputTokens": 82371,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.081,
+      "originalCredits": 0.081,
+      "afterCompact": false
+    },
+    {
+      "index": 1247,
+      "time": "23:05",
+      "ratio": 0.41679,
+      "inputTokens": 83358,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.151,
+      "originalCredits": 0.151,
+      "afterCompact": false
+    },
+    {
+      "index": 1248,
+      "time": "23:05",
+      "ratio": 0.455605,
+      "inputTokens": 91121,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.689,
+      "originalCredits": 0.689,
+      "afterCompact": false
+    },
+    {
+      "index": 1249,
+      "time": "23:05",
+      "ratio": 0.47273,
+      "inputTokens": 94546,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.367,
+      "originalCredits": 0.367,
+      "afterCompact": false
+    },
+    {
+      "index": 1250,
+      "time": "23:05",
+      "ratio": 0.485625,
+      "inputTokens": 97125,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.442,
+      "originalCredits": 0.442,
+      "afterCompact": false
+    },
+    {
+      "index": 1251,
+      "time": "23:05",
+      "ratio": 0.50047,
+      "inputTokens": 100094,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.14,
+      "originalCredits": 0.14,
+      "afterCompact": false
+    },
+    {
+      "index": 1252,
+      "time": "23:05",
+      "ratio": 0.50192,
+      "inputTokens": 100384,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.091,
+      "originalCredits": 0.091,
+      "afterCompact": false
+    },
+    {
+      "index": 1253,
+      "time": "23:05",
+      "ratio": 0.51959,
+      "inputTokens": 103918,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.499,
+      "originalCredits": 0.499,
+      "afterCompact": false
+    },
+    {
+      "index": 1254,
+      "time": "23:06",
+      "ratio": 0.53483,
+      "inputTokens": 106966,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.099,
+      "originalCredits": 0.099,
+      "afterCompact": false
+    },
+    {
+      "index": 1255,
+      "time": "23:06",
+      "ratio": 0.539305,
+      "inputTokens": 107861,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.315,
+      "originalCredits": 0.315,
+      "afterCompact": false
+    },
+    {
+      "index": 1256,
+      "time": "23:06",
+      "ratio": 0.548225,
+      "inputTokens": 109645,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.181,
+      "originalCredits": 0.181,
+      "afterCompact": false
+    },
+    {
+      "index": 1257,
+      "time": "23:06",
+      "ratio": 0.55344,
+      "inputTokens": 110688,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.119,
+      "originalCredits": 0.119,
+      "afterCompact": false
+    },
+    {
+      "index": 1258,
+      "time": "23:06",
+      "ratio": 0.55608,
+      "inputTokens": 111216,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.114,
+      "originalCredits": 0.114,
+      "afterCompact": false
+    },
+    {
+      "index": 1259,
+      "time": "23:06",
+      "ratio": 0.55814,
+      "inputTokens": 111628,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.123,
+      "originalCredits": 0.123,
+      "afterCompact": false
+    },
+    {
+      "index": 1260,
+      "time": "23:06",
+      "ratio": 0.560315,
+      "inputTokens": 112063,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.216,
+      "originalCredits": 0.216,
+      "afterCompact": false
     }
   ],
   "identity": {
-    "sumAttributed": 109961337,
-    "billedInputTokens": 109961337,
+    "sumAttributed": 131644441,
+    "billedInputTokens": 131644441,
     "absDiff": 0,
     "ok": true
   },
@@ -14916,13 +17476,13 @@
   "selfCmd": "\"C:\\Users\\XuX\\.qoder-cn\\plugins\\cache\\qoder-marketplace\\qoder-credits-inspector\\2.7.4\\bin\\credits-inspector.cmd\" cli",
   "linkHealth": {
     "matched": 0,
-    "requests": 1052,
+    "requests": 1260,
     "coverage": 0,
     "usageSource": "transcript-ratio",
     "breakdown": {
       "proxy": 0,
       "transcriptTokens": 0,
-      "transcriptRatio": 1052
+      "transcriptRatio": 1260
     },
     "logRecords": 0,
     "lastRecordAt": null,
@@ -14954,10 +17514,10 @@
       "originalCredits": 0
     },
     "combined": {
-      "roundTrips": 1052,
-      "billedInputTokens": 109961337,
-      "credits": 320.412,
-      "originalCredits": 320.412
+      "roundTrips": 1260,
+      "billedInputTokens": 131644441,
+      "credits": 373.546,
+      "originalCredits": 373.546
     }
   },
   "manual": null,

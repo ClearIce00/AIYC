@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { ApiError, errorMessage } from '@/api/http';
-import type { CouponPlan, Order, PaymentInfo, PreviewResult, Product, Sku, UpgradeQuote } from '@/api/types';
+import type { CouponPlan, Order, PayMethod, PaymentInfo, PreviewResult, Product, Sku, UpgradeQuote } from '@/api/types';
 import AppIcon from '@/components/AppIcon.vue';
 import EmailVerifyDialog from '@/components/EmailVerifyDialog.vue';
 import OrderConfirmDialog from '@/components/OrderConfirmDialog.vue';
@@ -28,7 +28,8 @@ const route = useRoute();
 
 const skuId = ref<number | null>(null);
 const quantity = ref(1);
-const paymentMethod = ref<'alipay' | 'wechat'>('alipay');
+const payMethods = computed<PayMethod[]>(() => (app.isDemo ? ['alipay', 'wechat'] : app.payMethods));
+const paymentMethod = ref<PayMethod>('alipay');
 const initializedId = ref<number | null>(null);
 
 const noticeOpen = ref(false);
@@ -82,7 +83,7 @@ const selectedSku = computed<Sku | null>(() => {
 });
 
 const isUpgrade = computed(() => product.value?.kind === 'upgrade');
-const detail = computed(() => getProductDetail(product.value?.detailKey));
+const detail = computed(() => getProductDetail(product.value?.detailKey, { demo: app.isDemo }));
 const limit = computed(() => Math.max(1, Number(product.value?.limitPerOrder) || 1));
 
 const couponEligible = computed(() => {
@@ -197,7 +198,7 @@ watch(product, p => {
   initializedId.value = p.id;
   skuId.value = p.kind === 'upgrade' ? null : (p.skus[0]?.id ?? null);
   quantity.value = 1;
-  paymentMethod.value = 'alipay';
+  paymentMethod.value = payMethods.value[0] ?? 'alipay';
   emailError.value = '';
   preview.value = null;
   previewError.value = '';
@@ -218,6 +219,11 @@ watch(noticeOpen, value => {
     }
   }
 });
+
+// 支付渠道配置变化时（如真实模式仅开通一种渠道），保证当前选中项可用
+watch(payMethods, list => {
+  if (list.length && !list.includes(paymentMethod.value)) paymentMethod.value = list[0];
+}, { immediate: true });
 
 // 算价：SKU / 数量 / 登录态 / 优惠券与权益卡变化时刷新
 const previewKey = computed(() => {
@@ -330,7 +336,7 @@ async function onCaptchaVerified(ticket: string) {
     const res = await user.sendCode(captchaEmail.value, 'checkout', ticket);
     captchaOpen.value = false;
     verifyEmail.value = res.email;
-    devCode.value = res.devCode;
+    devCode.value = res.devCode || '';
     cooldown.value = res.cooldown;
     expiresIn.value = res.expiresIn;
     verifyOpen.value = true;
@@ -855,13 +861,13 @@ async function onCancelled() {
               <div v-if="!isUpgrade || upgradeQuote" class="block step-block">
                 <div class="block-head">
                   <h3><span class="step-no">{{ isUpgrade ? 3 : 2 }}</span> 支付方式与数量</h3>
-                  <span>演示支付，不会真实扣款</span>
+                  <span>{{ app.isDemo ? '演示支付，不会真实扣款' : '支付成功后自动进入充值流程' }}</span>
                 </div>
 
                 <div class="pay-row">
                   <div class="pay-tabs" role="radiogroup" aria-label="支付方式">
                     <button
-                      v-for="method in (['alipay', 'wechat'] as const)"
+                      v-for="method in payMethods"
                       :key="method"
                       type="button"
                       class="pay-tab"
@@ -873,6 +879,7 @@ async function onCancelled() {
                       <span class="pay-dot" />
                       {{ PAYMENT_LABEL[method] }}
                     </button>
+                    <span v-if="!payMethods.length" class="pay-unavailable">在线收款渠道暂未开通</span>
                   </div>
 
                   <div class="qty-box">
@@ -2015,6 +2022,16 @@ a.top-offer--benefit:hover .to-cta--amber {
 }
 
 .pay-tab.is-active .pay-dot { opacity: 1; }
+
+.pay-unavailable {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--danger);
+}
 
 .qty-box {
   display: flex;

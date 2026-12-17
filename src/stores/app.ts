@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { api, errorMessage } from '@/api/http';
-import type { Catalog } from '@/api/types';
+import type { Catalog, PayMethod } from '@/api/types';
 
 type Theme = 'light' | 'dark';
 
@@ -41,6 +41,13 @@ export const useAppStore = defineStore('app', () => {
   const categories = computed(() => catalog.value?.categories ?? []);
   const couponPlans = computed(() => catalog.value?.couponPlans ?? []);
   const site = computed(() => catalog.value?.site ?? null);
+  /** 当前是否为模拟演示模式（由服务端运行模式决定；真实模式下为 false） */
+  const isDemo = computed(() => site.value?.mode === 'demo' || site.value?.demo === true);
+  const payMethods = computed<PayMethod[]>(() => {
+    const list = site.value?.payMethods;
+    if (list && list.length) return list;
+    return isDemo.value ? ['alipay', 'wechat'] : [];
+  });
 
   function findProduct(id: number | string) {
     const num = Number(id);
@@ -48,7 +55,7 @@ export const useAppStore = defineStore('app', () => {
   }
 
   return {
-    catalog, loading, loadError, theme, products, categories, couponPlans, site,
+    catalog, loading, loadError, theme, products, categories, couponPlans, site, isDemo, payMethods,
     loadCatalog, toggleTheme, findProduct,
   };
 });

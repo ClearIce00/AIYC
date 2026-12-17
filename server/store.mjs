@@ -1,13 +1,18 @@
-// 业务逻辑：用户 / 验证码 / 优惠券 / 权益卡 / 订单 / 模拟支付
+// 业务逻辑：用户 / 验证码 / 优惠券 / 权益卡 / 订单 / 支付 / 充值处理
 import crypto from 'node:crypto';
 import QRCode from 'qrcode';
 import { db, save } from './db.mjs';
 import { SITE, CATEGORIES } from './seed.mjs';
 import {
   computeCheckout, isValidEmail, maskEmail, parseSessionAccount, normalizeQuantity, round2, calcInvoiceFee,
-  deriveUpgradeProfile, UPGRADE_CYCLE_DAYS, calcSubscriptionRefund, REFUND_CYCLE_DAYS,
+  deriveUpgradeProfile, UPGRADE_REGIONS, UPGRADE_CYCLE_DAYS, calcSubscriptionRefund, REFUND_CYCLE_DAYS,
 } from './pricing.mjs';
 import { isValidSliderTicket, consumeSliderTicket } from './captcha.mjs';
+import { APP_MODE, IS_DEMO, SERVER_CONFIG, publicBaseUrl } from './config.mjs';
+import * as mailer from './mailer.mjs';
+import * as payments from './payments.mjs';
+import * as chatgpt from './chatgpt.mjs';
+import { encryptText, decryptText, newSecret } from './secret.mjs';
 
 const DAY = 24 * 60 * 60 * 1000;
 const MINUTE = 60 * 1000;
@@ -15,6 +20,7 @@ const CODE_TTL = 10 * MINUTE;
 const CODE_COOLDOWN = 60 * 1000;
 const SESSION_TTL = 30 * DAY;
 const PAY_BASE = 'https://pay.aiyunchong.example/pay';
+const PAY_QUERY_INTERVAL = 2500;
 
 export function httpError(status, message, extra = {}) {
   const error = new Error(message);
@@ -28,8 +34,70 @@ const publicProducts = () => db().products.filter(p => p.published !== false);
 const allPlans = () => db().couponPlans;
 const publicPlans = () => db().couponPlans.filter(p => p.enabled !== false);
 
+function runtimeSite() {
+  const base = {
+    ...SITE,
+    mode: APP_MODE,
+    demo: IS_DEMO,
+    payMethods: IS_DEMO ? ['alipay', 'wechat'] : payments.availableMethods(),
+  };
+  if (IS_DEMO) {
+    return {
+      ...base,
+      footerNote: '',
+      supportQq: '',
+      supportQrUrl: '',
+      supportEmail: '',
+      tutorialVideoUrl: '',
+    };
+  }
+  return {
+    ...base,
+    domainTip: SERVER_CONFIG.site.domainTip,
+    footerNote: SERVER_CONFIG.site.footerNote,
+    supportQq: SERVER_CONFIG.site.supportQq,
+    supportQrUrl: SERVER_CONFIG.site.supportQrUrl,
+    supportEmail: SERVER_CONFIG.site.supportEmail,
+    tutorialVideoUrl: SERVER_CONFIG.site.tutorialVideoUrl,
+  };
+}
+
 export function getCatalog() {
-  return { site: SITE, categories: CATEGORIES, products: publicProducts(), couponPlans: publicPlans() };
+  return { site: runtimeSite(), categories: CATEGORIES, products: publicProducts(), couponPlans: publicPlans() };
+}
+
+export function runtimeStatus() {
+  return {
+    mode: APP_MODE,
+    mailConfigured: mailer.isMailConfigured(),
+    payMethods: IS_DEMO ? ['alipay', 'wechat'] : payments.availableMethods(),
+    publicBaseUrl: publicBaseUrl(),
+    adminPasswordFromEnv: !!SERVER_CONFIG.adminPassword,
+    sessionSecretFromEnv: !!SERVER_CONFIG.sessionSecret,
+    chatgptApiBase: SERVER_CONFIG.chatgpt.apiBase,
+  };
+}
+
+function notifyUrlFor(channel) {
+  return `${publicBaseUrl()}/api/payments/${channel}/notify`;
+}
+
+let cachedSecret = '';
+function appSecret() {
+  if (SERVER_CONFIG.sessionSecret) return SERVER_CONFIG.sessionSecret;
+  if (cachedSecret) return cachedSecret;
+  const data = db();
+  if (!data.meta || typeof data.meta !== 'object') data.meta = {};
+  if (!data.meta.sessionSecret) {
+    data.meta.sessionSecret = newSecret();
+    save();
+  }
+  cachedSecret = data.meta.sessionSecret;
+  return cachedSecret;
+}
+
+function storeSessionEnc(sessionText) {
+  return sessionText ? encryptText(String(sessionText), appSecret()) : null;
 }
 
 function findProduct(productId) {
@@ -78,7 +146,7 @@ function grantNewcomer(user, now) {
   return coupon;
 }
 
-export function sendCode(email, purpose = 'login', captchaTicket = '') {
+export async function sendCode(email, purpose = 'login', captchaTicket = '') {
   const clean = String(email || '').trim().toLowerCase();
   if (!isValidEmail(clean)) throw httpError(400, '请输入正确的邮箱地址');
   const now = Date.now();
@@ -90,18 +158,39 @@ export function sendCode(email, purpose = 'login', captchaTicket = '') {
     const retryAfter = Math.ceil((CODE_COOLDOWN - (now - existing.sentAt)) / 1000);
     throw httpError(429, `验证码发送过于频繁，请 ${retryAfter} 秒后再试`, { retryAfter });
   }
+  if (!IS_DEMO && !mailer.isMailConfigured()) {
+    throw httpError(503, '邮件服务未配置，暂时无法发送验证码，请联系站点管理员');
+  }
   if (!consumeSliderTicket(captchaTicket, now)) throw httpError(400, '请先完成滑块安全验证');
   const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-  data.codes[key] = { code, sentAt: now, expiresAt: now + CODE_TTL, attempts: 0 };
+  if (IS_DEMO) {
+    data.codes[key] = { code, sentAt: now, expiresAt: now + CODE_TTL, attempts: 0 };
+    save();
+    return {
+      ok: true,
+      email: clean,
+      cooldown: Math.round(CODE_COOLDOWN / 1000),
+      expiresIn: Math.round(CODE_TTL / 1000),
+      // 演示模式：不发送真实邮件，直接返回验证码供前端展示
+      devCode: code,
+      demo: true,
+    };
+  }
+  const mail = mailer.buildVerificationEmail({ code, purpose, brand: SITE.brand, ttlMinutes: Math.round(CODE_TTL / MINUTE) });
+  try {
+    await mailer.sendMail({ to: clean, ...mail });
+  } catch (error) {
+    console.error(`[mail] 验证码邮件发送失败（${clean}）：${error.message}`);
+    throw httpError(502, '验证码邮件发送失败，请确认邮箱地址正确或稍后重试');
+  }
+  data.codes[key] = { code, sentAt: Date.now(), expiresAt: Date.now() + CODE_TTL, attempts: 0 };
   save();
   return {
     ok: true,
     email: clean,
     cooldown: Math.round(CODE_COOLDOWN / 1000),
     expiresIn: Math.round(CODE_TTL / 1000),
-    // 演示模式：不发送真实邮件，直接返回验证码供前端展示
-    devCode: code,
-    demo: true,
+    demo: false,
   };
 }
 
@@ -282,13 +371,14 @@ export function claimCoupon(user, planId) {
   const data = db();
   const plan = allPlans().find(p => p.id === Number(planId));
   if (!plan || plan.enabled === false) throw httpError(404, '优惠券活动不存在或已结束');
+  // 已使用 / 已过期的券不占用名额，可再次领取；仅未用且未过期的可用券或待支付订单占用中的券会阻止重复领取
+  const held = data.coupons.find(c => c.userId === user.id && c.planId === plan.id
+    && (c.state === 'locked' || (c.state === 'available' && c.expiresAt > now)));
   if (plan.kind === 'newcomer') {
-    const owned = data.coupons.find(c => c.userId === user.id && c.planId === plan.id && c.state === 'available' && c.expiresAt > now);
-    if (owned) return { state: 'ALREADY_OWNED', coupon: decorateCoupon(owned, now) };
+    if (held) return { state: 'ALREADY_OWNED', coupon: decorateCoupon(held, now) };
     throw httpError(409, '新人券为首次认证自动赠送，无需手动领取');
   }
-  const owned = data.coupons.find(c => c.userId === user.id && c.planId === plan.id && c.state === 'available' && c.expiresAt > now);
-  if (owned) return { state: 'ALREADY_OWNED', coupon: decorateCoupon(owned, now) };
+  if (held) return { state: 'ALREADY_OWNED', coupon: decorateCoupon(held, now) };
   const coupon = createCouponInstance(user.id, plan, now);
   data.coupons.push(coupon);
   save();
@@ -336,23 +426,63 @@ function genOrderNo(now) {
 }
 
 async function buildPayment(order) {
-  const payUrl = `${PAY_BASE}/${order.orderNo}?amount=${order.total}`;
-  const qrDataUrl = await QRCode.toDataURL(payUrl, {
+  const qrOptions = {
     width: 360, margin: 1, errorCorrectionLevel: 'M',
     color: { dark: '#101b38', light: '#ffffff' },
-  });
-  order.payUrl = payUrl;
+  };
+  let content;
+  if (IS_DEMO) {
+    content = `${PAY_BASE}/${order.orderNo}?amount=${order.total}`;
+    order.payUrl = content;
+    order.payMode = 'demo';
+  } else {
+    const method = order.paymentMethod;
+    if (!payments.isMethodConfigured(method)) {
+      throw httpError(503, method === 'wechat'
+        ? '微信支付收款尚未配置，请切换其他支付方式或联系站点管理员'
+        : '支付宝收款尚未配置，请切换其他支付方式或联系站点管理员');
+    }
+    const subject = `${SITE.brand}-${order.productTitle}${order.skuName ? '-' + order.skuName : ''}`;
+    const { codeContent } = await payments.createPayment(method, {
+      outTradeNo: order.orderNo,
+      amount: order.total,
+      subject,
+      notifyUrl: notifyUrlFor(method),
+      expiresAt: order.expiresAt,
+    });
+    content = codeContent;
+    order.payUrl = content;
+    order.payMode = 'real';
+    order.payChannel = method;
+  }
+  const qrDataUrl = await QRCode.toDataURL(content, qrOptions);
   order.payQr = qrDataUrl;
-  return { payUrl, qrDataUrl, expiresAt: order.expiresAt };
+  return { payUrl: content, qrDataUrl, expiresAt: order.expiresAt };
 }
 
 function publicOrder(order) {
-  const { payQr, payUrl, refundReadyAt, refundBenefitFreeze, ...rest } = order;
-  const copy = { ...rest, timeline: order.timeline.map(t => ({ ...t })) };
+  const {
+    payQr, payUrl, refundReadyAt, refundBenefitFreeze, sessionEnc, invoicePending, lastPayQueryAt, ...rest
+  } = order;
+  const copy = {
+    ...rest,
+    hasSession: !!sessionEnc,
+    timeline: order.timeline.map(t => ({ ...t })),
+  };
   if (order.status === 'pending_payment') {
     copy.pendingExpiresIn = Math.max(0, Math.round((order.expiresAt - Date.now()) / 1000));
   }
   return copy;
+}
+
+function invoicePaymentOf(order) {
+  if (!order.invoicePending || order.invoiceRequested) return null;
+  if (order.invoicePending.expiresAt <= Date.now()) return null;
+  return {
+    qrDataUrl: order.invoicePending.qrDataUrl,
+    payUrl: order.invoicePending.payUrl,
+    expiresAt: order.invoicePending.expiresAt,
+  };
 }
 
 function orderWithPayment(order) {
@@ -360,6 +490,8 @@ function orderWithPayment(order) {
   if (order.status === 'pending_payment' && order.payQr) {
     base.payment = { qrDataUrl: order.payQr, payUrl: order.payUrl, expiresAt: order.expiresAt };
   }
+  const invoicePayment = invoicePaymentOf(order);
+  if (invoicePayment) base.invoicePayment = invoicePayment;
   return base;
 }
 
@@ -443,9 +575,12 @@ function deliverNoteFor(order, justDelivered = false) {
   if (order.productKind === 'tool') {
     return '免费自助通道：请使用本订单号在 Codex 手机验证页面完成验证。';
   }
-  return justDelivered
-    ? '充值已完成。请登录 GPT 官网（左下角头像 → 设置 → 账单）核对订阅，30 天内享质保。'
-    : '正在为您充值，预计 1–2 分钟完成，请稍候…';
+  if (justDelivered) {
+    return '充值已完成。请登录 GPT 官网（左下角头像 → 设置 → 账单）核对订阅，30 天内享质保。';
+  }
+  return IS_DEMO
+    ? '正在为您充值，预计 1–2 分钟完成，请稍候…'
+    : '支付成功，正在为您充值，完成后订单状态会自动更新，请稍候…';
 }
 
 /** 权益卡订单退款：作废权益卡并同步取消所有好友分享，返回受影响的分享人数 */
@@ -499,13 +634,22 @@ export function advanceOrder(order, now = Date.now()) {
     releaseOrderResources(order);
     delete order.payQr;
     delete order.payUrl;
-  } else if (order.status === 'delivering' && order.deliverAt && now >= order.deliverAt) {
+    closeGatewayPayment(order);
+  } else if (order.status === 'delivering' && IS_DEMO && order.deliverAt && now >= order.deliverAt) {
+    // 仅演示模式按定时器自动完成充值；真实模式由管理员核对 Session 后完成
     order.status = 'delivered';
     order.finishedAt = now;
     order.timeline.push({ at: now, text: order.productKind === 'benefit-card' ? '优惠权益卡已发放到账' : '充值完成，订阅权益已到账' });
     order.deliveryNote = deliverNoteFor(order, true);
   }
   return order;
+}
+
+async function closeGatewayPayment(order) {
+  if (IS_DEMO || order.payMode !== 'real' || !order.payChannel) return;
+  try {
+    await payments.closePayment(order.payChannel, order.orderNo);
+  } catch {}
 }
 
 function mustOwnOrder(user, id) {
@@ -528,9 +672,15 @@ export async function createOrder(user, body) {
 
   const needsSessionNow = sku.price > 0 && (product.kind === 'subscription' || product.kind === 'upgrade') && redeemMode === 'now';
   let account = null;
+  let sessionEnc = null;
   if (needsSessionNow) {
-    account = parseSessionAccount(body.session);
-    if (!account) throw httpError(422, 'Session 无法识别，请粘贴完整 Session，或选择“稍后兑换”');
+    account = parseSessionAccount(body.session, { allowDemo: IS_DEMO, requireToken: !IS_DEMO });
+    if (!account) {
+      throw httpError(422, IS_DEMO
+        ? 'Session 无法识别，请粘贴完整 Session，或选择“稍后兑换”'
+        : 'Session 无法识别，请粘贴完整的 ChatGPT Session JSON（需包含账号邮箱与 accessToken），或选择“稍后兑换”');
+    }
+    sessionEnc = storeSessionEnc(body.session);
   }
   if (product.kind === 'benefit-card' || product.kind === 'tool') redeemMode = 'later';
 
@@ -565,6 +715,7 @@ export async function createOrder(user, body) {
     paymentMethod,
     redeemMode,
     account: account ? maskEmail(account) : undefined,
+    sessionEnc: sessionEnc || undefined,
     status: 'pending_payment',
     createdAt: now,
     expiresAt: now + SITE.payExpireMinutes * MINUTE,
@@ -591,23 +742,94 @@ export async function createOrder(user, body) {
   return { order: publicOrder(order), payment };
 }
 
-export function listOrders(user) {
+/** 真实模式下对待支付订单向网关主动查单（节流），作为异步回调的兜底 */
+async function syncPendingPayment(order) {
+  if (IS_DEMO || !order || order.status !== 'pending_payment' || order.payMode !== 'real' || !order.payChannel) return;
+  const now = Date.now();
+  if (order.expiresAt <= now) return;
+  if (now - (order.lastPayQueryAt || 0) < PAY_QUERY_INTERVAL) return;
+  order.lastPayQueryAt = now;
+  try {
+    const result = await payments.queryPayment(order.payChannel, order.orderNo);
+    if (result.paid) {
+      await applyPaymentResult(order.orderNo, { amount: result.amount, tradeNo: result.tradeNo });
+    }
+  } catch (error) {
+    console.warn(`[pay] 查单失败（${order.orderNo}）：${error.message}`);
+  }
+}
+
+async function syncInvoicePayment(order) {
+  if (IS_DEMO) return;
+  const pending = order.invoicePending;
+  if (!pending || order.invoiceRequested) return;
+  const now = Date.now();
+  if (pending.expiresAt <= now) return;
+  if (now - (pending.lastQueryAt || 0) < PAY_QUERY_INTERVAL) return;
+  pending.lastQueryAt = now;
+  try {
+    const result = await payments.queryPayment(pending.paymentMethod, pending.outTradeNo);
+    if (result.paid) {
+      await applyPaymentResult(pending.outTradeNo, { amount: result.amount, tradeNo: result.tradeNo });
+    }
+  } catch (error) {
+    console.warn(`[pay] 开票服务费查单失败（${pending.outTradeNo}）：${error.message}`);
+  }
+}
+
+export async function listOrders(user) {
   const now = Date.now();
   const mine = db().orders.filter(o => o.userId === user.id);
+  await Promise.all(mine.filter(o => o.status === 'pending_payment').map(syncPendingPayment));
+  await Promise.all(mine.filter(o => o.invoicePending && !o.invoiceRequested).map(syncInvoicePayment));
   mine.forEach(o => advanceOrder(o, now));
   save();
   return { orders: mine.slice().sort((a, b) => b.createdAt - a.createdAt).map(orderWithPayment) };
 }
 
-export function getOrder(user, id) {
-  const now = Date.now();
+export async function getOrder(user, id) {
   const order = mustOwnOrder(user, id);
-  advanceOrder(order, now);
+  await syncPendingPayment(order);
+  if (order.invoicePending && !order.invoiceRequested) await syncInvoicePayment(order);
+  advanceOrder(order, Date.now());
   save();
   return { order: orderWithPayment(order) };
 }
 
+/** 支付成功后统一入账（演示模拟支付与真实网关回调/查单共用） */
+function markOrderPaid(order, now, tradeNo) {
+  order.paidAt = now;
+  if (tradeNo) order.paymentTradeNo = tradeNo;
+  order.timeline.push({ at: now, text: `支付成功（${order.paymentMethod === 'wechat' ? '微信支付' : '支付宝'}）` });
+  consumeOrderResources(order, now);
+  delete order.payQr;
+  delete order.payUrl;
+  if (order.redeemMode === 'later' && (order.productKind === 'subscription' || order.productKind === 'upgrade')) {
+    order.status = 'awaiting_redeem';
+    order.timeline.push({ at: now, text: '支付成功，等待提交 Session 完成兑换' });
+    order.deliveryNote = '支付成功！请在「我的订单」中点击“去兑换”，粘贴 Session 完成充值。';
+  } else if (!IS_DEMO && order.productKind === 'benefit-card') {
+    // 真实模式：权益卡支付成功立即发放到账
+    order.status = 'delivered';
+    order.finishedAt = now;
+    order.timeline.push({ at: now, text: '优惠权益卡已发放到账' });
+    order.deliveryNote = deliverNoteFor(order, true);
+  } else {
+    order.status = 'delivering';
+    if (IS_DEMO) order.deliverAt = now + SITE.deliverDelayMs;
+    else delete order.deliverAt;
+    order.timeline.push({
+      at: now,
+      text: IS_DEMO
+        ? (order.productKind === 'benefit-card' ? '权益卡发放中…' : '已提交至充值通道，正在为您充值')
+        : '支付成功，等待充值处理',
+    });
+    order.deliveryNote = deliverNoteFor(order, false);
+  }
+}
+
 export async function payOrder(user, id, result) {
+  if (!IS_DEMO) throw httpError(403, '当前为真实支付模式，请使用支付宝或微信扫描订单二维码完成支付');
   const now = Date.now();
   const order = mustOwnOrder(user, id);
   advanceOrder(order, now);
@@ -618,21 +840,8 @@ export async function payOrder(user, id, result) {
     save();
     return { order: orderWithPayment(order), paid: false, message: '支付未完成，请重新扫码或切换支付方式' };
   }
-  order.paidAt = now;
-  order.timeline.push({ at: now, text: `支付成功（${order.paymentMethod === 'wechat' ? '微信支付' : '支付宝'}）` });
-  consumeOrderResources(order, now);
-  delete order.payQr;
-  delete order.payUrl;
-  if (order.redeemMode === 'later' && (order.productKind === 'subscription' || order.productKind === 'upgrade')) {
-    order.status = 'awaiting_redeem';
-    order.timeline.push({ at: now, text: '支付成功，等待提交 Session 完成兑换' });
-    order.deliveryNote = '支付成功！请在「我的订单」中点击“去兑换”，粘贴 Session 完成充值。';
-  } else {
-    order.status = 'delivering';
-    order.deliverAt = now + SITE.deliverDelayMs;
-    order.timeline.push({ at: now, text: order.productKind === 'benefit-card' ? '权益卡发放中…' : '已提交至充值通道，正在为您充值' });
-    order.deliveryNote = deliverNoteFor(order, false);
-  }
+  markOrderPaid(order, now);
+  order.payMode = 'demo';
   save();
   return { order: orderWithPayment(order), paid: true };
 }
@@ -643,9 +852,13 @@ export async function switchPayment(user, id, method) {
   advanceOrder(order, now);
   if (order.status !== 'pending_payment') throw httpError(409, '订单当前状态不可切换支付方式');
   const next = method === 'wechat' ? 'wechat' : 'alipay';
+  if (!IS_DEMO && !payments.isMethodConfigured(next)) {
+    throw httpError(503, next === 'wechat' ? '微信支付收款尚未配置，暂不可切换' : '支付宝收款尚未配置，暂不可切换');
+  }
   if (order.paymentMethod === next && order.payQr) {
     return { order: orderWithPayment(order), payment: { qrDataUrl: order.payQr, payUrl: order.payUrl, expiresAt: order.expiresAt } };
   }
+  await closeGatewayPayment(order);
   order.paymentMethod = next;
   order.timeline.push({ at: now, text: `已切换支付方式为${next === 'wechat' ? '微信支付' : '支付宝'}` });
   const payment = await buildPayment(order);
@@ -658,18 +871,24 @@ export function redeemOrder(user, id, session) {
   const order = mustOwnOrder(user, id);
   advanceOrder(order, now);
   if (order.status !== 'awaiting_redeem') throw httpError(409, '当前订单无需兑换或已完成兑换');
-  const account = parseSessionAccount(session);
-  if (!account) throw httpError(422, 'Session 无法识别，请粘贴完整 Session');
+  const account = parseSessionAccount(session, { allowDemo: IS_DEMO, requireToken: !IS_DEMO });
+  if (!account) {
+    throw httpError(422, IS_DEMO
+      ? 'Session 无法识别，请粘贴完整 Session'
+      : 'Session 无法识别，请粘贴完整的 ChatGPT Session JSON（需包含账号邮箱与 accessToken）');
+  }
   order.account = maskEmail(account);
+  order.sessionEnc = storeSessionEnc(session);
   order.status = 'delivering';
-  order.deliverAt = now + 2500;
-  order.timeline.push({ at: now, text: '已提交 Session，正在为您充值' });
-  order.deliveryNote = '正在为您充值，预计 1–2 分钟完成，请稍候…';
+  if (IS_DEMO) order.deliverAt = now + 2500;
+  else delete order.deliverAt;
+  order.timeline.push({ at: now, text: IS_DEMO ? '已提交 Session，正在为您充值' : '已提交 Session，等待充值处理' });
+  order.deliveryNote = deliverNoteFor(order, false);
   save();
   return { order: orderWithPayment(order) };
 }
 
-export function cancelOrder(user, id) {
+export async function cancelOrder(user, id) {
   const now = Date.now();
   const order = mustOwnOrder(user, id);
   advanceOrder(order, now);
@@ -680,6 +899,7 @@ export function cancelOrder(user, id) {
   releaseOrderResources(order);
   delete order.payQr;
   delete order.payUrl;
+  await closeGatewayPayment(order);
   save();
   return { order: orderWithPayment(order) };
 }
@@ -761,29 +981,141 @@ export function refundOrder(user, id, reason, type) {
   return { order: orderWithPayment(order) };
 }
 
-export function invoiceOrder(user, id) {
-  const now = Date.now();
-  const order = mustOwnOrder(user, id);
-  advanceOrder(order, now);
-  if (order.status !== 'delivered') throw httpError(409, '仅已完成订单可申请开票');
-  if (order.invoiceRequested) throw httpError(409, '该订单已申请过开票');
+function markInvoicePaid(order, now = Date.now()) {
   const { amount, fee, payable } = calcInvoiceFee(order.total);
   order.invoiceRequested = true;
   order.invoiceRequestedAt = now;
   order.invoiceAmount = amount;
   order.invoiceServiceFee = fee;
   order.invoiceFeePaidAt = now;
+  delete order.invoicePending;
   order.timeline.push({
     at: now,
     text: `已支付开票服务费 ¥${fee.toFixed(2)}（发票金额 ¥${amount.toFixed(2)} × 8%，合计 ¥${payable.toFixed(2)}），开票申请已提交`,
   });
+}
+
+export async function invoiceOrder(user, id) {
+  const now = Date.now();
+  const order = mustOwnOrder(user, id);
+  advanceOrder(order, now);
+  if (order.status !== 'delivered') throw httpError(409, '仅已完成订单可申请开票');
+  if (order.invoiceRequested) throw httpError(409, '该订单已申请过开票');
+  const { fee } = calcInvoiceFee(order.total);
+  if (IS_DEMO || fee <= 0) {
+    markInvoicePaid(order, now);
+    save();
+    return { order: orderWithPayment(order) };
+  }
+  const existing = invoicePaymentOf(order);
+  if (existing) {
+    return { order: orderWithPayment(order), payment: existing };
+  }
+  const methods = payments.availableMethods();
+  const method = methods.includes(order.paymentMethod) ? order.paymentMethod : methods[0];
+  if (!method) throw httpError(503, '在线收款尚未配置，暂无法在线支付开票服务费，请联系站点管理员');
+  const outTradeNo = `${order.orderNo}I${now.toString(36).toUpperCase()}`.slice(0, 60);
+  const expiresAt = now + SITE.payExpireMinutes * MINUTE;
+  const { codeContent } = await payments.createPayment(method, {
+    outTradeNo,
+    amount: fee,
+    subject: `开票服务费-${order.orderNo}`,
+    notifyUrl: notifyUrlFor(method),
+    expiresAt,
+  });
+  const qrDataUrl = await QRCode.toDataURL(codeContent, {
+    width: 320, margin: 1, errorCorrectionLevel: 'M',
+    color: { dark: '#101b38', light: '#ffffff' },
+  });
+  order.invoicePending = {
+    outTradeNo,
+    paymentMethod: method,
+    amount: fee,
+    qrDataUrl,
+    payUrl: codeContent,
+    createdAt: now,
+    expiresAt,
+  };
+  order.timeline.push({ at: now, text: `已发起开票服务费支付 ¥${fee.toFixed(2)}，等待支付` });
   save();
-  return { order: orderWithPayment(order) };
+  return {
+    order: orderWithPayment(order),
+    payment: { qrDataUrl, payUrl: codeContent, expiresAt },
+  };
+}
+
+function resolvePaymentTarget(outTradeNo) {
+  const data = db();
+  const order = data.orders.find(o => o.orderNo === outTradeNo) || null;
+  if (order) return { kind: 'order', order };
+  const invoiceOrderRecord = data.orders.find(o => o.invoicePending && o.invoicePending.outTradeNo === outTradeNo) || null;
+  if (invoiceOrderRecord) return { kind: 'invoice', order: invoiceOrderRecord };
+  return null;
+}
+
+/**
+ * 支付网关入账统一入口（真实模式回调 / 主动查单调用）。
+ * 校验金额与订单状态；已取消/已退款订单到账时自动发起原路退回。
+ */
+export async function applyPaymentResult(outTradeNo, { amount, tradeNo } = {}) {
+  const target = resolvePaymentTarget(outTradeNo);
+  if (!target) return { ok: false, reason: 'not_found' };
+  const now = Date.now();
+  const { kind, order } = target;
+  advanceOrder(order, now);
+  if (kind === 'invoice') {
+    if (order.invoiceRequested) {
+      save();
+      return { ok: true, already: true };
+    }
+    const pending = order.invoicePending;
+    if (!pending || pending.outTradeNo !== outTradeNo) return { ok: false, reason: 'invalid' };
+    if (amount != null && Math.abs(Number(amount) - pending.amount) > 0.005) {
+      console.error(`[pay] 开票服务费金额不一致（${outTradeNo}）：到账 ${amount}，应付 ${pending.amount}`);
+      return { ok: false, reason: 'amount_mismatch' };
+    }
+    markInvoicePaid(order, now);
+    save();
+    return { ok: true, order };
+  }
+  if (order.status === 'pending_payment') {
+    if (amount != null && Math.abs(Number(amount) - order.total) > 0.005) {
+      console.error(`[pay] 订单支付金额不一致（${outTradeNo}）：到账 ${amount}，应付 ${order.total}`);
+      return { ok: false, reason: 'amount_mismatch' };
+    }
+    markOrderPaid(order, now, tradeNo);
+    save();
+    return { ok: true, order };
+  }
+  if ((order.status === 'cancelled' || order.status === 'refunded') && !order.paidAt) {
+    // 订单已取消/超时后到账：自动原路退回，避免用户资金损失
+    const refundTotal = round2(Number(order.total) || 0);
+    try {
+      await payments.refundPayment(order.paymentMethod, {
+        outTradeNo: order.orderNo,
+        refundNo: `LATE${order.orderNo}`.slice(0, 60),
+        amount: refundTotal,
+        total: refundTotal,
+        reason: '订单已取消，支付款自动退回',
+      });
+      order.timeline.push({ at: now, text: `订单已取消后收到支付 ¥${refundTotal.toFixed(2)}，已自动原路退回` });
+      save();
+      return { ok: true, late: true };
+    } catch (error) {
+      console.error(`[pay] 取消订单后到账自动退款失败，请人工处理（${order.orderNo}）：${error.message}`);
+      return { ok: false, reason: 'late_refund_failed' };
+    }
+  }
+  return { ok: true, already: true };
 }
 
 export function parseSession(session) {
-  const account = parseSessionAccount(session);
-  if (!account) throw httpError(422, 'Session 无法识别。演示模式支持粘贴含 email 字段的 JSON，或 demo-session:你的邮箱');
+  const account = parseSessionAccount(session, { allowDemo: IS_DEMO, requireToken: !IS_DEMO });
+  if (!account) {
+    throw httpError(422, IS_DEMO
+      ? 'Session 无法识别。演示模式支持粘贴含 email 字段的 JSON，或 demo-session:你的邮箱'
+      : 'Session 无法识别。请粘贴完整的 ChatGPT Session JSON（需包含账号邮箱与 accessToken）');
+  }
   return { account: maskEmail(account) };
 }
 
@@ -793,15 +1125,31 @@ const UPGRADE_CURRENT_PLAN = 'ChatGPT Plus 月付';
 
 /**
  * 自助升级查询：解析 Session 账号，核对当前订阅地区与剩余天数，并匹配同地区有货源的升级套餐。
- * 演示环境不保存 Session 原文，按账号稳定推导核验结果。
+ * 演示模式按账号稳定推导核验结果；真实模式调用 ChatGPT 会话接口核验 Session 并查询订阅到期时间。
  */
-export function quoteUpgrade(user, body) {
+export async function quoteUpgrade(user, body) {
   const product = findProduct(body.productId);
   if (!product || product.kind !== 'upgrade') throw httpError(404, '升级商品不存在或已下架');
   if (product.soldOut) throw httpError(409, '该商品暂时缺货');
-  const account = parseSessionAccount(body.session);
-  if (!account) throw httpError(422, 'Session 无法识别，请粘贴完整 Session JSON（需包含账号邮箱）后重试');
-  const { region, remainingDays } = deriveUpgradeProfile(account);
+  const account = parseSessionAccount(body.session, { allowDemo: IS_DEMO, requireToken: !IS_DEMO });
+  if (!account) {
+    throw httpError(422, IS_DEMO
+      ? 'Session 无法识别，请粘贴完整 Session JSON（需包含账号邮箱）后重试'
+      : 'Session 无法识别，请粘贴完整的 ChatGPT Session JSON（需包含账号邮箱与 accessToken）后重试');
+  }
+  let region = UPGRADE_REGIONS[0];
+  let remainingDays;
+  let currentPlan = UPGRADE_CURRENT_PLAN;
+  let maskedAccount = maskEmail(account);
+  if (IS_DEMO) {
+    ({ region, remainingDays } = deriveUpgradeProfile(account));
+  } else {
+    const verified = await chatgpt.verifyChatGptSession(body.session);
+    const subscription = await chatgpt.fetchChatGptSubscription(verified.accessToken);
+    remainingDays = subscription.remainingDays;
+    currentPlan = subscription.currentPlan;
+    maskedAccount = maskEmail(verified.email);
+  }
   const options = product.skus
     .filter(s => s.name.includes(region.skuKeyword))
     .map(s => ({
@@ -810,9 +1158,9 @@ export function quoteUpgrade(user, body) {
     }));
   if (!options.length) throw httpError(409, `当前账号所在地区（${region.name}）暂无可用的升级套餐`);
   return {
-    account: maskEmail(account),
+    account: maskedAccount,
     region: region.name,
-    currentPlan: UPGRADE_CURRENT_PLAN,
+    currentPlan,
     remainingDays,
     cycleDays: UPGRADE_CYCLE_DAYS,
     targetPlan: options[0].name,
@@ -1153,8 +1501,11 @@ export function adminListOrders(query = {}) {
     return true;
   });
   const orders = filtered.map(o => {
-    const { payQr: payQrRemoved, payUrl: payUrlRemoved, refundBenefitFreeze: freezeRemoved, ...copy } = o;
-    return { ...copy, timeline: o.timeline.map(t => ({ ...t })) };
+    const {
+      payQr: payQrRemoved, payUrl: payUrlRemoved, refundBenefitFreeze: freezeRemoved,
+      sessionEnc: sessionEncRemoved, invoicePending: invoicePendingRemoved, lastPayQueryAt: lastQueryRemoved, ...copy
+    } = o;
+    return { ...copy, hasSession: !!o.sessionEnc, timeline: o.timeline.map(t => ({ ...t })) };
   });
   const sales = orderSalesStats(filtered);
   const overall = orderSalesStats(all);
@@ -1207,8 +1558,10 @@ export function adminListRefunds(query = {}) {
     .filter(hasRefundRecord)
     .sort((a, b) => (b.refundRequestedAt || b.createdAt) - (a.refundRequestedAt || a.createdAt))
     .map(o => {
-      const { payQr: _q, payUrl: _u, refundBenefitFreeze: _f, ...copy } = o;
-      return { ...copy, timeline: o.timeline.map(t => ({ ...t })), refundViewStatus: refundViewStatus(o) };
+      const {
+        payQr: _q, payUrl: _u, refundBenefitFreeze: _f, sessionEnc: _s, invoicePending: _i, lastPayQueryAt: _l, ...copy
+      } = o;
+      return { ...copy, hasSession: !!o.sessionEnc, timeline: o.timeline.map(t => ({ ...t })), refundViewStatus: refundViewStatus(o) };
     });
   const refunds = status && status !== 'all' ? all.filter(o => o.refundViewStatus === status) : all;
   const sumAmount = list => round2(list.reduce((sum, o) => sum + (Number(o.refundAmount ?? o.total) || 0), 0));
@@ -1225,7 +1578,7 @@ export function adminListRefunds(query = {}) {
   };
 }
 
-export function adminApproveRefund(id, admin = {}) {
+export async function adminApproveRefund(id, admin = {}) {
   const now = Date.now();
   const data = db();
   advanceAllOrders();
@@ -1233,6 +1586,32 @@ export function adminApproveRefund(id, admin = {}) {
   if (!order) throw httpError(404, '订单不存在');
   if (order.status !== 'refunding') throw httpError(409, '该订单当前不在退款审核中');
   const amount = round2(Number(order.refundAmount ?? order.total) || 0);
+  let timelineText;
+  let deliveryNote;
+  if (IS_DEMO) {
+    timelineText = `退款审核通过，退款 ¥${amount.toFixed(2)} 已原路退回（模拟）`;
+    deliveryNote = `退款已完成（模拟），退款金额 ¥${amount.toFixed(2)}，到账时间以支付平台为准。`;
+  } else if (order.payMode === 'real' && order.payChannel && amount > 0) {
+    const refundNo = `RF${order.orderNo}`.slice(0, 60);
+    try {
+      await payments.refundPayment(order.payChannel, {
+        outTradeNo: order.orderNo,
+        refundNo,
+        amount,
+        total: round2(Number(order.total) || 0),
+        reason: order.refundReason || '订单退款',
+      });
+    } catch (error) {
+      console.error(`[refund] 原路退款失败（${order.orderNo}）：${error.message}`);
+      throw httpError(502, `原路退款发起失败：${error.message || '支付网关异常'}，订单保持退款审核中，请稍后重试`);
+    }
+    order.refundTradeNo = refundNo;
+    timelineText = `退款审核通过，退款 ¥${amount.toFixed(2)} 已提交原路退回`;
+    deliveryNote = `退款已完成，退款金额 ¥${amount.toFixed(2)} 已原路退回，到账时间以支付平台为准。`;
+  } else {
+    timelineText = `退款审核通过，退款 ¥${amount.toFixed(2)}（该订单非在线支付，请线下原路退回）`;
+    deliveryNote = `退款已完成，退款金额 ¥${amount.toFixed(2)} 请线下原路退回。`;
+  }
   order.status = 'refunded';
   order.refundStatus = 'approved';
   order.refundAmount = amount;
@@ -1250,8 +1629,40 @@ export function adminApproveRefund(id, admin = {}) {
     }
   }
   delete order.refundBenefitFreeze;
-  order.timeline.push({ at: now, text: `退款审核通过，退款 ¥${amount.toFixed(2)} 已原路退回（模拟）` });
-  order.deliveryNote = `退款已完成（模拟），退款金额 ¥${amount.toFixed(2)}，到账时间以支付平台为准。`;
+  order.timeline.push({ at: now, text: timelineText });
+  order.deliveryNote = deliveryNote;
+  save();
+  return { order: orderWithPayment(order) };
+}
+
+/** 管理员查看订单中保存的 Session 明文（仅真实模式使用，已加密存储） */
+export function adminOrderSession(id) {
+  const order = db().orders.find(o => o.id === id);
+  if (!order) throw httpError(404, '订单不存在');
+  if (!order.sessionEnc) throw httpError(404, '该订单未提交 Session');
+  try {
+    return { session: decryptText(order.sessionEnc, appSecret()) };
+  } catch {
+    throw httpError(500, 'Session 解密失败，请检查 APP_SECRET 配置是否变更');
+  }
+}
+
+/** 管理员完成充值：将 delivering 订单标记为已交付 */
+export function adminDeliverOrder(id, note, admin = {}) {
+  const now = Date.now();
+  const data = db();
+  advanceAllOrders();
+  const order = data.orders.find(o => o.id === id);
+  if (!order) throw httpError(404, '订单不存在');
+  if (order.status !== 'delivering') throw httpError(409, '仅充值中的订单可以标记完成');
+  const remark = clampText(note, 200);
+  order.status = 'delivered';
+  order.finishedAt = now;
+  order.deliveredBy = admin.username || 'admin';
+  order.timeline.push({ at: now, text: '充值完成，订阅权益已到账' });
+  if (remark) order.timeline.push({ at: now, text: `充值备注：${remark}` });
+  const baseNote = deliverNoteFor(order, true);
+  order.deliveryNote = remark ? `${baseNote} 备注：${remark}` : baseNote;
   save();
   return { order: orderWithPayment(order) };
 }

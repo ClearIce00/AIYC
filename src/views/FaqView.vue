@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import AppIcon from '@/components/AppIcon.vue';
-import { FAQ_FEATURES, FAQ_SECURITY_NOTE, FAQ_SECTIONS } from '@/data/faq';
+import { FAQ_SECURITY_NOTE, getFaqFeatures, getFaqSections } from '@/data/faq';
+import { useAppStore } from '@/stores/app';
 import { useUiStore } from '@/stores/ui';
 
+const app = useAppStore();
 const ui = useUiStore();
 
 const openKey = ref('');
-const total = FAQ_SECTIONS.reduce((sum, section) => sum + section.items.length, 0);
+const sections = computed(() => getFaqSections(app.isDemo));
+const features = computed(() => getFaqFeatures(app.isDemo));
+const total = computed(() => sections.value.reduce((sum, section) => sum + section.items.length, 0));
 
 function toggle(key: string) {
   openKey.value = openKey.value === key ? '' : key;
@@ -31,7 +35,7 @@ function isOpen(key: string) {
 
     <!-- 分类概览卡 -->
     <section class="feature-grid" aria-label="服务保障">
-      <div v-for="item in FAQ_FEATURES" :key="item.title" class="feature-card card">
+      <div v-for="item in features" :key="item.title" class="feature-card card">
         <span class="feature-icon" :class="`feature-icon--${item.tone}`">
           <AppIcon :name="item.icon" :size="21" />
         </span>
@@ -45,7 +49,7 @@ function isOpen(key: string) {
       <aside class="faq-nav card">
         <h2>问题分类</h2>
         <a
-          v-for="section in FAQ_SECTIONS"
+          v-for="section in sections"
           :key="section.id"
           :href="`#${section.id}`"
           class="faq-nav-item"
@@ -65,7 +69,7 @@ function isOpen(key: string) {
       <!-- 问答列表 -->
       <div class="faq-sections">
         <section
-          v-for="section in FAQ_SECTIONS"
+          v-for="section in sections"
           :id="section.id"
           :key="section.id"
           class="faq-section card"

@@ -21,7 +21,7 @@ const loggingOut = ref(false);
 
 const brand = computed(() => app.site?.brand || 'AI云充');
 const tagline = computed(() => app.site?.tagline || 'GPT订阅服务');
-const domainTip = computed(() => app.site?.domainTip || '演示站点 · 仅供学习交流，支付与验证码均为模拟');
+const domainTip = computed(() => app.site?.domainTip || (app.isDemo ? '演示站点 · 仅供学习交流，支付与验证码均为模拟' : '官方自助充值 · 失败退款 · 30 天质保'));
 const avatarLetter = computed(() => (user.user?.email || '?').slice(0, 1).toUpperCase());
 
 const navItems = [

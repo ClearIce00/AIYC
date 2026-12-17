@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { errorMessage } from '@/api/http';
 import type { Order, PaymentInfo } from '@/api/types';
 import { useCountdown } from '@/composables/useCountdown';
+import { useAppStore } from '@/stores/app';
 import { useOrdersStore } from '@/stores/orders';
 import { useUiStore } from '@/stores/ui';
 import { fmtDuration, fmtMoney, fmtPrice, PAYMENT_LABEL } from '@/utils/format';
@@ -24,10 +25,14 @@ const emit = defineEmits<{
   (e: 'cancelled', order: Order): void;
 }>();
 
+const app = useAppStore();
 const orders = useOrdersStore();
 const ui = useUiStore();
 const route = useRoute();
 const router = useRouter();
+
+const isDemo = computed(() => app.isDemo);
+const payMethods = computed(() => app.payMethods);
 
 const local = ref<Order | null>(null);
 const qr = ref<PaymentInfo | null>(null);
@@ -144,7 +149,7 @@ async function pollDeliver() {
 
 function startDeliverPolling() {
   stopDeliver();
-  deliverTimer = window.setInterval(() => { pollDeliver(); }, 1000);
+  deliverTimer = window.setInterval(() => { pollDeliver(); }, isDemo.value ? 1000 : 4000);
 }
 
 function init(order: Order, payment: PaymentInfo | null) {
@@ -297,28 +302,20 @@ function close() {
 
         <div class="method-tabs" role="tablist" aria-label="支付方式">
           <button
+            v-for="method in payMethods"
+            :key="method"
             type="button"
             class="method-tab"
-            :class="{ 'is-active': local.paymentMethod === 'alipay' }"
+            :class="{ 'is-active': local.paymentMethod === method }"
             role="tab"
-            :aria-selected="local.paymentMethod === 'alipay'"
+            :aria-selected="local.paymentMethod === method"
             :disabled="paying || switching"
-            @click="switchTo('alipay')"
+            @click="switchTo(method)"
           >
-            支付宝
-          </button>
-          <button
-            type="button"
-            class="method-tab"
-            :class="{ 'is-active': local.paymentMethod === 'wechat' }"
-            role="tab"
-            :aria-selected="local.paymentMethod === 'wechat'"
-            :disabled="paying || switching"
-            @click="switchTo('wechat')"
-          >
-            微信支付
+            {{ PAYMENT_LABEL[method] }}
           </button>
         </div>
+        <p v-if="!payMethods.length" class="field-error" role="alert">在线收款渠道暂未开通，暂无法支付，请联系站点客服。</p>
 
         <div class="qr-wrap">
           <div class="qr-frame">
@@ -334,7 +331,7 @@ function close() {
         </p>
         <p class="scan-tip">超时未支付订单将自动取消，占用的优惠券与权益次数会自动退回。</p>
 
-        <div class="demo-panel">
+        <div v-if="isDemo" class="demo-panel">
           <div class="demo-head">
             <span class="demo-tag">演示模式</span>
             <span>不会产生真实扣款，点击按钮模拟支付结果</span>
@@ -345,6 +342,18 @@ function close() {
             </button>
             <button type="button" class="btn btn-secondary" :disabled="paying || cancelPending" @click="simulate('fail')">
               模拟支付失败
+            </button>
+          </div>
+          <p v-if="failMsg" class="field-error" role="alert">{{ failMsg }}</p>
+        </div>
+        <div v-else class="real-pay-panel">
+          <p class="real-pay-tip">
+            <AppIcon name="shield" :size="15" />
+            请使用{{ PAYMENT_LABEL[local.paymentMethod] }}扫描上方二维码完成支付，支付成功后页面会自动更新。
+          </p>
+          <div class="real-pay-actions">
+            <button type="button" class="btn btn-secondary btn-sm" :disabled="switching || cancelPending" @click="pollPending(true)">
+              我已支付，刷新状态
             </button>
           </div>
           <p v-if="failMsg" class="field-error" role="alert">{{ failMsg }}</p>
@@ -367,11 +376,11 @@ function close() {
       <div v-else-if="local.status === 'delivering'" class="pay-state">
         <span class="state-icon state-icon--progress"><span class="spinner" /></span>
         <strong class="state-title">支付成功，正在为您充值</strong>
-        <p class="state-desc">{{ local.deliveryNote || '系统正在自动提交充值通道，预计 1–2 分钟完成，请稍候…' }}</p>
+        <p class="state-desc">{{ local.deliveryNote || (isDemo ? '系统正在自动提交充值通道，预计 1–2 分钟完成，请稍候…' : '支付成功，正在为您充值，完成后订单状态会自动更新，请稍候…') }}</p>
 
         <ol class="progress-steps">
           <li class="is-done"><span><AppIcon name="check" :size="13" /></span>订单支付成功</li>
-          <li class="is-done"><span><AppIcon name="check" :size="13" /></span>已提交充值通道</li>
+          <li class="is-done"><span><AppIcon name="check" :size="13" /></span>{{ isDemo ? '已提交充值通道' : '已提交充值处理' }}</li>
           <li class="is-active"><span class="step-dot" />充值到账中…</li>
         </ol>
 
@@ -594,6 +603,29 @@ function close() {
 }
 
 .demo-actions .btn { height: 42px; padding: 0 12px; font-size: 14px; }
+
+.real-pay-panel {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.real-pay-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: left;
+}
+
+.real-pay-tip :deep(svg) { flex: none; margin-top: 2px; color: var(--indigo); }
+
+.real-pay-actions { display: flex; gap: 8px; }
 
 .confirm-box {
   width: 100%;

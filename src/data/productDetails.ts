@@ -64,11 +64,16 @@ const WARRANTY_BLOCK: DetailBlock = {
   ],
 };
 
+const DEMO_BULLET = '本站为演示站点，所有支付、验证码与充值流程均为本地模拟，不会产生真实扣款，也不会访问任何外部服务。';
+const REAL_BULLET = '本站支付通过支付宝 / 微信官方渠道完成，验证码发送至你的认证邮箱，Session 加密保存并仅用于为你完成本次充值。';
+const DELIVER_STEP_TITLE = '系统自动充值';
+const REAL_DELIVER_STEP = { title: '进入充值处理', text: '支付成功并提交 Session 后进入充值处理，通常 1–2 分钟完成；可在“我的订单”查看进度。' };
+
 const SELF_SERVICE_NOTE: DetailBlock = {
   title: '温馨提示',
   tone: 'warn',
   bullets: [
-    '本站为演示站点，所有支付、验证码与充值流程均为本地模拟，不会产生真实扣款，也不会访问任何外部服务。',
+    DEMO_BULLET,
     '我们不会索要你的账号密码或邮箱验证码；充值仅依赖订单中提交的 Session。',
     '为保障账号安全，建议使用本人常用邮箱，并为 GPT 账号单独设置强密码。',
   ],
@@ -346,6 +351,27 @@ const DEFAULT_DETAIL: ProductDetail = {
   notice: GENERIC_NOTICE,
 };
 
-export function getProductDetail(key?: string): ProductDetail {
-  return (key && DETAILS[key]) || DEFAULT_DETAIL;
+export function getProductDetail(key?: string, options: { demo?: boolean } = {}): ProductDetail {
+  const detail = (key && DETAILS[key]) || DEFAULT_DETAIL;
+  if (options.demo) return detail;
+  return {
+    ...detail,
+    blocks: detail.blocks.map(block => {
+      let next = block;
+      if (next.bullets?.includes(DEMO_BULLET)) {
+        next = { ...next, bullets: next.bullets.map(b => (b === DEMO_BULLET ? REAL_BULLET : b)) };
+      }
+      if (next.steps?.some(s => s.text.includes('演示站点') || s.title === DELIVER_STEP_TITLE)) {
+        next = {
+          ...next,
+          steps: next.steps.map(s => {
+            if (s.title === DELIVER_STEP_TITLE) return REAL_DELIVER_STEP;
+            if (s.text.includes('演示站点')) return { ...s, text: s.text.replace('（演示站点仅展示流程）', '') };
+            return s;
+          }),
+        };
+      }
+      return next;
+    }),
+  };
 }

@@ -6,11 +6,13 @@ import type { VerifyResult } from '@/api/types';
 import AppIcon from '@/components/AppIcon.vue';
 import EmailVerifyDialog from '@/components/EmailVerifyDialog.vue';
 import SliderCaptchaDialog from '@/components/SliderCaptchaDialog.vue';
+import { useAppStore } from '@/stores/app';
 import { useOrdersStore } from '@/stores/orders';
 import { useUiStore } from '@/stores/ui';
 import { useUserStore } from '@/stores/user';
 import { fmtDate } from '@/utils/format';
 
+const app = useAppStore();
 const user = useUserStore();
 const orders = useOrdersStore();
 const ui = useUiStore();
@@ -70,7 +72,7 @@ async function onCaptchaVerified(ticket: string) {
     const res = await user.sendCode(captchaEmail.value, 'login', ticket);
     captchaOpen.value = false;
     verifyEmail.value = res.email;
-    devCode.value = res.devCode;
+    devCode.value = res.devCode || '';
     cooldown.value = res.cooldown;
     expiresIn.value = res.expiresIn;
     verifyOpen.value = true;
@@ -197,11 +199,15 @@ async function handleLogout() {
 
         <div class="demo-tip">
           <AppIcon name="shield" :size="16" />
-          <p>为防止验证码被恶意刷取，发送前需要先完成滑块安全验证；本演示不会发送真实邮件，验证码会直接显示在下一步的验证弹窗中，可一键填入。</p>
+          <p v-if="app.isDemo">为防止验证码被恶意刷取，发送前需要先完成滑块安全验证；本演示不会发送真实邮件，验证码会直接显示在下一步的验证弹窗中，可一键填入。</p>
+          <p v-else>为防止验证码被恶意刷取，发送前需要先完成滑块安全验证；验证码将发送到你的邮箱，10 分钟内有效，请勿泄露给他人。</p>
         </div>
 
-        <p class="login-agree">
+        <p v-if="app.isDemo" class="login-agree">
           继续即表示你已阅读并同意演示站点的说明：所有支付、验证码与充值均为模拟流程，仅供学习交流。
+        </p>
+        <p v-else class="login-agree">
+          继续即表示你已同意本站服务条款与隐私说明：邮箱仅用于登录验证、订单通知与售后联系。
         </p>
       </div>
 

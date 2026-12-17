@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as store from './store.mjs';
 import * as captcha from './captcha.mjs';
+import * as payments from './payments.mjs';
+import { APP_MODE, IS_DEMO } from './config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -13,7 +15,13 @@ const PORT = Number(process.env.PORT) || 8787;
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '64kb' }));
+app.use(express.json({
+  limit: '64kb',
+  verify: (req, res, buf) => {
+    // 保留原始请求体，供微信支付回调验签使用
+    req.rawBody = buf;
+  },
+}));
 
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
 
@@ -31,7 +39,7 @@ function auth(required = true) {
 }
 
 /* ------------------------------- 基础 ------------------------------- */
-app.get('/api/health', (req, res) => res.json({ ok: true, time: Date.now() }));
+app.get('/api/health', (req, res) => res.json({ ok: true, time: Date.now(), mode: APP_MODE }));
 
 app.get('/api/catalog', (req, res) => res.json(store.getCatalog()));
 
@@ -48,9 +56,9 @@ app.post('/api/captcha/slider/verify', wrap((req, res) => {
 }));
 
 /* ------------------------------- 邮箱验证码 ------------------------------- */
-app.post('/api/email/send-code', wrap((req, res) => {
+app.post('/api/email/send-code', wrap(async (req, res) => {
   const { email, purpose, captchaTicket } = req.body || {};
-  res.json(store.sendCode(email, purpose === 'login' ? 'login' : 'checkout', captchaTicket));
+  res.json(await store.sendCode(email, purpose === 'login' ? 'login' : 'checkout', captchaTicket));
 }));
 
 app.post('/api/email/verify', wrap((req, res) => {
@@ -92,8 +100,8 @@ app.post('/api/session/parse', wrap((req, res) => {
   res.json(store.parseSession(session));
 }));
 
-app.post('/api/upgrade/quote', auth(false), wrap((req, res) => {
-  res.json(store.quoteUpgrade(req.user, req.body || {}));
+app.post('/api/upgrade/quote', auth(false), wrap(async (req, res) => {
+  res.json(await store.quoteUpgrade(req.user, req.body || {}));
 }));
 
 /* ------------------------------- 订单 ------------------------------- */
@@ -101,12 +109,12 @@ app.post('/api/orders', auth(true), wrap(async (req, res) => {
   res.status(201).json(await store.createOrder(req.user, req.body || {}));
 }));
 
-app.get('/api/orders', auth(true), wrap((req, res) => {
-  res.json(store.listOrders(req.user));
+app.get('/api/orders', auth(true), wrap(async (req, res) => {
+  res.json(await store.listOrders(req.user));
 }));
 
-app.get('/api/orders/:id', auth(true), wrap((req, res) => {
-  res.json(store.getOrder(req.user, req.params.id));
+app.get('/api/orders/:id', auth(true), wrap(async (req, res) => {
+  res.json(await store.getOrder(req.user, req.params.id));
 }));
 
 app.post('/api/orders/:id/pay', auth(true), wrap(async (req, res) => {
@@ -124,8 +132,8 @@ app.post('/api/orders/:id/redeem', auth(true), wrap((req, res) => {
   res.json(store.redeemOrder(req.user, req.params.id, session));
 }));
 
-app.post('/api/orders/:id/cancel', auth(true), wrap((req, res) => {
-  res.json(store.cancelOrder(req.user, req.params.id));
+app.post('/api/orders/:id/cancel', auth(true), wrap(async (req, res) => {
+  res.json(await store.cancelOrder(req.user, req.params.id));
 }));
 
 app.post('/api/orders/:id/refund', auth(true), wrap((req, res) => {
@@ -133,8 +141,59 @@ app.post('/api/orders/:id/refund', auth(true), wrap((req, res) => {
   res.json(store.refundOrder(req.user, req.params.id, reason, type));
 }));
 
-app.post('/api/orders/:id/invoice', auth(true), wrap((req, res) => {
-  res.json(store.invoiceOrder(req.user, req.params.id));
+app.post('/api/orders/:id/invoice', auth(true), wrap(async (req, res) => {
+  res.json(await store.invoiceOrder(req.user, req.params.id));
+}));
+
+/* ------------------------------- 支付网关异步通知（真实模式） ------------------------------- */
+app.post('/api/payments/alipay/notify', express.urlencoded({ extended: false, limit: '64kb' }), wrap(async (req, res) => {
+  res.type('text/plain');
+  if (IS_DEMO) {
+    res.status(404).send('failure');
+    return;
+  }
+  const info = payments.verifyAlipayNotify(req.body || {});
+  if (!info) {
+    console.warn('[pay] 支付宝回调验签失败');
+    res.status(400).send('failure');
+    return;
+  }
+  if (!info.success) {
+    res.send('success');
+    return;
+  }
+  const applied = await store.applyPaymentResult(info.outTradeNo, { amount: info.amount, tradeNo: info.tradeNo });
+  if (!applied.ok) {
+    console.error(`[pay] 支付宝回调入账失败（${info.outTradeNo}）：${applied.reason}`);
+    res.status(500).send('failure');
+    return;
+  }
+  res.send('success');
+}));
+
+app.post('/api/payments/wechat/notify', wrap(async (req, res) => {
+  if (IS_DEMO) {
+    res.status(404).json({ code: 'FAIL', message: 'not found' });
+    return;
+  }
+  const rawBody = req.rawBody ? req.rawBody.toString('utf8') : JSON.stringify(req.body || {});
+  let info;
+  try {
+    info = await payments.parseWechatNotify(req.headers, rawBody);
+  } catch (error) {
+    console.warn(`[pay] 微信支付回调校验失败：${error.message}`);
+    res.status(error.status || 401).json({ code: 'FAIL', message: error.message || '验签失败' });
+    return;
+  }
+  if (!info.ignored && info.success) {
+    const applied = await store.applyPaymentResult(info.outTradeNo, { amount: info.amount, tradeNo: info.tradeNo });
+    if (!applied.ok) {
+      console.error(`[pay] 微信支付回调入账失败（${info.outTradeNo}）：${applied.reason}`);
+      res.status(500).json({ code: 'FAIL', message: applied.reason });
+      return;
+    }
+  }
+  res.json({ code: 'SUCCESS', message: '成功' });
 }));
 
 /* ------------------------------- 管理后台 ------------------------------- */
@@ -194,13 +253,22 @@ app.get('/api/admin/orders', adminAuth, wrap((req, res) => {
   res.json(store.adminListOrders({ productId, status, q }));
 }));
 
+app.get('/api/admin/orders/:id/session', adminAuth, wrap((req, res) => {
+  res.json(store.adminOrderSession(req.params.id));
+}));
+
+app.post('/api/admin/orders/:id/deliver', adminAuth, wrap((req, res) => {
+  const { note } = req.body || {};
+  res.json(store.adminDeliverOrder(req.params.id, note, req.admin));
+}));
+
 app.get('/api/admin/refunds', adminAuth, wrap((req, res) => {
   const { status } = req.query || {};
   res.json(store.adminListRefunds({ status }));
 }));
 
-app.post('/api/admin/orders/:id/refund/approve', adminAuth, wrap((req, res) => {
-  res.json(store.adminApproveRefund(req.params.id, req.admin));
+app.post('/api/admin/orders/:id/refund/approve', adminAuth, wrap(async (req, res) => {
+  res.json(await store.adminApproveRefund(req.params.id, req.admin));
 }));
 
 app.post('/api/admin/orders/:id/refund/reject', adminAuth, wrap((req, res) => {
@@ -237,5 +305,13 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`[server] AI云充 API 已启动： http://localhost:${PORT}`);
+  console.log(`[server] AI云充 API 已启动： http://localhost:${PORT}（运行模式：${IS_DEMO ? 'demo 模拟演示' : 'real 真实'}）`);
+  if (!IS_DEMO) {
+    const status = store.runtimeStatus();
+    console.log(`[server] 支付渠道：${status.payMethods.length ? status.payMethods.join(' / ') : '未配置（真实模式下无法在线收款）'}`);
+    console.log(`[server] 邮件服务：${status.mailConfigured ? '已配置' : '未配置（真实模式下无法发送验证码）'}`);
+    console.log(`[server] 回调基地址：${status.publicBaseUrl}${status.publicBaseUrl.includes('127.0.0.1') || status.publicBaseUrl.includes('localhost') ? '（本地地址，线上部署请设置 PUBLIC_BASE_URL）' : ''}`);
+    console.log(`[server] 管理员密码：${status.adminPasswordFromEnv ? '来自环境变量 ADMIN_PASSWORD' : '使用默认密码 root123456（建议通过 ADMIN_PASSWORD 修改）'}`);
+    console.log(`[server] Session 加密密钥：${status.sessionSecretFromEnv ? '来自环境变量 APP_SECRET' : '自动生成并保存在数据文件中'}`);
+  }
 });

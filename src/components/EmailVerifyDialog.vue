@@ -199,7 +199,7 @@ async function onResendCaptcha(ticket: string) {
   info.value = '';
   try {
     const res = await user.sendCode(props.email, props.purpose, ticket);
-    localDevCode.value = res.devCode;
+    localDevCode.value = res.devCode || '';
     digits.value = ['', '', '', '', '', ''];
     captchaOpen.value = false;
     info.value = `验证码已重新发送至 ${res.email}`;

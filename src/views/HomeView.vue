@@ -120,7 +120,7 @@ async function onShare() {
       </div>
       <span class="pill intro-pill">
         <AppIcon name="shield" :size="13" />
-        演示站点 · 支付与验证码均为模拟
+        {{ app.isDemo ? '演示站点 · 支付与验证码均为模拟' : (app.site?.domainTip || '官方自助充值 · 失败退款 · 30 天质保') }}
       </span>
     </section>
 

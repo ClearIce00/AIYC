@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { api, errorMessage } from '@/api/http';
 import type { Order } from '@/api/types';
+import { useAppStore } from '@/stores/app';
 import { useOrdersStore } from '@/stores/orders';
 import AppIcon from './AppIcon.vue';
 import BaseDialog from './BaseDialog.vue';
@@ -16,6 +17,7 @@ const emit = defineEmits<{
   (e: 'done', order: Order): void;
 }>();
 
+const app = useAppStore();
 const orders = useOrdersStore();
 
 const sessionText = ref('');
@@ -109,7 +111,7 @@ async function submit() {
   <BaseDialog
     v-model:open="open"
     title="提交 Session 完成兑换"
-    subtitle="支付已完成，粘贴 Session 后系统将自动为你充值"
+    :subtitle="app.isDemo ? '支付已完成，粘贴 Session 后系统将自动为你充值' : '支付已完成，提交 Session 后将为你完成充值'"
     :width="540"
     :closable="!submitting"
     :close-on-backdrop="!submitting"
@@ -141,7 +143,9 @@ async function submit() {
         class="textarea session-input"
         rows="5"
         spellcheck="false"
-        placeholder="粘贴完整 Session 文本。演示输入示例：demo-session:you@example.com，或含 &quot;email&quot; 字段的 JSON"
+        :placeholder="app.isDemo
+          ? '粘贴完整 Session 文本。演示输入示例：demo-session:you@example.com，或含 &quot;email&quot; 字段的 JSON'
+          : '粘贴完整的 ChatGPT Session JSON（chatgpt.com/api/auth/session 的返回内容，需包含账号邮箱与 accessToken）'"
         :disabled="submitting"
       />
       <p v-if="parsing" class="parse-hint">正在识别 Session…</p>
@@ -150,7 +154,8 @@ async function submit() {
 
     <p class="safe-tip">
       <AppIcon name="shield" :size="14" />
-      <span>仅需 Session，不需要账号密码或邮箱验证码。演示模式不会真正使用 Session，仅从文本中识别账号邮箱用于展示。</span>
+      <span v-if="app.isDemo">仅需 Session，不需要账号密码或邮箱验证码。演示模式不会真正使用 Session，仅从文本中识别账号邮箱用于展示。</span>
+      <span v-else>仅需 Session，不需要账号密码或邮箱验证码。Session 会加密保存并仅用于为你的账号完成本次充值，建议充值完成后在 GPT 设置中退出所有设备并重新登录。</span>
     </p>
 
     <div v-if="submitError" class="submit-error" role="alert">

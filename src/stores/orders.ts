@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { api } from '@/api/http';
-import type { Order, PaymentInfo, PreviewResult, UpgradeQuote } from '@/api/types';
+import type { InvoiceResult, Order, PaymentInfo, PreviewResult, UpgradeQuote } from '@/api/types';
 
 export interface CreateOrderPayload {
   productId: number;
@@ -94,9 +94,9 @@ export const useOrdersStore = defineStore('orders', () => {
   }
 
   async function invoiceOrder(id: string) {
-    const res = await api<{ order: Order }>(`/api/orders/${id}/invoice`, { method: 'POST' });
+    const res = await api<InvoiceResult>(`/api/orders/${id}/invoice`, { method: 'POST' });
     upsertOrder(res.order);
-    return res.order;
+    return res;
   }
 
   function reset() {

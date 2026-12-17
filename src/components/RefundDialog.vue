@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { errorMessage } from '@/api/http';
 import type { Order } from '@/api/types';
+import { useAppStore } from '@/stores/app';
 import { useOrdersStore } from '@/stores/orders';
 import AppIcon from './AppIcon.vue';
 import BaseDialog from './BaseDialog.vue';
@@ -21,6 +22,7 @@ const REFUND_CYCLE_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_LEN = 200;
 
+const app = useAppStore();
 const orders = useOrdersStore();
 
 const reason = ref('');
@@ -96,7 +98,7 @@ async function submit() {
   <BaseDialog
     v-model:open="open"
     title="申请退款"
-    subtitle="30 天质保期内可申请，提交后需后台审核，审核通过后原路退回（演示为模拟退款）"
+    :subtitle="app.isDemo ? '30 天质保期内可申请，提交后需后台审核，审核通过后原路退回（演示为模拟退款）' : '30 天质保期内可申请，提交后需后台审核，审核通过后原路退回'"
     :width="520"
     :closable="!submitting"
     :close-on-backdrop="!submitting"
@@ -188,7 +190,7 @@ async function submit() {
     <div class="refund-note">
       <AppIcon name="shield" :size="14" />
       <span v-if="isBenefit">提交后订单将进入“退款审核中”，需由后台管理员审核；权益卡订单退款后权益卡作废并取消分享，使用过的权益次数不会退回；审核驳回后权益卡与分享将恢复。</span>
-      <span v-else>提交后订单将进入“退款审核中”，需由后台管理员审核通过后模拟原路退回；仅支持订阅掉线退款，退款金额按剩余天数折算（剩余天数 ÷ 30 × 实付金额），最终退款金额以审核结果为准；审核驳回后订单恢复为已完成。</span>
+      <span v-else>提交后订单将进入“退款审核中”，需由后台管理员审核通过后{{ app.isDemo ? '模拟原路退回' : '原路退回' }}；仅支持订阅掉线退款，退款金额按剩余天数折算（剩余天数 ÷ 30 × 实付金额），最终退款金额以审核结果为准；审核驳回后订单恢复为已完成。</span>
     </div>
 
     <template #footer>

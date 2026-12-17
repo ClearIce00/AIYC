@@ -10,6 +10,7 @@ import PaymentDialog from '@/components/PaymentDialog.vue';
 import ProductIcon from '@/components/ProductIcon.vue';
 import RedeemDialog from '@/components/RedeemDialog.vue';
 import RefundDialog from '@/components/RefundDialog.vue';
+import { useAppStore } from '@/stores/app';
 import { useOrdersStore } from '@/stores/orders';
 import { useUiStore } from '@/stores/ui';
 import { useUserStore } from '@/stores/user';
@@ -31,10 +32,16 @@ const TABS: { key: TabKey; label: string }[] = [
 
 const REFUND_DAYS = 30;
 
+const app = useAppStore();
 const user = useUserStore();
 const orders = useOrdersStore();
 const ui = useUiStore();
 const router = useRouter();
+
+const emptyPayHint = computed(() => {
+  const names = app.payMethods.map(m => PAYMENT_LABEL[m]).filter(Boolean);
+  return `挑一个心仪的 GPT 订阅服务，认证邮箱后即可下单${names.length ? `，支持 ${names.join(' / ')} 支付` : ''}。`;
+});
 
 const tab = ref<TabKey>('all');
 const loadError = ref('');
@@ -117,7 +124,7 @@ function syncStatuses(notify: boolean): boolean {
       );
     } else if (o.status === 'refunded') {
       settled = true;
-      ui.toast('退款已完成（模拟），款项将原路退回', 'success');
+      ui.toast(app.isDemo ? '退款已完成（模拟），款项将原路退回' : '退款已完成，款项将原路退回', 'success');
     } else if (o.status === 'cancelled' && o.cancelReason === 'expired') {
       settled = true;
       ui.toast(`订单 ${o.orderNo} 超时未支付，已自动取消`, 'info');
@@ -159,7 +166,7 @@ function startPoll() {
       if (handleAuthError(err)) return;
       stopPoll();
     }
-  }, 1500);
+  }, app.isDemo ? 1500 : 4000);
 }
 
 watch(hasActive, value => {
@@ -298,7 +305,7 @@ function openInvoice(order: Order) {
 function onInvoiced(updated: Order) {
   const fee = updated.invoiceServiceFee;
   ui.toast(
-    fee == null ? '开票申请已提交，详情见订单明细' : `开票申请已提交，已支付服务费 ${fmtMoney(fee)}（模拟）`,
+    fee == null ? '开票申请已提交，详情见订单明细' : `开票申请已提交，已支付服务费 ${fmtMoney(fee)}${app.isDemo ? '（模拟）' : ''}`,
     'success',
   );
 }
@@ -371,7 +378,7 @@ function onInvoiced(updated: Order) {
       <div v-else-if="!visibleOrders.length" class="state-card card">
         <span class="state-icon"><AppIcon name="bag" :size="26" /></span>
         <strong>{{ tab === 'all' ? '还没有订单' : '该分类下暂无订单' }}</strong>
-        <p v-if="tab === 'all'">挑一个心仪的 GPT 订阅服务，认证邮箱后即可下单，支持支付宝 / 微信模拟支付。</p>
+        <p v-if="tab === 'all'">{{ emptyPayHint }}</p>
         <p v-else>换一个分类看看，或查看全部订单。</p>
         <div class="state-actions">
           <button v-if="tab !== 'all'" type="button" class="btn btn-secondary" @click="tab = 'all'">查看全部订单</button>

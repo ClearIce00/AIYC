@@ -33,7 +33,8 @@ function active(path: string) {
       <div class="footer-brand">
         <BrandLogo :name="brand" :size="38" />
         <p class="footer-slogan">{{ slogan }}</p>
-        <p class="footer-note">本站为技术演示站点，所有商品、支付与验证码均为模拟，不提供真实充值服务。</p>
+        <p v-if="app.isDemo" class="footer-note">本站为技术演示站点，所有商品、支付与验证码均为模拟，不提供真实充值服务。</p>
+        <p v-else-if="app.site?.footerNote" class="footer-note">{{ app.site.footerNote }}</p>
       </div>
 
       <div class="footer-col">
@@ -61,8 +62,14 @@ function active(path: string) {
     </div>
 
     <div class="shell footer-bottom">
-      <span>© {{ year }} {{ brand }} · 演示项目</span>
-      <span>支付与验证码均为模拟，仅供学习交流使用</span>
+      <template v-if="app.isDemo">
+        <span>© {{ year }} {{ brand }} · 演示项目</span>
+        <span>支付与验证码均为模拟，仅供学习交流使用</span>
+      </template>
+      <template v-else>
+        <span>© {{ year }} {{ brand }} · 保留所有权利</span>
+        <span>自助充值 · 失败退款 · 30 天质保</span>
+      </template>
     </div>
 
     <nav class="mobile-tabbar" aria-label="底部导航">
